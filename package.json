@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "smoke": "tsx scripts/smoke-test-centaur.ts",
+    "verify:engine": "tsx scripts/verify-engine.ts",
     "bot:dev": "tsx src/bot/runner.ts",
     "mcp": "tsx src/mcp/server.ts"
   },

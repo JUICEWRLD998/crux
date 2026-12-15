@@ -23,9 +23,20 @@ export interface CentaurEnvelope<T> {
   error?: {
     code: string;
     message: string;
-    details?: Record<string, unknown>;
+    details?: unknown;
   };
   requestId?: string;
+}
+
+export interface CentaurInstrument {
+  id: number;
+  assetId: number;
+  ticker: string;
+  name?: string | null;
+  assetClass?: string | null;
+  isMain?: boolean;
+  compositeFigi?: string | null;
+  shareClassFigi?: string | null;
 }
 
 export interface CentaurAsset {
@@ -33,8 +44,17 @@ export interface CentaurAsset {
   symbol: string;
   name?: string | null;
   slug?: string | null;
-  assetClass?: AssetClass | null;
+  assetClass?: string | null;
+  resolvedAssetClass?: AssetClass | string | null;
   logoUrl?: string | null;
+  instruments?: CentaurInstrument[];
+}
+
+export interface CentaurTrader {
+  id: number;
+  name: string;
+  slug?: string | null;
+  avatarUrl?: string | null;
 }
 
 export interface CentaurCitation {
@@ -114,6 +134,19 @@ export interface CentaurThesisReason {
   } | null;
 }
 
+export interface CentaurBackerHolding {
+  positionId?: number;
+  id?: number;
+  direction?: Direction;
+  openPrice?: number | null;
+  openAt?: string | null;
+  openedAt?: string | null;
+  currentPrice?: number | null;
+  openReturnPercent?: number | null;
+  currentReturnPercentage?: number | null;
+  quoteSymbol?: string | null;
+}
+
 export interface CentaurThesisBacker {
   traderId: number;
   traderName: string;
@@ -126,14 +159,7 @@ export interface CentaurThesisBacker {
   firstVoicedAt: string | null;
   lastVoicedAt: string | null;
   lastSupportAt: string | null;
-  holding: {
-    positionId?: number;
-    direction?: Direction;
-    openPrice?: number | null;
-    openedAt?: string | null;
-    currentPrice?: number | null;
-    openReturnPercent?: number | null;
-  } | null;
+  holding: CentaurBackerHolding | null;
   reasons: CentaurThesisReason[];
   reasonsTotal: number;
 }
@@ -171,4 +197,241 @@ export interface CentaurThesisDetail {
     total: number;
     nextCursor: string | null;
   };
+}
+
+export interface CentaurAssetThesesResponse {
+  assetId: number;
+  generation: {
+    id: number;
+    activatedAt?: string;
+    finalizedAt?: string;
+    asOfDay?: string;
+    dirty?: boolean;
+  } | null;
+  theses: CentaurThesisSummary[];
+}
+
+export interface TraderPerformanceRow {
+  traderId: number;
+  horizon: "1D" | "7D" | "30D";
+  sampled: number;
+  scored: number;
+  coverage: number;
+  qualified: boolean | null;
+  values: {
+    mean_return_pct?: number | null;
+    median_return_pct?: number | null;
+    return_mean_over_sample_sd?: number | null;
+    win_rate_pct?: number | null;
+  };
+  unavailableMetrics?: Record<string, string>;
+}
+
+export interface TraderPerformanceQueryResponse {
+  context: {
+    completeness: {
+      complete: boolean;
+      requestedTraders: number;
+      availableTraders: number;
+      unavailableTraderIds: number[];
+    };
+  };
+  rows: TraderPerformanceRow[];
+}
+
+export interface SmartMoneyRow {
+  assetId: number;
+  gap: number;
+  smart: {
+    direction: Direction;
+    longs: number;
+    shorts: number;
+    net: number;
+    eligibleCount: number;
+    netPercent: number;
+    averageEntry: number | null;
+    currentPrice: number | null;
+    currentQuoteAt: string | null;
+    priceStatus: string;
+    openReturnPercent: number | null;
+  };
+  crowd: {
+    direction: Direction;
+    longs: number;
+    shorts: number;
+    net: number;
+    eligibleCount: number;
+    netPercent: number;
+    averageEntry: number | null;
+    currentPrice: number | null;
+    currentQuoteAt: string | null;
+    priceStatus: string;
+    openReturnPercent: number | null;
+  };
+}
+
+export interface CrowdFadeRow {
+  assetId: number;
+  direction: Direction;
+  traderCount: number;
+  positionCount: number;
+  pricedEntries: number;
+  averageEntry: number | null;
+  currentPrice: number | null;
+  currentQuoteAt: string | null;
+  priceStatus: string;
+  openReturnPercent: number | null;
+  net: number;
+  fadeDirection: Direction;
+}
+
+export interface SpecialistIdeaRow {
+  assetId: number;
+  direction: Direction;
+  traderCount: number;
+  positionCount: number;
+  pricedEntries: number;
+  averageEntry: number | null;
+  currentPrice: number | null;
+  currentQuoteAt: string | null;
+  priceStatus: string;
+  openReturnPercent: number | null;
+  specialists: Array<{
+    traderId: number;
+    evaluatedCount: number;
+    winRatePercent: number;
+  }>;
+}
+
+export interface EarlyOpportunityRow {
+  assetId: number;
+  direction: Direction;
+  traderCount: number;
+  positionCount: number;
+  pricedEntries: number;
+  averageEntry: number | null;
+  currentPrice: number | null;
+  currentQuoteAt: string | null;
+  priceStatus: string;
+  openReturnPercent: number | null;
+  historicalPrice: number | null;
+  historicalQuoteAt: string | null;
+  movementPercent: number | null;
+}
+
+export interface TrendingSignalRow {
+  assetId: number;
+  direction: Direction;
+  traderCount: number;
+  positionCount: number;
+  averageEntry: number | null;
+  currentPrice: number | null;
+  openReturnPercent: number | null;
+  countBefore: number;
+  netNow: number;
+  netBefore: number;
+  delta: number;
+}
+
+export interface LeadersBookResponse {
+  calculationAt: string;
+  portfolios: Array<{
+    traderId: number;
+    rank: number;
+    medianReturnPercent: number | null;
+    evaluatedCount: number;
+    positions: Array<{
+      positionId: number;
+      assetId: number;
+      direction: Direction;
+      openPrice: number | null;
+      openedAt: string;
+      currentPrice: number | null;
+      openReturnPercent: number | null;
+    }>;
+  }>;
+  confluence: Array<{
+    assetId: number;
+    direction: Direction;
+    traderCount: number;
+    positionCount: number;
+    averageEntry: number | null;
+    currentPrice: number | null;
+    openReturnPercent: number | null;
+    netCount: number;
+  }>;
+}
+
+export interface CentaurTradeView {
+  id: number;
+  direction: Direction;
+  traderId: number;
+  assetId: number;
+  messageId: string;
+  writtenAt: string;
+}
+
+export interface CentaurOpenPosition {
+  id: number;
+  direction: Direction;
+  openAt: string;
+  openPrice: number | null;
+  openPriceStatus?: string | null;
+  quoteSymbol?: string | null;
+  currentPrice: number | null;
+  currentReturnPercentage: number | null;
+  traderId: number;
+  assetId: number;
+}
+
+export interface CentaurPositionRow {
+  id: number;
+  traderId: number;
+  assetId: number;
+  direction: Direction;
+  state?: "open" | "closed" | string;
+  openAt?: string;
+  openedAt?: string;
+  closedAt?: string | null;
+  closeAt?: string | null;
+  openPrice?: number | null;
+  currentPrice?: number | null;
+  currentReturnPercentage?: number | null;
+  quoteSymbol?: string | null;
+}
+
+export interface CentaurSourceMessage {
+  id: string;
+  traderId: number;
+  source: {
+    platform: string;
+    identity?: {
+      platform?: string;
+      displayName?: string | null;
+      handle?: string | null;
+      avatarUrl?: string | null;
+      profileUrl?: string | null;
+      audienceCount?: number | null;
+    } | null;
+    preview?: {
+      platform?: string;
+      writtenAt?: string | null;
+      url?: string | null;
+      text?: string | null;
+    } | null;
+  };
+}
+
+export interface ThesisFeedbackRequest {
+  thesisId?: number;
+  assetId?: number;
+  rating: "up" | "down";
+  category?:
+    | "wrong_side"
+    | "wrong_merge"
+    | "off_topic"
+    | "stale"
+    | "missing_thesis"
+    | "other";
+  comment?: string;
 }

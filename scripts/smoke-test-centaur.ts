@@ -572,8 +572,9 @@ async function testCentaurAuthenticated(whales: DiscoveredWhale[]) {
   ];
   for (const view of signalViews) {
     try {
+      const qs = view === "leaders-book" ? "" : "?limit=10";
       const { value: res, ms } = await timed(() =>
-        centaurGet(`/v2/signals/${view}?limit=10`)
+        centaurGet(`/v2/signals/${view}${qs}`)
       );
       const data = (res.body as { data?: { results?: unknown[]; portfolios?: unknown[] } })
         ?.data;
