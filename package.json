@@ -17,12 +17,15 @@
     "mcp": "tsx src/mcp/server.ts"
   },
   "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "dotenv": "^16.4.7",
     "lucide-react": "^0.511.0",
     "next": "^15.3.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "sanitize-html": "^2.17.0",
+    "tailwind-merge": "^3.7.3",
     "zod": "^3.25.0"
   },
   "devDependencies": {
