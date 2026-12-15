@@ -7,34 +7,19 @@ export function CruxMark({ size = 22 }: { size?: number }) {
       fill="none"
       aria-hidden="true"
     >
-      {/* Crosshair axis (Reach vs Evidence) */}
-      <line
-        x1="12"
-        y1="3"
-        x2="12"
-        y2="21"
-        stroke="#8a8c92"
-        strokeWidth="1.25"
-      />
-      <line
-        x1="3"
-        y1="12"
-        x2="21"
-        y2="12"
-        stroke="#8a8c92"
-        strokeWidth="1.25"
-      />
-      {/* Equilibrium diagonal + cobalt evidence fulcrum */}
-      <line
-        x1="5"
-        y1="19"
-        x2="19"
-        y2="5"
-        stroke="#4a8ad6"
+      <rect
+        x="1.5"
+        y="1.5"
+        width="21"
+        height="21"
+        rx="5"
+        fill="#0d1320"
+        stroke="#2563eb"
         strokeWidth="1.5"
       />
-      <circle cx="15.5" cy="8.5" r="2.5" fill="#4a8ad6" />
-      <circle cx="8.5" cy="15.5" r="2" stroke="#e5566f" strokeWidth="1.4" fill="#131217" />
+      <line x1="6" y1="18" x2="18" y2="6" stroke="#2563eb" strokeWidth="1.75" />
+      <circle cx="15.5" cy="8.5" r="2.6" fill="#34d399" />
+      <circle cx="8.5" cy="15.5" r="2.2" fill="#fb7185" />
     </svg>
   );
 }

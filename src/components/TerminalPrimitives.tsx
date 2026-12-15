@@ -1,64 +1,62 @@
 import type { ConvictionQuadrant } from "@/lib/crux/conviction";
+import { Badge } from "./ui/badge";
 
-export function QuadrantPill({ quadrant }: { quadrant: ConvictionQuadrant }) {
-  const map: Record<
-    ConvictionQuadrant,
-    { label: string; bg: string; ink: string }
-  > = {
-    hype_trap: {
-      label: "Hype trap",
-      bg: "var(--pill-negative-bg)",
-      ink: "var(--pill-negative-ink)",
-    },
-    quiet_conviction: {
-      label: "Quiet conviction",
-      bg: "var(--pill-positive-bg)",
-      ink: "var(--pill-positive-ink)",
-    },
-    validated_consensus: {
-      label: "Validated consensus",
-      bg: "var(--pill-neutral-bg)",
-      ink: "var(--pill-neutral-ink)",
-    },
-    fading_zombie: {
-      label: "Fading / stale",
-      bg: "var(--pill-warning-bg)",
-      ink: "var(--pill-warning-ink)",
-    },
-  };
-  const cfg = map[quadrant];
+export function QuadrantPill({
+  quadrant,
+  dark = false,
+}: {
+  quadrant: ConvictionQuadrant;
+  dark?: boolean;
+}) {
+  if (quadrant === "hype_trap") {
+    return (
+      <Badge variant={dark ? "crimsonDark" : "crimson"}>Hype trap</Badge>
+    );
+  }
+  if (quadrant === "quiet_conviction") {
+    return (
+      <Badge variant={dark ? "emeraldDark" : "emerald"}>Quiet conviction</Badge>
+    );
+  }
+  if (quadrant === "fading_zombie") {
+    return (
+      <Badge variant={dark ? "amberDark" : "amber"}>Fading / stale</Badge>
+    );
+  }
   return (
-    <span
-      className="inline-flex items-center rounded px-2 py-0.5 text-[11px] font-medium"
-      style={{ backgroundColor: cfg.bg, color: cfg.ink }}
-    >
-      {cfg.label}
-    </span>
+    <Badge variant={dark ? "slateDark" : "cobalt"}>Validated consensus</Badge>
   );
 }
 
 export function StatusPill({
   tone,
+  dark = false,
   children,
 }: {
-  tone: "positive" | "negative" | "warning" | "neutral";
+  tone: "positive" | "negative" | "warning" | "neutral" | "cobalt";
+  dark?: boolean;
   children: React.ReactNode;
 }) {
-  const styles = {
-    positive: { bg: "var(--pill-positive-bg)", ink: "var(--pill-positive-ink)" },
-    negative: { bg: "var(--pill-negative-bg)", ink: "var(--pill-negative-ink)" },
-    warning: { bg: "var(--pill-warning-bg)", ink: "var(--pill-warning-ink)" },
-    neutral: { bg: "var(--pill-neutral-bg)", ink: "var(--pill-neutral-ink)" },
-  }[tone];
+  const variant =
+    tone === "positive"
+      ? dark
+        ? "emeraldDark"
+        : "emerald"
+      : tone === "negative"
+        ? dark
+          ? "crimsonDark"
+          : "crimson"
+        : tone === "warning"
+          ? dark
+            ? "amberDark"
+            : "amber"
+          : tone === "cobalt"
+            ? "cobalt"
+            : dark
+              ? "slateDark"
+              : "secondary";
 
-  return (
-    <span
-      className="inline-flex items-center rounded px-2 py-0.5 text-[11px] font-medium"
-      style={{ backgroundColor: styles.bg, color: styles.ink }}
-    >
-      {children}
-    </span>
-  );
+  return <Badge variant={variant}>{children}</Badge>;
 }
 
 export function formatSigned(val: number | null | undefined, suffix = ""): string {
