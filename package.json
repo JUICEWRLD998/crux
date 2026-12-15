@@ -13,10 +13,12 @@
     "smoke": "tsx scripts/smoke-test-centaur.ts",
     "verify:engine": "tsx scripts/verify-engine.ts",
     "verify:ai": "tsx scripts/verify-ai.ts",
+    "verify:mcp": "tsx scripts/verify-mcp.ts",
     "bot:dev": "tsx src/bot/runner.ts",
     "mcp": "tsx src/mcp/server.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^16.4.7",
