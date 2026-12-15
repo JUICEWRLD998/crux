@@ -21,7 +21,7 @@ export function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn("border-b border-[var(--color-rule)] bg-[var(--color-paper)]", className)}
+      className={cn("border-b border-slate-800/90 bg-[#0a0f18]", className)}
       {...props}
     />
   );
@@ -46,7 +46,7 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "border-b border-[var(--color-rule)] transition-colors hover:bg-[var(--color-paper)]/80 data-[selected=true]:bg-[var(--color-accent-soft)]/50",
+        "border-b border-slate-800/60 transition-colors hover:bg-white/[0.03] data-[selected=true]:bg-blue-500/[0.08]",
         className
       )}
       {...props}
@@ -61,7 +61,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "h-10 px-4 text-left align-middle font-[family-name:var(--font-mono)] text-[11px] font-medium tracking-[0.04em] uppercase text-[var(--color-ink-3)] whitespace-nowrap",
+        "h-10 px-4 text-left align-middle text-[12px] font-medium text-slate-400 whitespace-nowrap",
         className
       )}
       {...props}
@@ -75,7 +75,7 @@ export function TableCell({
 }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("px-4 py-3 align-middle text-[var(--color-ink)]", className)}
+      className={cn("px-4 py-3.5 align-middle text-slate-200", className)}
       {...props}
     />
   );

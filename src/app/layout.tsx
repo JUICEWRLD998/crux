@@ -1,31 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "CRUX — Evidence-Weighted Thesis Intelligence on Centaur",
+  title: "CRUX — Evidence-Weighted Thesis Intelligence",
   description:
     "Re-score live Centaur market theses by verified trader skill instead of follower reach, X-ray any Hyperliquid wallet or multi-asset book, and gate trades with verifiable evidence.",
 };
@@ -38,9 +31,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] antialiased">
+      <body className="obsidian-canvas min-h-screen text-[var(--ink-primary)] antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

@@ -1,4 +1,4 @@
-export function CruxMark({ size = 22 }: { size?: number }) {
+export function CruxMark({ size = 24 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -8,18 +8,26 @@ export function CruxMark({ size = 22 }: { size?: number }) {
       aria-hidden="true"
     >
       <rect
-        x="1.5"
-        y="1.5"
-        width="21"
-        height="21"
-        rx="5"
-        fill="#0d1320"
-        stroke="#2563eb"
-        strokeWidth="1.5"
+        x="1"
+        y="1"
+        width="22"
+        height="22"
+        rx="6"
+        fill="#0d1424"
+        stroke="rgba(59,130,246,0.55)"
+        strokeWidth="1.25"
       />
-      <line x1="6" y1="18" x2="18" y2="6" stroke="#2563eb" strokeWidth="1.75" />
-      <circle cx="15.5" cy="8.5" r="2.6" fill="#34d399" />
-      <circle cx="8.5" cy="15.5" r="2.2" fill="#fb7185" />
+      <line
+        x1="6"
+        y1="18"
+        x2="18"
+        y2="6"
+        stroke="#3b82f6"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <circle cx="15.75" cy="8.25" r="2.5" fill="#10b981" />
+      <circle cx="8.25" cy="15.75" r="2.2" fill="#f43f5e" />
     </svg>
   );
 }

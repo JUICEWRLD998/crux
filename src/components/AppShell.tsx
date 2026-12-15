@@ -22,7 +22,7 @@ const NAV_LINKS = [
   },
   {
     href: "/gate",
-    label: "Trade Gate & MCP",
+    label: "Pre-Trade Gate",
     match: (p: string) => p.startsWith("/gate"),
   },
 ];
@@ -43,18 +43,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
-      {/* Hallmark Cobalt N13 Bordered Full-Width Top Navigation + Working ⌘K */}
-      <header className="sticky top-0 z-30 border-b border-[var(--color-rule)] bg-[var(--color-paper)]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-5 md:px-8">
-          <div className="flex items-center gap-7">
+    <div className="flex min-h-screen flex-col">
+      {/* Cohesive Obsidian Translucent Top Navigation (Linear / Arkham craft) */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#070a10]/82 backdrop-blur-xl">
+        <div className="mx-auto flex h-15 max-w-[1320px] items-center justify-between gap-4 px-5 md:px-8">
+          <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap">
-              <CruxMark size={24} />
-              <span className="font-[family-name:var(--font-display)] text-[17px] font-bold tracking-[-0.03em] text-[var(--color-ink)]">
-                CRUX
+              <CruxMark size={26} />
+              <span className="text-[16px] font-bold tracking-[-0.03em] text-white">
+                Crux
               </span>
-              <span className="hidden rounded border border-[var(--color-accent)]/25 bg-[var(--color-accent-soft)] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] font-semibold tracking-[0.05em] text-[var(--color-accent)] sm:inline-flex">
-                CENTAUR V2
+              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 sm:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Live Centaur v2
               </span>
             </Link>
 
@@ -67,10 +68,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "whitespace-nowrap rounded-[6px] px-3 py-1.5 text-[13px] font-medium transition-colors",
+                      "whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors",
                       active
-                        ? "bg-white text-[var(--color-ink)] shadow-2xs ring-1 ring-[var(--color-rule)]"
-                        : "text-[var(--color-ink-2)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]"
+                        ? "bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                        : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
                     )}
                   >
                     {item.label}
@@ -85,11 +86,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setCmdOpen(true)}
               aria-label="Open command palette"
-              className="hidden h-9 items-center gap-2.5 rounded-[6px] border border-[var(--color-rule)] bg-white px-3 text-[12px] text-[var(--color-ink-3)] shadow-2xs transition-colors hover:border-[var(--color-rule-strong)] hover:text-[var(--color-ink)] sm:inline-flex cursor-pointer"
+              className="hidden h-9 items-center gap-2.5 rounded-lg border border-slate-800 bg-[#0d121d] px-3 text-[12.5px] text-slate-400 transition-colors hover:border-slate-700 hover:text-slate-200 sm:inline-flex cursor-pointer"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span>Jump to thesis or wallet...</span>
-              <kbd className="ml-2 inline-flex items-center gap-0.5 rounded border border-[var(--color-rule)] bg-[var(--color-paper)] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[10px] text-[var(--color-ink-2)]">
+              <Search className="h-3.5 w-3.5 text-slate-500" />
+              <span>Search theses or wallets...</span>
+              <kbd className="ml-2 inline-flex items-center gap-0.5 rounded border border-slate-700/80 bg-[#070a10] px-1.5 py-0.5 num text-[11px] text-slate-400">
                 <Command className="h-2.5 w-2.5" />K
               </kbd>
             </button>
@@ -98,14 +99,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href="/xray"
               className={cn(buttonVariants({ variant: "default", size: "default" }))}
             >
-              <span>X-Ray Book</span>
+              <span>X-Ray Wallet</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* Clean mobile route bar */}
-        <div className="flex items-center gap-1 overflow-x-auto border-t border-[var(--color-rule)] bg-white px-5 py-1.5 md:hidden">
+        {/* Clean mobile nav */}
+        <div className="flex items-center gap-1 overflow-x-auto border-t border-white/[0.06] bg-[#0a0f18] px-5 py-1.5 md:hidden">
           {NAV_LINKS.map((item) => {
             const active = item.match(pathname);
             return (
@@ -113,10 +114,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "whitespace-nowrap rounded-[5px] px-2.5 py-1 text-[12px] font-medium",
+                  "whitespace-nowrap rounded-md px-3 py-1 text-[12.5px] font-medium",
                   active
-                    ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)]"
-                    : "text-[var(--color-ink-2)]"
+                    ? "bg-blue-500/15 text-blue-300"
+                    : "text-slate-400"
                 )}
               >
                 {item.label}
@@ -126,32 +127,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="mx-auto w-full max-w-[1320px] flex-1 px-5 py-6 md:px-8 md:py-7">
+        {children}
+      </main>
 
-      {/* Hallmark Ft2 Inline Single-Line Footer */}
-      <footer className="mt-16 border-t border-[var(--color-rule)] bg-white">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-3 px-5 py-5 text-[12px] text-[var(--color-ink-3)] sm:flex-row sm:items-center md:px-8">
+      <footer className="mt-14 border-t border-white/[0.07]">
+        <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-3 px-5 py-6 text-[12.5px] text-slate-400 sm:flex-row sm:items-center md:px-8">
           <div className="flex items-center gap-2.5">
-            <CruxMark size={16} />
-            <span className="font-[family-name:var(--font-display)] font-semibold text-[var(--color-ink)]">
-              CRUX
-            </span>
-            <span>Evidence-weighted thesis intelligence, live on Centaur API v2.</span>
+            <CruxMark size={18} />
+            <span className="font-semibold text-slate-300">Crux</span>
+            <span>Evidence-weighted thesis intelligence powered by Centaur API v2.</span>
           </div>
-          <div className="flex items-center gap-4 font-[family-name:var(--font-mono)] text-[11px]">
+          <div className="flex items-center gap-5 text-[12px]">
             <a
               href="https://docs.centaur.io"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--color-accent)]"
+              className="hover:text-slate-200"
             >
-              Centaur Docs
+              Centaur API Docs
             </a>
             <a
               href="https://github.com/JUICEWRLD998/crux"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--color-accent)]"
+              className="hover:text-slate-200"
             >
               GitHub
             </a>

@@ -3,28 +3,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[6px] text-[13px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-paper)] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a10] disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98] cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--color-accent)] text-white shadow-xs hover:bg-[var(--color-accent-hover)]",
-        graphite:
-          "bg-[var(--color-graphite)] text-white shadow-xs hover:bg-[var(--color-graphite-2)]",
+          "bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.4)] hover:bg-blue-500",
+        primaryLight:
+          "bg-slate-50 text-slate-950 font-semibold shadow-sm hover:bg-white",
         outline:
-          "border border-[var(--color-rule)] bg-white text-[var(--color-ink)] shadow-2xs hover:border-[var(--color-rule-strong)] hover:bg-[var(--color-paper-2)]",
-        outlineDark:
-          "border border-white/15 bg-white/5 text-white hover:border-white/30 hover:bg-white/10",
+          "border border-slate-700/70 bg-slate-900/70 text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-slate-500/80 hover:bg-slate-800/80",
         secondary:
-          "bg-[var(--color-paper-2)] text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]",
+          "border border-slate-800 bg-slate-800/70 text-slate-200 hover:bg-slate-800 hover:text-white",
         ghost:
-          "text-[var(--color-ink-2)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]",
+          "text-slate-400 hover:bg-white/[0.06] hover:text-slate-100",
         destructive:
-          "bg-[var(--color-crimson)] text-white hover:opacity-90",
+          "bg-rose-600 text-white hover:bg-rose-500",
       },
       size: {
         default: "h-9 px-3.5",
-        sm: "h-8 px-2.5 text-[12px]",
+        sm: "h-8 px-3 text-[12.5px]",
         lg: "h-10 px-5 text-[14px]",
         icon: "h-8 w-8 p-0",
       },

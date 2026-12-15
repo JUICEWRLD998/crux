@@ -43,11 +43,10 @@ interface Exchange {
   streaming: boolean;
 }
 
-/** Clean inline markdown renderer (headings, bullets, bold) — no raw asterisks */
 function FormattedBrief({ text }: { text: string }) {
   const lines = text.split("\n");
   return (
-    <div className="space-y-2 text-[13px] leading-relaxed text-[var(--color-ink-2)]">
+    <div className="space-y-2 text-[13.5px] leading-relaxed text-slate-300">
       {lines.map((raw, idx) => {
         const line = raw.trim();
         if (!line) return <div key={idx} className="h-1" />;
@@ -56,7 +55,7 @@ function FormattedBrief({ text }: { text: string }) {
           const parts = str.split(/(\*\*[^*]+\*\*)/g);
           return parts.map((p, i) =>
             p.startsWith("**") && p.endsWith("**") ? (
-              <strong key={i} className="font-semibold text-[var(--color-ink)]">
+              <strong key={i} className="font-semibold text-white">
                 {p.slice(2, -2)}
               </strong>
             ) : (
@@ -67,18 +66,15 @@ function FormattedBrief({ text }: { text: string }) {
 
         if (line.startsWith("### ") || line.startsWith("## ")) {
           return (
-            <h4
-              key={idx}
-              className="pt-1 font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--color-ink)]"
-            >
+            <h4 key={idx} className="pt-1 text-[14px] font-semibold text-white">
               {line.replace(/^#{2,3}\s+/, "")}
             </h4>
           );
         }
         if (line.startsWith("* ") || line.startsWith("- ")) {
           return (
-            <div key={idx} className="flex gap-2 pl-1">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
+            <div key={idx} className="flex gap-2.5 pl-1">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
               <div>{renderInline(line.slice(2))}</div>
             </div>
           );
@@ -220,7 +216,7 @@ export function AiAnalystDrawer({
     context.mode === "debate"
       ? [
           "What is the fastest falsifiable wrong-if trigger here?",
-          "Compare active holders vs. talk-only voices.",
+          "Compare active holders against talk-only voices.",
         ]
       : context.mode === "xray"
         ? [
@@ -233,23 +229,23 @@ export function AiAnalystDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="IC Red-Team Analyst"
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-[500px] flex-col border-l border-[var(--color-rule)] bg-white shadow-2xl"
+        className="flex h-full w-full max-w-[500px] flex-col border-l border-slate-800 bg-[#0d121d] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[var(--color-rule)] bg-[var(--color-paper)] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-slate-800 bg-[#0a0f18] px-5 py-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 font-[family-name:var(--font-display)] text-[15px] font-semibold text-[var(--color-ink)]">
-              <Sparkles className="h-4 w-4 text-[var(--color-accent)]" />
+            <div className="flex items-center gap-2 text-[15px] font-semibold text-white">
+              <Sparkles className="h-4 w-4 text-blue-400" />
               <span>IC Red-Team Analyst</span>
             </div>
-            <p className="mt-0.5 truncate text-[12px] text-[var(--color-ink-3)]">
+            <p className="mt-0.5 truncate text-[12px] text-slate-400">
               {context.title}
             </p>
           </div>
@@ -264,26 +260,26 @@ export function AiAnalystDrawer({
           </Button>
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5">
           {exchanges.map((ex) => (
             <div key={ex.id} className="space-y-2.5">
               {ex.question && (
-                <div className="ml-8 rounded-[8px] border border-[var(--color-accent)]/20 bg-[var(--color-accent-soft)] px-3.5 py-2 text-[13px] font-medium text-[var(--color-ink)]">
+                <div className="ml-8 rounded-lg border border-blue-500/25 bg-blue-500/12 px-3.5 py-2 text-[13px] font-medium text-blue-100">
                   {ex.question}
                 </div>
               )}
-              <div className="rounded-[8px] border border-[var(--color-rule)] bg-[var(--color-paper)] p-4">
+              <div className="rounded-xl border border-slate-800 bg-[#080c14] p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <Badge variant="cobalt">Grounded Centaur Evidence</Badge>
-                  <span className="num text-[11px] text-[var(--color-ink-3)]">
+                  <span className="num text-[11px] text-slate-500">
                     {ex.streaming ? "Streaming..." : ex.model}
                   </span>
                 </div>
                 {ex.answer ? (
                   <FormattedBrief text={ex.answer} />
                 ) : (
-                  <div className="flex items-center gap-2 text-[12px] text-[var(--color-ink-3)]">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--color-accent)]" />
+                  <div className="flex items-center gap-2 text-[12.5px] text-slate-400">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
                     <span>Cross-examining live Centaur data...</span>
                   </div>
                 )}
@@ -292,23 +288,23 @@ export function AiAnalystDrawer({
           ))}
 
           {error && (
-            <div className="rounded-[6px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[12px] text-rose-700">
+            <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-[12.5px] text-rose-300">
               {error}
             </div>
           )}
 
           {!busy && exchanges.length > 0 && (
             <div className="space-y-2 pt-1">
-              <p className="mono-label text-[var(--color-ink-3)]">
-                Follow-up prompts
+              <p className="text-[12px] font-medium text-slate-400">
+                Suggested follow-ups
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {suggestedQuestions.map((q) => (
                   <button
                     key={q}
                     type="button"
                     onClick={() => void runBrief(q)}
-                    className="rounded-[6px] border border-[var(--color-rule)] bg-white px-2.5 py-1.5 text-left text-[12px] text-[var(--color-ink-2)] shadow-2xs transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-ink)] cursor-pointer"
+                    className="rounded-lg border border-slate-800 bg-[#0a0f18] px-3 py-1.5 text-left text-[12px] text-slate-300 transition-colors hover:border-blue-500/50 hover:text-white cursor-pointer"
                   >
                     {q}
                   </button>
@@ -326,7 +322,7 @@ export function AiAnalystDrawer({
             setInput("");
             void runBrief(q);
           }}
-          className="border-t border-[var(--color-rule)] bg-[var(--color-paper)] p-4"
+          className="border-t border-slate-800 bg-[#0a0f18] p-4"
         >
           <div className="flex items-center gap-2">
             <Input
@@ -348,8 +344,8 @@ export function AiAnalystDrawer({
               )}
             </Button>
           </div>
-          <p className="mt-2 text-[11px] text-[var(--color-ink-3)]">
-            Social posts &amp; web citations are wrapped as untrusted data; every metric is grounded in Centaur v2.
+          <p className="mt-2 text-[11px] text-slate-500">
+            Social posts and web citations are isolated as untrusted data. Every figure cites live Centaur v2 records.
           </p>
         </form>
       </div>

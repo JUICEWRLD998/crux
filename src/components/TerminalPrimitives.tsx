@@ -1,60 +1,36 @@
 import type { ConvictionQuadrant } from "@/lib/crux/conviction";
 import { Badge } from "./ui/badge";
 
-export function QuadrantPill({
-  quadrant,
-  dark = false,
-}: {
-  quadrant: ConvictionQuadrant;
-  dark?: boolean;
-}) {
+export function QuadrantPill({ quadrant }: { quadrant: ConvictionQuadrant }) {
   if (quadrant === "hype_trap") {
-    return (
-      <Badge variant={dark ? "crimsonDark" : "crimson"}>Hype trap</Badge>
-    );
+    return <Badge variant="crimson">Hype trap</Badge>;
   }
   if (quadrant === "quiet_conviction") {
-    return (
-      <Badge variant={dark ? "emeraldDark" : "emerald"}>Quiet conviction</Badge>
-    );
+    return <Badge variant="emerald">Quiet conviction</Badge>;
   }
   if (quadrant === "fading_zombie") {
-    return (
-      <Badge variant={dark ? "amberDark" : "amber"}>Fading / stale</Badge>
-    );
+    return <Badge variant="amber">Fading</Badge>;
   }
-  return (
-    <Badge variant={dark ? "slateDark" : "cobalt"}>Validated consensus</Badge>
-  );
+  return <Badge variant="cobalt">Validated</Badge>;
 }
 
 export function StatusPill({
   tone,
-  dark = false,
   children,
 }: {
   tone: "positive" | "negative" | "warning" | "neutral" | "cobalt";
-  dark?: boolean;
   children: React.ReactNode;
 }) {
   const variant =
     tone === "positive"
-      ? dark
-        ? "emeraldDark"
-        : "emerald"
+      ? "emerald"
       : tone === "negative"
-        ? dark
-          ? "crimsonDark"
-          : "crimson"
+        ? "crimson"
         : tone === "warning"
-          ? dark
-            ? "amberDark"
-            : "amber"
+          ? "amber"
           : tone === "cobalt"
             ? "cobalt"
-            : dark
-              ? "slateDark"
-              : "secondary";
+            : "secondary";
 
   return <Badge variant={variant}>{children}</Badge>;
 }
@@ -94,7 +70,7 @@ export function humanizeTag(tag: string): string {
     CONTRARIAN_FADE: "Contrarian fade",
     EARLY_OPPORTUNITY: "Early setup",
     TRENDING_INFLOW: "Trending inflow",
-    HIGH_TALK_LOW_TRADE: "High talk / low trade",
+    HIGH_TALK_LOW_TRADE: "High talk, low trade",
     STALE_THESIS: "Stale thesis",
     BACKER_FLIP_DETECTED: "Backer flipped",
   };

@@ -14,7 +14,6 @@ import {
 
 interface QuickCommand {
   id: string;
-  group: "Destinations" | "Live Presets" | "Quick Actions";
   label: string;
   meta: string;
   href: string;
@@ -24,15 +23,13 @@ interface QuickCommand {
 const COMMANDS: QuickCommand[] = [
   {
     id: "nav-radar",
-    group: "Destinations",
     label: "Conviction Radar",
-    meta: "Reach vs. verified evidence divergence",
+    meta: "Reach vs. verified evidence divergence across live Centaur theses",
     href: "/",
     icon: "radar",
   },
   {
     id: "nav-xray",
-    group: "Destinations",
     label: "Live Book X-Ray",
     meta: "Paste any Hyperliquid 0x wallet or multi-asset book",
     href: "/xray",
@@ -40,7 +37,6 @@ const COMMANDS: QuickCommand[] = [
   },
   {
     id: "nav-gate",
-    group: "Destinations",
     label: "Pre-Trade Gate & MCP Firewall",
     meta: "Deterministic PASS / CAUTION / BLOCK + AI agent MCP",
     href: "/gate",
@@ -48,33 +44,29 @@ const COMMANDS: QuickCommand[] = [
   },
   {
     id: "nav-graveyard",
-    group: "Destinations",
     label: "Thesis Graveyard",
-    meta: "Recently invalidated theses & backer exit discipline",
+    meta: "Recently invalidated theses and backer exit discipline",
     href: "/#graveyard",
     icon: "graveyard",
   },
   {
     id: "preset-nvda",
-    group: "Live Presets",
-    label: "Inspect NVDA Bull vs. Bear Crux Debate (#7237)",
-    meta: "Live Reach 91% Bull vs. Evidence 55% Bull compression",
+    label: "NVDA Bull vs. Bear Debate (#7237)",
+    meta: "Live reach 91% bull vs. verified evidence 55% bull",
     href: "/debates/7237",
     icon: "radar",
   },
   {
     id: "preset-whale",
-    group: "Live Presets",
     label: "X-Ray Live Hyperliquid Whale (39 Open Perps)",
-    meta: "0xf5d8...ad53 · Real-time on-chain positions",
+    meta: "0xf5d8...ad53 live on-chain open positions",
     href: "/xray?address=0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
     icon: "xray",
   },
   {
     id: "preset-gate-nvda",
-    group: "Quick Actions",
     label: "Run Pre-Trade Gate on NVDA Long",
-    meta: "6-check deterministic risk verdict + specialist alternatives",
+    meta: "6-check deterministic risk verdict and specialist alternatives",
     href: "/gate?asset=NVDA&direction=long",
     icon: "gate",
   },
@@ -97,9 +89,7 @@ export function CommandPalette({
     if (!q) return COMMANDS;
     return COMMANDS.filter(
       (c) =>
-        c.label.toLowerCase().includes(q) ||
-        c.meta.toLowerCase().includes(q) ||
-        c.group.toLowerCase().includes(q)
+        c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q)
     );
   }, [query]);
 
@@ -148,16 +138,16 @@ export function CommandPalette({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="CRUX Command Palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 px-4 pt-[14vh] backdrop-blur-[2px]"
+      aria-label="Crux Command Palette"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-[14vh] backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-[10px] border border-[var(--color-rule)] bg-white shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d121d] shadow-[0_24px_64px_rgba(0,0,0,0.75)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 border-b border-[var(--color-rule)] px-4 py-3">
-          <Search className="h-4 w-4 text-[var(--color-ink-3)]" />
+        <div className="flex items-center gap-2.5 border-b border-slate-800 px-4 py-3.5">
+          <Search className="h-4 w-4 text-slate-400" />
           <input
             ref={inputRef}
             type="text"
@@ -167,13 +157,13 @@ export function CommandPalette({
               setActiveIndex(0);
             }}
             placeholder="Jump to a screen, ticker debate, or Hyperliquid whale..."
-            className="flex-1 bg-transparent text-[14px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-3)] focus:outline-none"
+            className="flex-1 bg-transparent text-[14px] text-white placeholder:text-slate-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="rounded p-1 text-[var(--color-ink-3)] hover:bg-[var(--color-paper-2)] hover:text-[var(--color-ink)]"
+            className="rounded-md p-1 text-slate-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -181,7 +171,7 @@ export function CommandPalette({
 
         <div className="max-h-[340px] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-[13px] text-[var(--color-ink-3)]">
+            <div className="py-8 text-center text-[13px] text-slate-400">
               No matching commands. Try “NVDA”, “Whale”, “X-Ray”, or “Gate”.
             </div>
           ) : (
@@ -197,32 +187,30 @@ export function CommandPalette({
                     router.push(cmd.href);
                     onClose();
                   }}
-                  className={`flex w-full items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors cursor-pointer ${
                     selected
-                      ? "bg-[var(--color-accent-soft)] text-[var(--color-ink)]"
-                      : "text-[var(--color-ink-2)] hover:bg-[var(--color-paper)]"
+                      ? "bg-blue-500/15 text-white"
+                      : "text-slate-300 hover:bg-white/[0.04]"
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
-                        selected
-                          ? "text-[var(--color-accent)]"
-                          : "text-[var(--color-ink-3)]"
+                        selected ? "text-blue-400" : "text-slate-500"
                       }`}
                     />
                     <div className="min-w-0">
-                      <div className="truncate text-[13px] font-medium text-[var(--color-ink)]">
+                      <div className="truncate text-[13.5px] font-medium text-slate-100">
                         {cmd.label}
                       </div>
-                      <div className="truncate text-[12px] text-[var(--color-ink-3)]">
+                      <div className="truncate text-[12px] text-slate-400">
                         {cmd.meta}
                       </div>
                     </div>
                   </div>
                   <ArrowRight
                     className={`h-3.5 w-3.5 shrink-0 ${
-                      selected ? "text-[var(--color-accent)]" : "opacity-0"
+                      selected ? "text-blue-400" : "opacity-0"
                     }`}
                   />
                 </button>
@@ -231,9 +219,9 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--color-rule)] bg-[var(--color-paper)] px-4 py-2 text-[11px] text-[var(--color-ink-3)] num">
-          <span>↑↓ Navigate · ↵ Open · Esc Close</span>
-          <span>CRUX · Centaur v2</span>
+        <div className="flex items-center justify-between border-t border-slate-800 bg-[#090d16] px-4 py-2.5 text-[11.5px] text-slate-500 num">
+          <span>Arrows to navigate, Enter to open, Esc to close</span>
+          <span>Centaur v2</span>
         </div>
       </div>
     </div>
