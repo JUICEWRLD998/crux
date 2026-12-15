@@ -1,16 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #07090d;
-  --bg-surface: #0e131b;
-  --bg-elevated: #141b26;
-  --border-subtle: #1f2937;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --accent-evidence: #10b981;
-  --accent-hype: #f59e0b;
-  --accent-danger: #ef4444;
-  --accent-cyan: #22d3ee;
+  /* Data Terminal Tokens (tasteskill v2 — seed 1580015857) */
+  --ground: #171719;
+  --surface: #131217;
+  --raised: #212023;
+  --border: #222224;
+  --rule: #1b1a1f;
+  --control: #3a3a3e;
+  --text: #ffffff;
+  --muted: #8a8c92;
+  --accent: #4a8ad6;
+  --positive: #44a282;
+  --negative: #e5566f;
+  --warning: #d9a441;
+
+  /* Data marks */
+  --chart-1: #f2f2f3;
+  --chart-2: #e5566f;
+  --chart-3: #4a8ad6;
+
+  /* Quiet status pills (data only, never chrome) */
+  --pill-positive-bg: #1b2828;
+  --pill-positive-ink: #5fc39c;
+  --pill-negative-bg: #2c1a20;
+  --pill-negative-ink: #e5566f;
+  --pill-warning-bg: #2a2416;
+  --pill-warning-ink: #d9a441;
+  --pill-neutral-bg: #212023;
+  --pill-neutral-ink: #bdbdc0;
+
+  /* Geometry & rhythm */
+  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.2);
+  --radius-card: 6px;
+  --radius-control: 999px;
+  --row-height: 42px;
+  --rail-width: 54px;
+  --gap: 24px;
+  --pad: 28px;
+  --control-height: 34px;
+
+  /* Motion (Emil Kowalski custom curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 * {
@@ -19,13 +51,193 @@
 
 html,
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--ground);
+  color: var(--text);
+  font-family: var(--font-public-sans), "Public Sans", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.font-mono-tabular {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+/* Stacking tabular monospace figures — Data Terminal face */
+.num,
+.font-mono-num {
+  font-family: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* Primary terminal card: darker than ground, 1px hairline, subtle card shadow only */
+.term-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle inset sub-panel inside a card */
+.term-inset {
+  background-color: var(--ground);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* The Style's Move: 1px accent line exactly as wide as its label on the nearest edge */
+.term-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height);
+  padding: 0 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 150ms var(--ease-out);
+  cursor: pointer;
+}
+
+.term-tab:hover {
+  color: var(--text);
+}
+
+.term-tab[data-active="true"] {
+  color: var(--text);
+}
+
+.term-tab[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+/* Outlined quiet control button */
+.term-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-height);
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid var(--control);
+  background-color: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.term-btn:hover {
+  background-color: var(--raised);
+  border-color: #4f4f55;
+}
+
+.term-btn:active {
+  transform: scale(0.98);
+}
+
+.term-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Inverted high-contrast primary action (one per screen) */
+.term-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-height);
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 1px solid #ffffff;
+  background-color: #ffffff;
+  color: #131217;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 140ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.term-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.term-btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Focus rings for full keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Clean table styling: rules & alignment, no zebra striping */
+.term-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.term-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.term-table td {
+  height: var(--row-height);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.term-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.term-table tbody tr {
+  transition: background-color 120ms var(--ease-out);
+}
+
+.term-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+/* Safe Centaur source HTML inside evidence drawers */
+.centaur-source-html a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.centaur-source-html blockquote {
+  border-left: 2px solid var(--control);
+  padding-left: 10px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

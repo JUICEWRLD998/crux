@@ -16,6 +16,7 @@ build/
 # Local runtime data & smoke-test output snapshots
 data/
 .crux-smoke-report.json
+.taste-skill/
 
 # Logs & debug
 npm-debug.log*
