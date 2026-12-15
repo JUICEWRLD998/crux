@@ -12,6 +12,7 @@
     "test": "vitest run",
     "smoke": "tsx scripts/smoke-test-centaur.ts",
     "verify:engine": "tsx scripts/verify-engine.ts",
+    "verify:ai": "tsx scripts/verify-ai.ts",
     "bot:dev": "tsx src/bot/runner.ts",
     "mcp": "tsx src/mcp/server.ts"
   },

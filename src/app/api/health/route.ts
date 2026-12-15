@@ -7,11 +7,8 @@ export async function GET() {
     phase: 0,
     configured: {
       centaurApiKey: Boolean(process.env.CENTAUR_API_KEY),
-      aiProvider: Boolean(
-        process.env.GEMINI_API_KEY ||
-          process.env.OPENAI_API_KEY ||
-          process.env.ANTHROPIC_API_KEY
-      ),
+      aiProvider: Boolean(process.env.OPENROUTER_API_KEY),
+      aiModel: process.env.OPENROUTER_MODEL || "google/gemini-3.8-flash",
       telegramBot: Boolean(process.env.TELEGRAM_BOT_TOKEN),
       kvStore: Boolean(
         process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN

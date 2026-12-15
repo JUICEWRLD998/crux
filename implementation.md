@@ -393,7 +393,7 @@ Outputs:
 | Variable | Required? | Purpose |
 |---|---|---|
 | `CENTAUR_API_KEY` | **Required** | Powers all 14+ Centaur v2 endpoints across Web, TG Bot, and MCP |
-| `GEMINI_API_KEY` *(or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`)* | Optional *(recommended)* | Enables streaming AI Red-Team Analyst, Anti-Supertake translator, and Polymarket matcher (graceful deterministic fallback without it) |
+| `OPENROUTER_API_KEY` *(+ `OPENROUTER_MODEL`, default `google/gemini-2.5-flash`)* | Optional *(recommended)* | Enables streaming AI Red-Team Analyst, Anti-Supertake translator, and Q&A via OpenRouter (graceful deterministic fallback without it) |
 | `TELEGRAM_BOT_TOKEN` | Optional *(for TG Bot)* | Runs `@CruxCentaurBot` via webhook or `npm run bot:dev` |
 | `KV_REST_API_URL` & `KV_REST_API_TOKEN` | Optional *(prod Vercel)* | Persists shared `/xray/[id]` snapshots & TG `/watch` subscriptions (local JSON fallback in dev) |
 | `NEXT_PUBLIC_APP_URL` | Optional *(prod Vercel)* | Base URL for shareable OG cards & Telegram deep links |
