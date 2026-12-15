@@ -167,7 +167,7 @@ export function ConvictionQuadrant({
                 y1={y}
                 x2={W - padR}
                 y2={y}
-                stroke={t === 0 ? "#2c2c30" : "#1f1e24"}
+                stroke={t === 0 ? "#334155" : "rgba(255,255,255,0.07)"}
                 strokeWidth={t === 0 ? 1.25 : 1}
               />
               {t > 0 && t < 100 && (
@@ -176,7 +176,7 @@ export function ConvictionQuadrant({
                   y1={padT}
                   x2={x}
                   y2={padT + plotH}
-                  stroke="#1b1a20"
+                  stroke="rgba(255,255,255,0.05)"
                   strokeWidth={1}
                 />
               )}
@@ -184,7 +184,7 @@ export function ConvictionQuadrant({
                 x={padL - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#8a8c92"
+                fill="#94a3b8"
                 fontSize="11"
                 className="num"
               >
@@ -194,7 +194,7 @@ export function ConvictionQuadrant({
                 x={x}
                 y={H - 18}
                 textAnchor="middle"
-                fill="#8a8c92"
+                fill="#94a3b8"
                 fontSize="11"
                 className="num"
               >
@@ -328,8 +328,8 @@ export function ConvictionQuadrant({
                 width={pillW}
                 height={15}
                 rx={3}
-                fill="#131217"
-                fillOpacity={0.9}
+                fill="#0d1320"
+                fillOpacity={0.92}
               />
               <text
                 x={lbl.lx}
