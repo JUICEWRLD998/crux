@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { ScoredThesis } from "@/lib/crux/conviction";
 
 interface ConvictionQuadrantProps {
@@ -20,34 +21,132 @@ export function ConvictionQuadrant({
   selectedId,
   onSelect,
 }: ConvictionQuadrantProps) {
-  // SVG coordinate system: clean 720x350 plot with crisp margins
-  const W = 720;
-  const H = 350;
-  const padL = 46;
-  const padR = 24;
-  const padT = 20;
-  const padB = 38;
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+
+  // Tall, crisp aspect matched cleanly to the adjacent Selected Thesis Inspector
+  const W = 740;
+  const H = 396;
+  const padL = 48;
+  const padR = 26;
+  const padT = 22;
+  const padB = 42;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
-  const toX = (reach: number) => padL + (Math.max(0, Math.min(100, reach)) / 100) * plotW;
+  const toX = (reach: number) =>
+    padL + (Math.max(0, Math.min(100, reach)) / 100) * plotW;
   const toY = (evidence: number) =>
     padT + plotH - (Math.max(0, Math.min(100, evidence)) / 100) * plotH;
 
   const ticks = [0, 25, 50, 75, 100];
 
-  // Decide which labels to show cleanly without overlapping
-  const labelIds = new Set<number>();
-  if (selectedId != null) labelIds.add(selectedId);
-  const byExtreme = [...theses].sort(
-    (a, b) => Math.abs(b.divergenceDelta) - Math.abs(a.divergenceDelta)
-  );
-  for (const t of byExtreme.slice(0, 7)) {
-    labelIds.add(t.id);
-  }
+  // Prioritize active/hovered node first, then highest-divergence non-overlapping nodes
+  const focusId = hoveredId ?? selectedId;
+  const priorityOrder = [...theses].sort((a, b) => {
+    if (a.id === focusId) return -1;
+    if (b.id === focusId) return 1;
+    return Math.abs(b.divergenceDelta) - Math.abs(a.divergenceDelta);
+  });
 
-  // Simple collision avoidance for text labels
-  const placedLabels: Array<{ x: number; y: number }> = [];
+  const labelAnchorMap = new Map<
+    number,
+    { lx: number; ly: number; anchor: "start" | "end"; text: string }
+  >();
+  const occupiedBoxes: Array<{ x1: number; y1: number; x2: number; y2: number }> =
+    [];
+
+  // Reserve dot centers so labels never draw over another circle
+  const dotPoints = theses.map((t) => ({
+    id: t.id,
+    cx: toX(t.reachScore),
+    cy: toY(t.evidenceScore),
+    r: Math.min(10, Math.max(5.5, 4.5 + Math.sqrt(t.backerCount) * 0.9)),
+  }));
+
+  for (const t of priorityOrder) {
+    const isFocus = t.id === focusId;
+    if (!isFocus && labelAnchorMap.size >= 5) continue;
+
+    const pt = dotPoints.find((p) => p.id === t.id)!;
+    const text = `${t.asset.symbol} ${t.side === "short" ? "S" : "L"}`;
+    const estW = text.length * 7.2 + 10;
+    const estH = 18;
+
+    // Try 4 candidate positions around the dot (left, above, right, below)
+    const candidates: Array<{
+      lx: number;
+      ly: number;
+      anchor: "start" | "end";
+      x1: number;
+      y1: number;
+      x2: number;
+      y2: number;
+    }> = [
+      {
+        lx: pt.cx - pt.r - 8,
+        ly: pt.cy + 4,
+        anchor: "end",
+        x1: pt.cx - pt.r - 8 - estW,
+        y1: pt.cy - estH / 2,
+        x2: pt.cx - pt.r - 6,
+        y2: pt.cy + estH / 2,
+      },
+      {
+        lx: pt.cx + pt.r + 8,
+        ly: pt.cy + 4,
+        anchor: "start",
+        x1: pt.cx + pt.r + 6,
+        y1: pt.cy - estH / 2,
+        x2: pt.cx + pt.r + 8 + estW,
+        y2: pt.cy + estH / 2,
+      },
+      {
+        lx: pt.cx - pt.r - 4,
+        ly: pt.cy - pt.r - 6,
+        anchor: "end",
+        x1: pt.cx - pt.r - 4 - estW,
+        y1: pt.cy - pt.r - 18,
+        x2: pt.cx - pt.r - 2,
+        y2: pt.cy - pt.r - 2,
+      },
+      {
+        lx: pt.cx + pt.r + 4,
+        ly: pt.cy - pt.r - 6,
+        anchor: "start",
+        x1: pt.cx + pt.r + 2,
+        y1: pt.cy - pt.r - 18,
+        x2: pt.cx + pt.r + 4 + estW,
+        y2: pt.cy - pt.r - 2,
+      },
+    ];
+
+    for (const c of candidates) {
+      if (c.x1 < padL + 2 || c.x2 > W - padR - 2 || c.y1 < padT + 18 || c.y2 > padT + plotH - 18) {
+        continue;
+      }
+      const hitsLabel = occupiedBoxes.some(
+        (b) => !(c.x2 < b.x1 || c.x1 > b.x2 || c.y2 < b.y1 || c.y1 > b.y2)
+      );
+      const hitsDot = dotPoints.some(
+        (d) =>
+          d.id !== t.id &&
+          d.cx + d.r + 2 > c.x1 &&
+          d.cx - d.r - 2 < c.x2 &&
+          d.cy + d.r + 2 > c.y1 &&
+          d.cy - d.r - 2 < c.y2
+      );
+      if (!hitsLabel && (!hitsDot || isFocus)) {
+        labelAnchorMap.set(t.id, {
+          lx: c.lx,
+          ly: c.ly,
+          anchor: c.anchor,
+          text,
+        });
+        occupiedBoxes.push({ x1: c.x1, y1: c.y1, x2: c.x2, y2: c.y2 });
+        break;
+      }
+    }
+  }
 
   return (
     <div className="w-full">
@@ -57,7 +156,7 @@ export function ConvictionQuadrant({
         role="img"
         aria-label="Scatter plot comparing Centaur popularity reach score against verified evidence conviction score across live market theses"
       >
-        {/* Subtle horizontal and vertical gridlines (4 steps) */}
+        {/* Subtle horizontal and vertical gridlines */}
         {ticks.map((t) => {
           const y = toY(t);
           const x = toX(t);
@@ -81,7 +180,6 @@ export function ConvictionQuadrant({
                   strokeWidth={1}
                 />
               )}
-              {/* Y-axis ticks */}
               <text
                 x={padL - 10}
                 y={y + 4}
@@ -92,10 +190,9 @@ export function ConvictionQuadrant({
               >
                 {t}
               </text>
-              {/* X-axis ticks */}
               <text
                 x={x}
-                y={H - 16}
+                y={H - 18}
                 textAnchor="middle"
                 fill="#8a8c92"
                 fontSize="11"
@@ -107,7 +204,7 @@ export function ConvictionQuadrant({
           );
         })}
 
-        {/* Equilibrium diagonal: Reach = Evidence */}
+        {/* Equilibrium diagonal */}
         <line
           x1={toX(0)}
           y1={toY(0)}
@@ -118,8 +215,14 @@ export function ConvictionQuadrant({
           strokeDasharray="4 4"
         />
 
-        {/* Quiet corner quadrant labels */}
-        <text x={padL + 10} y={padT + 16} fill="#5fc39c" fontSize="11" fontWeight="500">
+        {/* Quiet corner labels */}
+        <text
+          x={padL + 10}
+          y={padT + 16}
+          fill="#5fc39c"
+          fontSize="11.5"
+          fontWeight="500"
+        >
           Quiet conviction (low reach, high evidence)
         </text>
         <text
@@ -127,7 +230,7 @@ export function ConvictionQuadrant({
           y={padT + 16}
           textAnchor="end"
           fill="#8a8c92"
-          fontSize="11"
+          fontSize="11.5"
         >
           Validated consensus
         </text>
@@ -136,7 +239,7 @@ export function ConvictionQuadrant({
           y={padT + plotH - 10}
           textAnchor="end"
           fill="#e5566f"
-          fontSize="11"
+          fontSize="11.5"
           fontWeight="500"
         >
           Hype trap (high reach, weak evidence)
@@ -148,42 +251,29 @@ export function ConvictionQuadrant({
           y={H - 2}
           textAnchor="middle"
           fill="#8a8c92"
-          fontSize="11"
+          fontSize="11.5"
         >
           Centaur reach score (popularity weight)
         </text>
         <text
-          x={13}
+          x={14}
           y={padT + plotH / 2}
           textAnchor="middle"
           fill="#8a8c92"
-          fontSize="11"
-          transform={`rotate(-90 13 ${padT + plotH / 2})`}
+          fontSize="11.5"
+          transform={`rotate(-90 14 ${padT + plotH / 2})`}
         >
           Verified evidence score
         </text>
 
-        {/* Data points */}
+        {/* Circles first so labels always sit cleanly on top */}
         {theses.map((t) => {
           const cx = toX(t.reachScore);
           const cy = toY(t.evidenceScore);
           const isSelected = t.id === selectedId;
+          const isHovered = t.id === hoveredId;
           const fill = COLOR_BY_QUADRANT[t.quadrant];
           const r = Math.min(10, Math.max(5.5, 4.5 + Math.sqrt(t.backerCount) * 0.9));
-
-          // Check label placement collision
-          let showLabel = labelIds.has(t.id);
-          const lx = cx > W - 110 ? cx - r - 6 : cx + r + 6;
-          const anchor = cx > W - 110 ? "end" : "start";
-          const ly = cy + 3.5;
-
-          if (showLabel && !isSelected) {
-            const collides = placedLabels.some(
-              (p) => Math.abs(p.x - cx) < 58 && Math.abs(p.y - cy) < 16
-            );
-            if (collides) showLabel = false;
-          }
-          if (showLabel) placedLabels.push({ x: cx, y: cy });
 
           return (
             <g
@@ -192,6 +282,8 @@ export function ConvictionQuadrant({
               tabIndex={0}
               aria-label={`${t.asset.symbol} ${t.side}: reach ${t.reachScore}, evidence ${t.evidenceScore}`}
               onClick={() => onSelect(t)}
+              onMouseEnter={() => setHoveredId(t.id)}
+              onMouseLeave={() => setHoveredId(null)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
@@ -200,13 +292,13 @@ export function ConvictionQuadrant({
               }}
               className="cursor-pointer outline-none"
             >
-              {isSelected && (
+              {(isSelected || isHovered) && (
                 <circle
                   cx={cx}
                   cy={cy}
                   r={r + 5}
                   fill="none"
-                  stroke="#ffffff"
+                  stroke={isSelected ? "#ffffff" : "#8a8c92"}
                   strokeWidth={1.5}
                 />
               )}
@@ -215,29 +307,47 @@ export function ConvictionQuadrant({
                 cy={cy}
                 r={r}
                 fill={fill}
-                fillOpacity={isSelected ? 1 : 0.84}
+                fillOpacity={isSelected || isHovered ? 1 : 0.84}
                 stroke="#131217"
                 strokeWidth={1.25}
               />
-              {showLabel && (
-                <text
-                  x={lx}
-                  y={ly}
-                  textAnchor={anchor}
-                  fill={isSelected ? "#ffffff" : "#cfd1d6"}
-                  fontSize={isSelected ? "11.5" : "11"}
-                  fontWeight={isSelected ? "600" : "500"}
-                  className="num"
-                >
-                  {t.asset.symbol} {t.side === "short" ? "S" : "L"}
-                </text>
-              )}
+            </g>
+          );
+        })}
+
+        {/* Collision-free ticker labels with subtle surface backing */}
+        {Array.from(labelAnchorMap.entries()).map(([id, lbl]) => {
+          const isFocus = id === focusId;
+          const pillW = lbl.text.length * 7 + 8;
+          const rectX = lbl.anchor === "end" ? lbl.lx - pillW + 4 : lbl.lx - 4;
+          return (
+            <g key={`lbl-${id}`} className="pointer-events-none">
+              <rect
+                x={rectX}
+                y={lbl.ly - 11.5}
+                width={pillW}
+                height={15}
+                rx={3}
+                fill="#131217"
+                fillOpacity={0.9}
+              />
+              <text
+                x={lbl.lx}
+                y={lbl.ly}
+                textAnchor={lbl.anchor}
+                fill={isFocus ? "#ffffff" : "#d5d6db"}
+                fontSize="11"
+                fontWeight={isFocus ? "600" : "500"}
+                className="num"
+              >
+                {lbl.text}
+              </text>
             </g>
           );
         })}
       </svg>
 
-      {/* Matched inline legend right under plot (no floating gap) */}
+      {/* Matched inline legend right under plot */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)] pt-3 text-[12px] text-[var(--muted)]">
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
@@ -257,7 +367,7 @@ export function ConvictionQuadrant({
             Fading / stale
           </span>
         </div>
-        <span className="num">Dot size = backer count · Click any node to inspect</span>
+        <span className="num">Dot size = backers · Click any node</span>
       </div>
     </div>
   );

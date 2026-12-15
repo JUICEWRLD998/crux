@@ -162,7 +162,11 @@ export function ConvictionRadarClient({
 
       {/* Asset-Class Underline Tabs + Single-Row Signal Strip */}
       <div className="flex flex-col gap-3 border-b border-[var(--border)] sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-5" role="tablist" aria-label="Asset class filter">
+        <div
+          className="flex items-center gap-5 overflow-x-auto whitespace-nowrap"
+          role="tablist"
+          aria-label="Asset class filter"
+        >
           {CLASS_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -171,7 +175,7 @@ export function ConvictionRadarClient({
               aria-selected={assetClass === tab.id}
               data-active={assetClass === tab.id ? "true" : "false"}
               onClick={() => void loadClass(tab.id)}
-              className="term-tab"
+              className="term-tab shrink-0"
             >
               {tab.label}
             </button>
@@ -200,8 +204,8 @@ export function ConvictionRadarClient({
         </div>
       )}
 
-      {/* Primary Hero Grid: Quadrant (8 cols) + Live Selected Inspector (4 cols), shared bottom edge */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {/* Primary Hero Grid: Quadrant (8 cols) + Live Selected Inspector (4 cols) */}
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <section className="term-card flex flex-col p-5 lg:col-span-8">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <div>
@@ -472,12 +476,12 @@ export function ConvictionRadarClient({
                             {row.side === "long" ? "Long" : "Short"}
                           </span>
                           {row.debate && (
-                            <span className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[#cfd1d6]">
+                            <span className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[11px] text-[#cfd1d6]">
                               Debate
                             </span>
                           )}
                         </div>
-                        <p className="truncate text-[12px] text-[var(--muted)]">
+                        <p className="truncate text-[13px] text-[var(--muted)]">
                           {row.title}
                         </p>
                       </td>

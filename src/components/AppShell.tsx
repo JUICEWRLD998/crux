@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area (offset 54px on desktop, bottom-bar safe on mobile) */}
       <div className="flex min-h-screen flex-col pb-16 md:pl-[54px] md:pb-0">
         {/* Compact Terminal Context Header (48px, real product identity + scope + destinations) */}
-        <header className="sticky top-0 z-20 flex h-12 items-center justify-between border-b border-[var(--border)] bg-[var(--ground)]/95 px-4 backdrop-blur-sm md:px-8">
+        <header className="sticky top-0 z-20 flex h-12 items-center justify-between border-b border-[var(--border)] bg-[var(--ground)]/95 px-5 backdrop-blur-sm md:px-8">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
               <span className="md:hidden">
@@ -170,7 +170,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 md:px-8 md:py-7">
+        <main className="mx-auto w-full max-w-[1360px] flex-1 px-5 py-6 md:px-8 md:py-7">
           {children}
         </main>
       </div>

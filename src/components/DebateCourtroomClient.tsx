@@ -83,17 +83,17 @@ function ThesisColumnCard({
               <div className="text-[11px] font-medium text-[var(--positive)]">
                 Must be true
               </div>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#e2e3e7]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#e2e3e7]">
                 {thesis.mustBeTrue}
               </p>
             </div>
           )}
           {thesis.wrongIf && (
             <div className="term-inset p-3">
-              <div className="text-[11px] font-medium text-[var(--negative)]">
+              <div className="text-[12px] font-medium text-[var(--negative)]">
                 Wrong if (invalidation)
               </div>
-              <p className="mt-1 text-[12px] leading-relaxed text-[#e2e3e7]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#e2e3e7]">
                 {thesis.wrongIf}
               </p>
             </div>
@@ -185,20 +185,17 @@ export function DebateCourtroomClient({
         <div className="term-card flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="num text-[14px] font-semibold text-white">
-                {debate.asset.symbol}
-              </span>
-              <span className="text-[13px] text-[var(--muted)]">
-                {debate.asset.name}
-              </span>
+              <h1 className="text-[22px] font-semibold tracking-tight text-white">
+                {debate.asset.symbol} debate courtroom
+              </h1>
               <StatusPill tone="neutral">{debate.asset.assetClass}</StatusPill>
               <span className="num text-[12px] text-[var(--muted)]">
                 Thesis #{primary.id}
               </span>
             </div>
-            <h1 className="text-[22px] font-semibold leading-snug tracking-tight text-white">
+            <p className="max-w-3xl text-[15px] leading-snug text-[#e2e3e7]">
               {debate.cruxQuestion || primary.title}
-            </h1>
+            </p>
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-2.5">
@@ -640,7 +637,7 @@ export function DebateCourtroomClient({
                     </div>
                   </div>
                   <div
-                    className="centaur-source-html whitespace-pre-wrap text-[12px] leading-relaxed text-[#d9dbe0]"
+                    className="centaur-source-html whitespace-pre-wrap text-[13px] leading-relaxed text-[#d9dbe0]"
                     dangerouslySetInnerHTML={{ __html: sp.safeHtml }}
                   />
                 </article>
