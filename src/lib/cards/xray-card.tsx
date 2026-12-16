@@ -1,3 +1,4 @@
+import React from "react";
 import type { BookXrayPayload, PositionRiskStatus } from "@/lib/crux/xray";
 
 function gradePalette(grade: BookXrayPayload["resilienceGrade"]) {

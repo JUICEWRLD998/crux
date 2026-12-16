@@ -1,3 +1,4 @@
+import type { ConvictionRadarPayload, ScoredThesis } from "../lib/crux/conviction";
 import type { CruxDebatePayload } from "../lib/crux/debate";
 import type { TradeGatePayload } from "../lib/crux/gate";
 import type { WatchAlertItem } from "../lib/crux/watch";
@@ -19,6 +20,13 @@ export function getAppBaseUrl(): string {
   );
 }
 
+/**
+ * Telegram rejects non-HTTPS or localhost URLs in InlineKeyboard .url() buttons.
+ */
+export function isPublicHttpsUrl(url: string): boolean {
+  return /^https:\/\/(?!localhost\b|127\.0\.0\.1\b)/i.test(url);
+}
+
 function formatUsdCompact(val: number | null): string {
   if (val === null || !Number.isFinite(val)) return "N/A";
   const abs = Math.abs(val);
@@ -36,15 +44,73 @@ export function formatWelcomeHtml(): string {
     `Re-scores live market narratives by verified 30D skill and active holdings instead of social reach.`,
     ``,
     `<b>Commands:</b>`,
-    `• <code>/xray 0x...</code> or <code>/xray BTC long, NVDA long</code> — Stress-test a book &amp; get a shareable PNG X-Ray Card`,
-    `• <code>/check BTC long</code> or <code>/check AI capex pushes GPUs higher</code> — 6-point Pre-Trade Gate (PASS / CAUTION / BLOCK)`,
+    `• <code>/radar</code> or <code>/radar quiet</code> — Live Conviction Radar (Hype Traps vs. Quiet Conviction)`,
+    `• <code>/xray 0x...</code> or paste any <code>0x</code> address — Live Hyperliquid Book X-Ray + PNG Card`,
+    `• <code>/xray BTC long, NVDA long</code> — Stress-test a multi-asset book`,
+    `• <code>/check BTC long</code> or plain-English take — 6-point Pre-Trade Gate (PASS / CAUTION / BLOCK)`,
     `• <code>/debate NVDA</code> — Bull vs. Bear Crux Scorecard (Reach vs. Verified Evidence)`,
     `• <code>/ask Why is BTC long a hype trap?</code> — Grounded AI Red-Team Analyst`,
     `• <code>/watch 0x...</code> or <code>/watch BTC</code> — Subscribe to live Thesis Stop-Loss alerts`,
     `• <code>/watchlist</code> / <code>/unwatch</code> — Manage active watch subscriptions`,
-    `• <code>/testalert</code> — Preview a live Thesis Stop-Loss alert from Centaur's Thesis Graveyard`,
+    `• <code>/testalert</code> — Preview a live Thesis Stop-Loss alert from Centaur's Graveyard`,
     ``,
     `Tap a quick action below to run live Centaur intelligence now:`,
+  ].join("\n");
+}
+
+export function formatRadarHtml(
+  radar: ConvictionRadarPayload,
+  filter: "traps" | "quiet" | "debates" | "all"
+): string {
+  const base = getAppBaseUrl();
+
+  let list: ScoredThesis[];
+  let title: string;
+  if (filter === "traps") {
+    list = [...radar.hypeTraps].sort(
+      (a, b) => a.divergenceDelta - b.divergenceDelta
+    );
+    title = "Top Live Hype Traps (High Reach, Weak Skill)";
+  } else if (filter === "quiet") {
+    list = [...radar.quietConviction].sort(
+      (a, b) => b.evidenceScore - a.evidenceScore
+    );
+    title = "Quiet Conviction (High Skill, Low Hype)";
+  } else if (filter === "debates") {
+    list = radar.activeDebates;
+    title = "Active Bull vs. Bear Crux Debates";
+  } else {
+    list = [...radar.scoredTheses].sort(
+      (a, b) => Math.abs(b.divergenceDelta) - Math.abs(a.divergenceDelta)
+    );
+    title = "Widest Reach vs. Verified Evidence Gaps";
+  }
+
+  const rows = list.slice(0, 6).map((t, idx) => {
+    const icon =
+      t.quadrant === "hype_trap"
+        ? "🔴"
+        : t.quadrant === "quiet_conviction" ||
+            t.quadrant === "validated_consensus"
+          ? "🟢"
+          : "⚪";
+    const delta = `${t.divergenceDelta >= 0 ? "+" : ""}${t.divergenceDelta}`;
+    return [
+      `${idx + 1}. ${icon} <b>${escapeHtml(t.asset.symbol)} ${t.side.toUpperCase()}</b> — <code>${delta} pts</code> (Reach ${t.reachScore.toFixed(0)} → Evidence <b>${t.evidenceScore.toFixed(0)}</b>)`,
+      `    ${escapeHtml(t.title)}`,
+      `    <i>Holders: ${t.activeHolderCount}/${t.analyzedBackers} | Talk: ${t.talkOnlyRatioPct}% | /debate ${escapeHtml(t.asset.symbol)}</i>`,
+    ].join("\n");
+  });
+
+  return [
+    `<b>CRUX Conviction Radar — ${escapeHtml(title)}</b>`,
+    `Live scan: <b>${radar.hypeTraps.length}</b> hype traps | <b>${radar.activeDebates.length}</b> debates | <b>${radar.signalHighlights.crowdFadeCount}</b> crowd fade | <b>${radar.signalHighlights.smartMoneyCount}</b> smart money`,
+    ``,
+    ...(rows.length > 0
+      ? rows
+      : ["<i>No theses matched this filter right now. Try Hype Traps or All.</i>"]),
+    ``,
+    `Full interactive terminal: ${escapeHtml(base)}`,
   ].join("\n");
 }
 
@@ -73,7 +139,7 @@ export function formatXrayCaptionHtml(
     `<b>Top Book Risks:</b>`,
     riskLines,
     ``,
-    `Full interactive report: ${escapeHtml(`${base}/xray/${shareId}`)}`,
+    `Interactive report: ${escapeHtml(`${base}/xray/${shareId}`)}`,
   ];
 
   // Telegram photo captions have a 1024-char cap

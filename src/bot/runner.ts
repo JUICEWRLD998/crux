@@ -3,7 +3,7 @@ dotenv.config({ path: ".env.local", quiet: true });
 dotenv.config({ path: ".env", quiet: true });
 
 import { pollAllWatchSubscriptions } from "../lib/crux/watch";
-import { createCruxBot } from "./bot";
+import { BOT_COMMANDS, createCruxBot } from "./bot";
 import { formatWatchAlertHtml } from "./formatters";
 
 const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
@@ -46,17 +46,7 @@ async function runWatchCycle() {
 let timer: NodeJS.Timeout | null = null;
 
 async function start() {
-  await bot.api.setMyCommands([
-    { command: "start", description: "Launch Crux menu & quick-try buttons" },
-    { command: "xray", description: "X-Ray a Hyperliquid 0x wallet or multi-asset book" },
-    { command: "check", description: "Run 6-point Pre-Trade Gate on a ticker or take" },
-    { command: "debate", description: "Bull vs. Bear Crux Debate (Reach vs. Evidence)" },
-    { command: "ask", description: "Ask the grounded AI Red-Team Analyst" },
-    { command: "watch", description: "Subscribe to live Thesis Stop-Loss alerts" },
-    { command: "watchlist", description: "List active watches in this chat" },
-    { command: "unwatch", description: "Remove watch subscriptions" },
-    { command: "testalert", description: "Preview a live Thesis Stop-Loss alert" },
-  ]);
+  await bot.api.setMyCommands(BOT_COMMANDS);
 
   if (Number.isFinite(pollIntervalMs) && pollIntervalMs >= 30_000) {
     timer = setInterval(() => void runWatchCycle(), pollIntervalMs);

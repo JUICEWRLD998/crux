@@ -1,13 +1,16 @@
 import { Bot, InlineKeyboard, InputFile, type Context } from "grammy";
+import { ImageResponse } from "next/og";
+import { renderXrayOgCard } from "../lib/cards/xray-card";
 import { getCentaurClient } from "../lib/centaur/client";
 import { assetDirectory } from "../lib/centaur/directory";
-import type { Direction } from "../lib/centaur/types";
+import type { AssetClass, Direction } from "../lib/centaur/types";
 import {
   buildDebatePromptAndFallback,
   buildGatePromptAndFallback,
   generateGroundedBrief,
   parsePlainEnglishTake,
 } from "../lib/crux/ai";
+import { buildConvictionRadar } from "../lib/crux/conviction";
 import { buildCruxDebate } from "../lib/crux/debate";
 import { evaluateTradeGate } from "../lib/crux/gate";
 import {
@@ -29,9 +32,11 @@ import {
   formatDebateHtml,
   formatGateHtml,
   formatLiveDemoAlertHtml,
+  formatRadarHtml,
   formatWelcomeHtml,
   formatXrayCaptionHtml,
   getAppBaseUrl,
+  isPublicHttpsUrl,
   markdownToTelegramHtml,
 } from "./formatters";
 
@@ -41,10 +46,12 @@ const DEFAULT_WHALE_ADDRESS =
 
 function buildQuickMenuKeyboard(): InlineKeyboard {
   return new InlineKeyboard()
+    .text("📡 Top Hype Traps", "radar:traps")
     .text("🔍 X-Ray Live Whale", "quick:whale")
-    .text("🛡️ Gate BTC Long", "quick:gate_btc")
     .row()
+    .text("🛡️ Gate BTC Long", "quick:gate_btc")
     .text("⚖️ NVDA Debate", "quick:debate_nvda")
+    .row()
     .text("🚨 Live Stop-Loss Alert", "quick:testalert");
 }
 
@@ -67,25 +74,23 @@ function parseManualPositions(
 }
 
 /**
- * Attempts to fetch the 1200x630 PNG X-Ray Card from the running web app
- * so Telegram chats receive native photo cards. Returns null if unreachable
- * (gracefully falls back to rich HTML message).
+ * Renders the crisp 1200x630 Obsidian PNG Book X-Ray Card directly in-process
+ * via next/og ImageResponse so Telegram photo cards work both in Vercel webhooks
+ * and standalone local `npm run bot:dev` polling without requiring a separate server.
  */
-async function tryFetchXrayPng(shareId: string): Promise<Uint8Array | null> {
-  const base = getAppBaseUrl();
+async function renderXrayPngBytes(
+  xray: BookXrayPayload,
+  shareId: string
+): Promise<Uint8Array | null> {
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7000);
-    const res = await fetch(`${base}/api/xray/${shareId}/og`, {
-      signal: controller.signal,
+    const img = new ImageResponse(renderXrayOgCard(xray, shareId), {
+      width: 1200,
+      height: 630,
     });
-    clearTimeout(timer);
-    if (!res.ok) return null;
-    const ct = res.headers.get("content-type") ?? "";
-    if (!ct.includes("image/png")) return null;
-    const buf = await res.arrayBuffer();
-    return new Uint8Array(buf);
-  } catch {
+    const buf = await img.arrayBuffer();
+    return buf.byteLength > 0 ? new Uint8Array(buf) : null;
+  } catch (err) {
+    console.error("[crux-bot] In-process PNG render failed:", err);
     return null;
   }
 }
@@ -112,6 +117,58 @@ async function resolveTopThesisIdForAsset(symbolOrId: string): Promise<number> {
     throw new Error(`No live Centaur theses found for ${norm.symbol}.`);
   }
   return top.id;
+}
+
+async function executeRadarCommand(ctx: Context, rawArg: string) {
+  const arg = rawArg.trim().toLowerCase();
+  const validClasses: AssetClass[] = [
+    "crypto",
+    "stocks",
+    "commodities",
+    "indices",
+    "fx",
+  ];
+  const assetClass = validClasses.includes(arg as AssetClass)
+    ? (arg as AssetClass)
+    : undefined;
+
+  const filter: "traps" | "quiet" | "debates" | "all" =
+    arg === "quiet" || arg === "conviction"
+      ? "quiet"
+      : arg === "debates" || arg === "debate"
+        ? "debates"
+        : arg === "all"
+          ? "all"
+          : "traps";
+
+  const statusMsg = await ctx.reply(
+    "⏳ Scanning live Centaur Conviction Radar (Reach vs. Verified 30D Skill)..."
+  );
+
+  try {
+    const radar = await buildConvictionRadar({ assetClass, limit: 18 });
+    const kb = new InlineKeyboard()
+      .text("🔴 Hype Traps", "radar:traps")
+      .text("🟢 Quiet Conviction", "radar:quiet")
+      .text("⚖️ Debates", "radar:debates");
+
+    await ctx.reply(formatRadarHtml(radar, filter), {
+      parse_mode: "HTML",
+      reply_markup: kb,
+      link_preview_options: { is_disabled: true },
+    });
+  } catch (err) {
+    await ctx.reply(
+      `❌ Radar scan failed: ${escapeHtml(err instanceof Error ? err.message : "Unknown error")}`,
+      { parse_mode: "HTML" }
+    );
+  } finally {
+    if (ctx.chat && statusMsg) {
+      await ctx.api
+        .deleteMessage(ctx.chat.id, statusMsg.message_id)
+        .catch(() => undefined);
+    }
+  }
 }
 
 async function executeXrayCommand(ctx: Context, rawArg: string) {
@@ -147,23 +204,29 @@ async function executeXrayCommand(ctx: Context, rawArg: string) {
 
     const saved = await saveXraySnapshot(xray);
     const caption = formatXrayCaptionHtml(xray, saved.id);
-    const png = await tryFetchXrayPng(saved.id);
+    const png = await renderXrayPngBytes(xray, saved.id);
 
-    const kb = new InlineKeyboard().url(
-      "Open Interactive Report ↗",
-      `${getAppBaseUrl()}/xray/${saved.id}`
-    );
+    const kb = new InlineKeyboard();
+    if (xray.address) {
+      kb.text("🚨 Watch This Wallet", `watch:${xray.address}`);
+    }
+    const reportUrl = `${getAppBaseUrl()}/xray/${saved.id}`;
+    if (isPublicHttpsUrl(reportUrl)) {
+      kb.url("Open Interactive Report ↗", reportUrl);
+    }
+    const hasButtons = Boolean(xray.address || isPublicHttpsUrl(reportUrl));
 
     if (png) {
       await ctx.replyWithPhoto(new InputFile(png, `crux-xray-${saved.id}.png`), {
         caption,
         parse_mode: "HTML",
-        reply_markup: kb,
+        reply_markup: hasButtons ? kb : undefined,
       });
     } else {
       await ctx.reply(caption, {
         parse_mode: "HTML",
-        reply_markup: kb,
+        reply_markup: hasButtons ? kb : undefined,
+        link_preview_options: { is_disabled: true },
       });
     }
   } catch (err) {
@@ -225,8 +288,16 @@ async function executeGateCommand(ctx: Context, rawArg: string) {
       thesisTake: looksLikeTickerAndDir ? undefined : arg,
     });
 
+    const sym = (gate.resolvedAsset?.symbol ?? asset).toUpperCase().slice(0, 12);
+    const kb = new InlineKeyboard()
+      .text(`⚖️ ${sym} Debate`, `debate:${sym}`)
+      .text(`🚨 Watch ${sym}`, `watch:${sym}`)
+      .row()
+      .text(`🤖 AI Red-Team ${sym}`, `ask:${sym}`);
+
     await ctx.reply(formatGateHtml(gate, parsedTake), {
       parse_mode: "HTML",
+      reply_markup: kb,
       link_preview_options: { is_disabled: true },
     });
   } catch (err) {
@@ -253,8 +324,17 @@ async function executeDebateCommand(ctx: Context, rawArg: string) {
   try {
     const thesisId = await resolveTopThesisIdForAsset(arg);
     const debate = await buildCruxDebate(thesisId);
+    const sym = debate.asset.symbol.toUpperCase().slice(0, 12);
+
+    const kb = new InlineKeyboard()
+      .text(`🛡️ Gate ${sym} Long`, `gate:${sym}:long`)
+      .text(`🛡️ Gate ${sym} Short`, `gate:${sym}:short`)
+      .row()
+      .text(`🤖 AI Red-Team ${sym}`, `ask:${sym}`);
+
     await ctx.reply(formatDebateHtml(debate), {
       parse_mode: "HTML",
+      reply_markup: kb,
       link_preview_options: { is_disabled: true },
     });
   } catch (err) {
@@ -326,6 +406,52 @@ async function executeAskCommand(ctx: Context, rawQuestion: string) {
   }
 }
 
+async function executeWatchCommand(ctx: Context, rawTarget: string) {
+  const target = rawTarget.trim();
+  if (!target || !ctx.chat) {
+    await ctx.reply(
+      "Usage: <code>/watch 0xHyperliquidAddress</code> or <code>/watch BTC</code>",
+      { parse_mode: "HTML" }
+    );
+    return;
+  }
+
+  const statusMsg = await ctx.reply(
+    `⏳ Setting up Thesis Stop-Loss Watch for <code>${escapeHtml(target)}</code>...`,
+    { parse_mode: "HTML" }
+  );
+
+  try {
+    const { subscription, summaryLine } = await registerWatchSubscription({
+      chatId: String(ctx.chat.id),
+      rawTarget: target,
+    });
+
+    await ctx.reply(
+      [
+        `✅ <b>Thesis Stop-Loss Watch Active</b>`,
+        `Target: <b>${escapeHtml(subscription.label)}</b>`,
+        `Baseline: ${escapeHtml(summaryLine)}`,
+        ``,
+        `You will be alerted automatically when a backing thesis invalidates, turns stale, or triggers Centaur Crowd Fade.`,
+        `Manage with <code>/watchlist</code> or <code>/unwatch ${escapeHtml(subscription.target)}</code>.`,
+      ].join("\n"),
+      { parse_mode: "HTML" }
+    );
+  } catch (err) {
+    await ctx.reply(
+      `❌ Could not register watch: ${escapeHtml(err instanceof Error ? err.message : "Unknown error")}`,
+      { parse_mode: "HTML" }
+    );
+  } finally {
+    if (ctx.chat && statusMsg) {
+      await ctx.api
+        .deleteMessage(ctx.chat.id, statusMsg.message_id)
+        .catch(() => undefined);
+    }
+  }
+}
+
 async function executeTestAlertCommand(ctx: Context) {
   const statusMsg = await ctx.reply(
     "⏳ Fetching live invalidated thesis from Centaur Thesis Graveyard..."
@@ -350,6 +476,19 @@ async function executeTestAlertCommand(ctx: Context) {
   }
 }
 
+export const BOT_COMMANDS = [
+  { command: "start", description: "Launch Crux menu & quick-try buttons" },
+  { command: "radar", description: "Live Conviction Radar (Hype Traps vs. Quiet Conviction)" },
+  { command: "xray", description: "X-Ray a Hyperliquid 0x wallet or multi-asset book + PNG card" },
+  { command: "check", description: "Run 6-point Pre-Trade Gate on a ticker or plain-English take" },
+  { command: "debate", description: "Bull vs. Bear Crux Debate (Reach vs. Verified Evidence)" },
+  { command: "ask", description: "Ask the grounded AI Red-Team Analyst" },
+  { command: "watch", description: "Subscribe to live Thesis Stop-Loss alerts" },
+  { command: "watchlist", description: "List active watches in this chat" },
+  { command: "unwatch", description: "Remove watch subscriptions" },
+  { command: "testalert", description: "Preview a live Thesis Stop-Loss alert from Centaur" },
+];
+
 export function createCruxBot(token: string): Bot {
   const bot = new Bot(token);
 
@@ -359,6 +498,10 @@ export function createCruxBot(token: string): Bot {
       reply_markup: buildQuickMenuKeyboard(),
       link_preview_options: { is_disabled: true },
     });
+  });
+
+  bot.command("radar", async (ctx) => {
+    await executeRadarCommand(ctx, ctx.match ?? "");
   });
 
   bot.command("xray", async (ctx) => {
@@ -378,49 +521,7 @@ export function createCruxBot(token: string): Bot {
   });
 
   bot.command("watch", async (ctx) => {
-    const target = (ctx.match ?? "").trim();
-    if (!target || !ctx.chat) {
-      await ctx.reply(
-        "Usage: <code>/watch 0xHyperliquidAddress</code> or <code>/watch BTC</code>",
-        { parse_mode: "HTML" }
-      );
-      return;
-    }
-
-    const statusMsg = await ctx.reply(
-      `⏳ Setting up Thesis Stop-Loss Watch for <code>${escapeHtml(target)}</code>...`,
-      { parse_mode: "HTML" }
-    );
-
-    try {
-      const { subscription, summaryLine } = await registerWatchSubscription({
-        chatId: String(ctx.chat.id),
-        rawTarget: target,
-      });
-
-      await ctx.reply(
-        [
-          `✅ <b>Thesis Stop-Loss Watch Active</b>`,
-          `Target: <b>${escapeHtml(subscription.label)}</b>`,
-          `Baseline: ${escapeHtml(summaryLine)}`,
-          ``,
-          `You will be alerted automatically when a backing thesis invalidates, turns stale, or triggers Centaur Crowd Fade.`,
-          `Manage with <code>/watchlist</code> or <code>/unwatch ${escapeHtml(subscription.target)}</code>.`,
-        ].join("\n"),
-        { parse_mode: "HTML" }
-      );
-    } catch (err) {
-      await ctx.reply(
-        `❌ Could not register watch: ${escapeHtml(err instanceof Error ? err.message : "Unknown error")}`,
-        { parse_mode: "HTML" }
-      );
-    } finally {
-      if (ctx.chat && statusMsg) {
-        await ctx.api
-          .deleteMessage(ctx.chat.id, statusMsg.message_id)
-          .catch(() => undefined);
-      }
-    }
+    await executeWatchCommand(ctx, ctx.match ?? "");
   });
 
   bot.command("watchlist", async (ctx) => {
@@ -468,7 +569,7 @@ export function createCruxBot(token: string): Bot {
     await executeTestAlertCommand(ctx);
   });
 
-  // Inline Quick-Try Callback Buttons
+  // Inline Quick-Try & Contextual Follow-up Callbacks
   bot.callbackQuery("quick:whale", async (ctx) => {
     await ctx.answerCallbackQuery("Running live Hyperliquid whale X-Ray...");
     await executeXrayCommand(ctx, DEFAULT_WHALE_ADDRESS);
@@ -487,6 +588,50 @@ export function createCruxBot(token: string): Bot {
   bot.callbackQuery("quick:testalert", async (ctx) => {
     await ctx.answerCallbackQuery("Fetching live Thesis Stop-Loss Alert...");
     await executeTestAlertCommand(ctx);
+  });
+
+  bot.callbackQuery(/^radar:(traps|quiet|debates|all)$/, async (ctx) => {
+    const mode = ctx.match[1] ?? "traps";
+    await ctx.answerCallbackQuery(`Loading Conviction Radar (${mode})...`);
+    await executeRadarCommand(ctx, mode);
+  });
+
+  bot.callbackQuery(/^debate:([A-Za-z0-9.-]{1,16})$/, async (ctx) => {
+    const sym = ctx.match[1] ?? "NVDA";
+    await ctx.answerCallbackQuery(`Loading ${sym} Crux Debate...`);
+    await executeDebateCommand(ctx, sym);
+  });
+
+  bot.callbackQuery(/^gate:([A-Za-z0-9.-]{1,16}):(long|short)$/, async (ctx) => {
+    const sym = ctx.match[1] ?? "BTC";
+    const dir = ctx.match[2] ?? "long";
+    await ctx.answerCallbackQuery(`Gating ${dir.toUpperCase()} ${sym}...`);
+    await executeGateCommand(ctx, `${sym} ${dir}`);
+  });
+
+  bot.callbackQuery(/^ask:([A-Za-z0-9.-]{1,16})$/, async (ctx) => {
+    const sym = ctx.match[1] ?? "BTC";
+    await ctx.answerCallbackQuery(`Red-teaming ${sym} with AI...`);
+    await executeAskCommand(
+      ctx,
+      `Give me the sharpest red-team risk critique on ${sym} right now.`
+    );
+  });
+
+  bot.callbackQuery(/^watch:(.+)$/, async (ctx) => {
+    const target = ctx.match[1] ?? "";
+    await ctx.answerCallbackQuery("Registering Thesis Stop-Loss watch...");
+    await executeWatchCommand(ctx, target);
+  });
+
+  // Auto-detect bare 0x Hyperliquid wallet paste in private DMs!
+  bot.on("message:text", async (ctx) => {
+    if (ctx.chat.type !== "private") return;
+    const text = ctx.message.text.trim();
+    if (text.startsWith("/")) return;
+    if (isValidEthAddress(text)) {
+      await executeXrayCommand(ctx, text);
+    }
   });
 
   bot.catch((err) => {
