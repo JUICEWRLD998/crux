@@ -55,11 +55,11 @@ interface ManualRow {
 function gradeTone(grade: BookXrayPayload["resilienceGrade"]) {
   if (grade === "A" || grade === "B") {
     return {
-      text: "text-[#4cc38a]",
-      border: "border-[#4cc38a]/35",
-      bg: "bg-[#4cc38a]/12",
+      text: "text-[#34d399]",
+      border: "border-[#34d399]/35",
+      bg: "bg-[#34d399]/12",
       wash: "border-t-2 border-t-[#4cc38a]/75",
-      bar: "bg-[#4cc38a]",
+      bar: "bg-[#34d399]",
       label: "Resilient diversification",
     };
   }
@@ -74,11 +74,11 @@ function gradeTone(grade: BookXrayPayload["resilienceGrade"]) {
     };
   }
   return {
-    text: "text-[#e5484d]",
-    border: "border-[#e5484d]/35",
-    bg: "bg-[#e5484d]/12",
+    text: "text-[#fb7185]",
+    border: "border-[#fb7185]/35",
+    bg: "bg-[#fb7185]/12",
     wash: "border-t-2 border-t-[#e5484d]/75",
-    bar: "bg-[#e5484d]",
+    bar: "bg-[#fb7185]",
     label: "High hidden concentration",
   };
 }
@@ -398,8 +398,8 @@ export function BookXrayClient({
     <div className="space-y-8">
       {/* Saved Snapshot Banner (shown on /xray/[id]) */}
       {savedSnapshot && xray && (
-        <div className="flex flex-col justify-between gap-3 rounded-xl border border-blue-500/30 bg-blue-500/[0.08] px-4 py-3.5 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-slate-200">
+        <div className="flex flex-col justify-between gap-3 rounded-lg border border-[#38bdf8]/30 bg-[#38bdf8]/[0.07] px-4 py-3.5 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-[#e4e4e7]">
             <Badge variant="cobalt" className="num">
               Saved snapshot #{savedSnapshot.id}
             </Badge>
@@ -451,14 +451,14 @@ export function BookXrayClient({
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-2">
-            <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
+            <h1 className="font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#f4f5f7] sm:text-[34px]">
               Live book X-ray
             </h1>
-            <p className="text-[14.5px] leading-relaxed text-slate-400">
+            <p className="text-[14.5px] leading-relaxed text-[#a1a1aa]">
               {xray ? (
                 <>
                   Stress-testing{" "}
-                  <span className="font-medium text-slate-100">
+                  <span className="font-medium text-[#f4f5f7]">
                     {xray.address ? shortAddr(xray.address) : xray.label}
                   </span>{" "}
                   against Centaur v2 Position Intelligence.{" "}
@@ -479,9 +479,9 @@ export function BookXrayClient({
 
           {/* Clean inline KPI strip */}
           {xray && (
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-800/80 pt-4 sm:flex sm:flex-wrap sm:items-center sm:gap-7 lg:border-t-0 lg:pt-0">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/[0.07] pt-4 sm:flex sm:flex-wrap sm:items-center sm:gap-7 lg:border-t-0 lg:pt-0">
               <div>
-                <div className="text-[12px] text-slate-400">Resilience grade</div>
+                <div className="text-[12px] text-[#a1a1aa]">Resilience grade</div>
                 <div
                   className={cn(
                     "num mt-0.5 text-[24px] font-semibold tracking-tight",
@@ -489,26 +489,26 @@ export function BookXrayClient({
                   )}
                 >
                   {xray.resilienceGrade}
-                  <span className="ml-1.5 text-[13px] font-normal text-slate-400">
+                  <span className="ml-1.5 text-[13px] font-normal text-[#a1a1aa]">
                     ({xray.resilienceScore})
                   </span>
                 </div>
               </div>
-              <div className="hidden h-8 w-px bg-slate-800 sm:block" />
+              <div className="hidden h-8 w-px bg-white/[0.07] sm:block" />
               <div>
-                <div className="text-[12px] text-slate-400">
+                <div className="text-[12px] text-[#a1a1aa]">
                   Independent bets
                 </div>
                 <div className="num mt-0.5 text-[24px] font-semibold tracking-tight text-white">
                   {xray.effectiveIndependentBets}
-                  <span className="text-[14px] font-normal text-slate-400">
+                  <span className="text-[14px] font-normal text-[#a1a1aa]">
                     /{xray.analyzedPositionsCount}
                   </span>
                 </div>
               </div>
-              <div className="hidden h-8 w-px bg-slate-800 sm:block" />
+              <div className="hidden h-8 w-px bg-white/[0.07] sm:block" />
               <div>
-                <div className="text-[12px] text-slate-400">Crowd traps</div>
+                <div className="text-[12px] text-[#a1a1aa]">Crowd traps</div>
                 <div
                   className={cn(
                     "num mt-0.5 text-[24px] font-semibold tracking-tight",
@@ -520,9 +520,9 @@ export function BookXrayClient({
                   {xray.crowdFadeTrapCount}
                 </div>
               </div>
-              <div className="hidden h-8 w-px bg-slate-800 sm:block" />
+              <div className="hidden h-8 w-px bg-white/[0.07] sm:block" />
               <div>
-                <div className="text-[12px] text-slate-400">Smart money</div>
+                <div className="text-[12px] text-[#a1a1aa]">Smart money</div>
                 <div className="num mt-0.5 text-[24px] font-semibold tracking-tight text-emerald-400">
                   {xray.smartMoneyAlignedCount}
                 </div>
@@ -571,9 +571,9 @@ export function BookXrayClient({
                           void runMultiAssetXray(preset.positions, preset.label);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[12px] font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[12px] font-medium text-[#d4d4d8] transition-colors hover:bg-white/[0.06] hover:text-white cursor-pointer"
                     >
-                      <Layers className="h-3.5 w-3.5 text-blue-400" />
+                      <Layers className="h-3.5 w-3.5 text-[#38bdf8]" />
                       <span>{preset.label}</span>
                     </button>
                   ))}
@@ -617,7 +617,7 @@ export function BookXrayClient({
 
                   {hyperliquidPresets.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[12px] text-slate-400">
+                      <span className="text-[12px] text-[#a1a1aa]">
                         Live Hyperliquid whales:
                       </span>
                       {hyperliquidPresets.map((whale) => {
@@ -636,8 +636,8 @@ export function BookXrayClient({
                             className={cn(
                               "rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer",
                               isActive
-                                ? "border-blue-500/45 bg-blue-500/15 text-blue-300"
-                                : "border-white/[0.08] bg-white/[0.03] text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                                ? "border-[#38bdf8]/40 bg-[#38bdf8]/[0.09] text-[#7dd3fc]"
+                                : "border-white/[0.08] bg-white/[0.03] text-[#d4d4d8] hover:bg-white/[0.06] hover:text-white"
                             )}
                           >
                             {whale.label}
@@ -706,7 +706,7 @@ export function BookXrayClient({
                     {manualRows.map((row) => (
                       <div
                         key={row.id}
-                        className="flex items-center gap-2 rounded-lg border border-slate-800/80 bg-[#090d16]/80 p-2"
+                        className="flex items-center gap-2 rounded-lg border border-white/[0.07] bg-[#090a0e]/80 p-2"
                       >
                         <Input
                           value={row.symbol}
@@ -722,7 +722,7 @@ export function BookXrayClient({
                           placeholder="NVDA"
                           className="num h-8 w-24 text-[12.5px] uppercase"
                         />
-                        <div className="flex rounded-md border border-white/[0.08] bg-[#0a0f18] p-0.5">
+                        <div className="flex rounded-md border border-white/[0.08] bg-[#090a0e] p-0.5">
                           <button
                             type="button"
                             onClick={() =>
@@ -736,7 +736,7 @@ export function BookXrayClient({
                               "rounded px-2 py-1 text-[11.5px] font-semibold cursor-pointer",
                               row.direction === "long"
                                 ? "bg-emerald-500/20 text-emerald-300"
-                                : "text-slate-400"
+                                : "text-[#a1a1aa]"
                             )}
                           >
                             Long
@@ -756,7 +756,7 @@ export function BookXrayClient({
                               "rounded px-2 py-1 text-[11.5px] font-semibold cursor-pointer",
                               row.direction === "short"
                                 ? "bg-rose-500/20 text-rose-300"
-                                : "text-slate-400"
+                                : "text-[#a1a1aa]"
                             )}
                           >
                             Short
@@ -786,7 +786,7 @@ export function BookXrayClient({
                             )
                           }
                           aria-label="Remove position"
-                          className="rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-rose-400 cursor-pointer"
+                          className="rounded-md p-1.5 text-[#a1a1aa] hover:bg-white/[0.06] hover:text-rose-400 cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -817,7 +817,7 @@ export function BookXrayClient({
                   <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-white">
                     Hidden trader &amp; thesis overlap
                   </h2>
-                  <p className="mt-0.5 text-[13px] text-slate-400">
+                  <p className="mt-0.5 text-[13px] text-[#a1a1aa]">
                     Measures whether separate tickers are held by the exact same
                     Centaur trader cohort and macro thesis.
                   </p>
@@ -828,28 +828,28 @@ export function BookXrayClient({
               </div>
 
               {/* Effective Independent Bets Gauge */}
-              <div className="rounded-lg border border-white/[0.08] bg-[#090d16]/90 p-4">
+              <div className="rounded-lg border border-white/[0.08] bg-[#090a0e]/90 p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <span className="num text-[26px] font-bold text-white">
                       {xray.effectiveIndependentBets}
                     </span>
-                    <span className="ml-2 text-[13px] text-slate-400">
+                    <span className="ml-2 text-[13px] text-[#a1a1aa]">
                       effective independent bets across{" "}
-                      <span className="num font-semibold text-slate-200">
+                      <span className="num font-semibold text-[#e4e4e7]">
                         {xray.analyzedPositionsCount}
                       </span>{" "}
                       analyzed positions
                     </span>
                   </div>
-                  <span className="num text-[12px] text-slate-400">
+                  <span className="num text-[12px] text-[#a1a1aa]">
                     {xray.totalOpenPositions > xray.analyzedPositionsCount
                       ? `Top ${xray.analyzedPositionsCount} of ${xray.totalOpenPositions} open perps`
                       : `${xray.coveredPositionsCount}/${xray.analyzedPositionsCount} Centaur covered`}
                   </span>
                 </div>
 
-                <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-800">
+                <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/[0.07]">
                   <div
                     className={cn("h-full rounded-full transition-[width] duration-300", tone.bar)}
                     style={{
@@ -860,7 +860,7 @@ export function BookXrayClient({
                     }}
                   />
                 </div>
-                <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
+                <div className="mt-2 flex justify-between text-[11.5px] text-[#a1a1aa]">
                   <span>1.0 (Single crowded bet)</span>
                   <span>
                     {xray.analyzedPositionsCount}.0 (Fully uncorrelated book)
@@ -870,13 +870,13 @@ export function BookXrayClient({
 
               {/* Pairwise Overlap Rows */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[12px] font-medium text-slate-400 px-1">
+                <div className="flex items-center justify-between text-[12px] font-medium text-[#a1a1aa] px-1">
                   <span>Most correlated holding pairs</span>
                   <span>Cohort overlap</span>
                 </div>
 
                 {xray.overlapPairs.length === 0 ? (
-                  <div className="rounded-lg border border-slate-800/80 bg-[#090d16]/70 px-4 py-6 text-center text-[13px] text-slate-400">
+                  <div className="rounded-lg border border-white/[0.07] bg-[#090a0e]/70 px-4 py-6 text-center text-[13px] text-[#a1a1aa]">
                     No significant hidden trader or thesis overlap detected
                     between analyzed positions.
                   </div>
@@ -887,7 +887,7 @@ export function BookXrayClient({
                     return (
                       <div
                         key={`${pair.symbolA}-${pair.directionA}-${pair.symbolB}-${pair.directionB}`}
-                        className="rounded-lg border border-slate-800/80 bg-[#090d16]/80 px-4 py-3"
+                        className="rounded-lg border border-white/[0.07] bg-[#090a0e]/80 px-4 py-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
@@ -903,7 +903,7 @@ export function BookXrayClient({
                             >
                               {pair.directionA === "long" ? "Long" : "Short"}
                             </Badge>
-                            <span className="text-slate-400">↔</span>
+                            <span className="text-[#a1a1aa]">↔</span>
                             <span className="num text-[13.5px] font-semibold text-white">
                               {pair.symbolB}
                             </span>
@@ -925,14 +925,14 @@ export function BookXrayClient({
                                 ? "text-rose-400"
                                 : moderate
                                   ? "text-amber-300"
-                                  : "text-blue-400"
+                                  : "text-[#38bdf8]"
                             )}
                           >
                             {pair.similarityPct}% overlap
                           </span>
                         </div>
 
-                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-800">
+                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
                           <div
                             className={cn(
                               "h-full rounded-full",
@@ -940,13 +940,13 @@ export function BookXrayClient({
                                 ? "bg-rose-500"
                                 : moderate
                                   ? "bg-amber-400"
-                                  : "bg-blue-400"
+                                  : "bg-[#38bdf8]"
                             )}
                             style={{ width: `${Math.min(100, pair.similarityPct)}%` }}
                           />
                         </div>
 
-                        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-400">
+                        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#a1a1aa]">
                           <span>{pair.sharedReason}</span>
                           <span className="num">
                             {pair.sharedTradersCount} shared Centaur traders
@@ -975,14 +975,14 @@ export function BookXrayClient({
                       ? shortAddr(xray.address)
                       : xray.label}
                   </h2>
-                  <p className="mt-0.5 text-[13px] text-slate-400">
+                  <p className="mt-0.5 text-[13px] text-[#a1a1aa]">
                     {tone.label}
                   </p>
                 </div>
 
                 <div
                   className={cn(
-                    "num flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border text-[28px] font-bold",
+                    "num flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border text-[28px] font-bold",
                     tone.border,
                     tone.bg,
                     tone.text
@@ -993,9 +993,9 @@ export function BookXrayClient({
               </div>
 
               {/* Book Telemetry Grid */}
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-white/[0.08] bg-[#090d16]/90 p-3.5">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border border-white/[0.08] bg-[#090a0e]/90 p-3.5">
                 <div>
-                  <div className="text-[11.5px] text-slate-400">
+                  <div className="text-[11.5px] text-[#a1a1aa]">
                     Total notional
                   </div>
                   <div className="num mt-0.5 text-[15px] font-semibold text-white">
@@ -1003,14 +1003,14 @@ export function BookXrayClient({
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11.5px] text-slate-400">
+                  <div className="text-[11.5px] text-[#a1a1aa]">
                     Unrealized PnL
                   </div>
                   <div
                     className={cn(
                       "num mt-0.5 text-[15px] font-semibold",
                       xray.totalUnrealizedPnlUsd === null
-                        ? "text-slate-400"
+                        ? "text-[#a1a1aa]"
                         : xray.totalUnrealizedPnlUsd >= 0
                           ? "text-emerald-400"
                           : "text-rose-400"
@@ -1020,36 +1020,36 @@ export function BookXrayClient({
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11.5px] text-slate-400">
+                  <div className="text-[11.5px] text-[#a1a1aa]">
                     Account equity
                   </div>
-                  <div className="num mt-0.5 text-[15px] font-semibold text-slate-200">
+                  <div className="num mt-0.5 text-[15px] font-semibold text-[#e4e4e7]">
                     {formatUsd(xray.accountValueUsd)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11.5px] text-slate-400">
+                  <div className="text-[11.5px] text-[#a1a1aa]">
                     Centaur coverage
                   </div>
-                  <div className="num mt-0.5 text-[15px] font-semibold text-slate-200">
+                  <div className="num mt-0.5 text-[15px] font-semibold text-[#e4e4e7]">
                     {xray.coveredPositionsCount} / {xray.analyzedPositionsCount}
                   </div>
                 </div>
               </div>
 
               {/* Urgent Book Risks */}
-              <div className="rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-4">
+              <div className="rounded-md border border-white/[0.07] border-l-2 border-l-[#fb7185]/70 bg-[#090a0e] p-4">
                 <div className="flex items-center gap-2 text-[12.5px] font-semibold text-rose-300">
                   <ShieldAlert className="h-4 w-4" />
                   <span>Urgent book risks ({xray.urgentRisks.length})</span>
                 </div>
                 {xray.urgentRisks.length === 0 ? (
-                  <p className="mt-2 text-[12.5px] text-slate-300">
+                  <p className="mt-2 text-[12.5px] text-[#d4d4d8]">
                     No acute crowd-fade traps or invalidated theses flagged
                     right now.
                   </p>
                 ) : (
-                  <ul className="mt-2.5 space-y-2 text-[12.5px] leading-relaxed text-slate-200">
+                  <ul className="mt-2.5 space-y-2 text-[12.5px] leading-relaxed text-[#e4e4e7]">
                     {xray.urgentRisks.slice(0, 4).map((risk, idx) => (
                       <li key={idx} className="flex gap-2">
                         <span className="num text-rose-400">{idx + 1}.</span>
@@ -1062,16 +1062,16 @@ export function BookXrayClient({
 
               {/* Shareable Snapshot Card Preview (unlocked once saved or on /xray/[id]) */}
               {shareId && (
-                <div className="space-y-2.5 rounded-lg border border-blue-500/30 bg-blue-500/[0.07] p-3.5">
+                <div className="space-y-2.5 rounded-lg border border-[#38bdf8]/30 bg-[#38bdf8]/[0.07] p-3.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12.5px] font-semibold text-blue-200">
+                    <span className="text-[12.5px] font-semibold text-[#bae6fd]">
                       Shareable PNG X-Ray Card ready
                     </span>
                     <a
                       href={`/api/xray/${shareId}/og`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11.5px] text-blue-300 hover:text-blue-200"
+                      className="inline-flex items-center gap-1 text-[11.5px] text-[#7dd3fc] hover:text-[#bae6fd]"
                     >
                       <span>Open PNG</span>
                       <ExternalLink className="h-3 w-3" />
@@ -1182,7 +1182,7 @@ export function BookXrayClient({
               <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-white">
                 Position-by-position forensic audit
               </h2>
-              <p className="mt-0.5 text-[13.5px] text-slate-400">
+              <p className="mt-0.5 text-[13.5px] text-[#a1a1aa]">
                 Expand any holding to inspect Centaur Smart Money alignment,
                 opposing crux debates, and active wrong-if tripwires.
               </p>
@@ -1229,7 +1229,7 @@ export function BookXrayClient({
 
           <Card className="divide-y divide-white/[0.06] overflow-hidden">
             {filteredPositions.length === 0 ? (
-              <div className="px-5 py-8 text-center text-[13px] text-slate-400">
+              <div className="px-5 py-8 text-center text-[13px] text-[#a1a1aa]">
                 No positions match this filter.
               </div>
             ) : (
@@ -1265,28 +1265,28 @@ export function BookXrayClient({
                           {pos.direction === "long" ? "Long" : "Short"}
                         </Badge>
                         {pos.leverage !== null && (
-                          <span className="num rounded bg-white/[0.05] px-1.5 py-0.5 text-[11px] text-slate-300">
+                          <span className="num rounded bg-white/[0.05] px-1.5 py-0.5 text-[11px] text-[#d4d4d8]">
                             {pos.leverage.toFixed(1)}x
                           </span>
                         )}
-                        <span className="text-[12.5px] text-slate-400">
+                        <span className="text-[12.5px] text-[#a1a1aa]">
                           {pos.weightPct}% weight
                         </span>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                         <div className="text-right">
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[#a1a1aa]">
                             Notional
                           </div>
-                          <div className="num text-[13px] font-medium text-slate-200">
+                          <div className="num text-[13px] font-medium text-[#e4e4e7]">
                             {formatUsd(pos.weightUsd)}
                           </div>
                         </div>
 
                         {pos.unrealizedPnlUsd !== null && (
                           <div className="text-right">
-                            <div className="text-[11px] text-slate-400">
+                            <div className="text-[11px] text-[#a1a1aa]">
                               uPnL
                             </div>
                             <div
@@ -1303,7 +1303,7 @@ export function BookXrayClient({
                         )}
 
                         <div className="text-right">
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[#a1a1aa]">
                             Health
                           </div>
                           <div
@@ -1323,45 +1323,45 @@ export function BookXrayClient({
                         <Badge variant={meta.variant}>{meta.label}</Badge>
 
                         {expanded ? (
-                          <ChevronUp className="h-4 w-4 text-slate-400" />
+                          <ChevronUp className="h-4 w-4 text-[#a1a1aa]" />
                         ) : (
-                          <ChevronDown className="h-4 w-4 text-slate-400" />
+                          <ChevronDown className="h-4 w-4 text-[#a1a1aa]" />
                         )}
                       </div>
                     </button>
 
                     {expanded && (
-                      <div className="border-t border-white/[0.06] bg-[#080c14]/90 px-5 py-4 space-y-4">
+                      <div className="border-t border-white/[0.06] bg-[#090a0e]/90 px-5 py-4 space-y-4">
                         {/* Telemetry row */}
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                          <div className="rounded-lg border border-white/[0.07] bg-[#0d121d] p-3">
-                            <div className="text-[11.5px] text-slate-400">
+                          <div className="rounded-lg border border-white/[0.07] bg-[#0c0d11] p-3">
+                            <div className="text-[11.5px] text-[#a1a1aa]">
                               Centaur open book
                             </div>
                             <div className="num mt-0.5 text-[13.5px] font-semibold text-white">
                               {pos.centaurOpenLongs}L / {pos.centaurOpenShorts}S
                             </div>
                           </div>
-                          <div className="rounded-lg border border-white/[0.07] bg-[#0d121d] p-3">
-                            <div className="text-[11.5px] text-slate-400">
+                          <div className="rounded-lg border border-white/[0.07] bg-[#0c0d11] p-3">
+                            <div className="text-[11.5px] text-[#a1a1aa]">
                               Talk-only views
                             </div>
                             <div className="num mt-0.5 text-[13.5px] font-semibold text-white">
                               {pos.talkViewsCount} views
                             </div>
                           </div>
-                          <div className="rounded-lg border border-white/[0.07] bg-[#0d121d] p-3">
-                            <div className="text-[11.5px] text-slate-400">
+                          <div className="rounded-lg border border-white/[0.07] bg-[#0c0d11] p-3">
+                            <div className="text-[11.5px] text-[#a1a1aa]">
                               Entry / Mark
                             </div>
-                            <div className="num mt-0.5 text-[13.5px] font-semibold text-slate-200">
+                            <div className="num mt-0.5 text-[13.5px] font-semibold text-[#e4e4e7]">
                               {pos.entryPrice !== null
                                 ? `${formatPrice(pos.entryPrice)} → ${formatPrice(pos.markPrice)}`
                                 : "Manual book"}
                             </div>
                           </div>
-                          <div className="rounded-lg border border-white/[0.07] bg-[#0d121d] p-3">
-                            <div className="text-[11.5px] text-slate-400">
+                          <div className="rounded-lg border border-white/[0.07] bg-[#0c0d11] p-3">
+                            <div className="text-[11.5px] text-[#a1a1aa]">
                               Crowd fade signal
                             </div>
                             <div
@@ -1382,15 +1382,15 @@ export function BookXrayClient({
                         {/* Supporting Thesis, Opposing Crux, and Invalidation */}
                         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                           {pos.supportingThesis && (
-                            <div className="rounded-lg border border-white/[0.08] bg-[#0d121d] p-3.5 space-y-2">
+                            <div className="rounded-lg border border-white/[0.08] bg-[#0c0d11] p-3.5 space-y-2">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[12px] font-semibold text-slate-300">
+                                <span className="text-[12px] font-semibold text-[#d4d4d8]">
                                   Aligned thesis ({pos.supportingThesis.backerCount}{" "}
                                   backers)
                                 </span>
                                 <Link
                                   href={`/debates/${pos.supportingThesis.id}`}
-                                  className="inline-flex items-center gap-1 text-[12px] text-blue-400 hover:text-blue-300"
+                                  className="inline-flex items-center gap-1 text-[12px] text-[#38bdf8] hover:text-[#7dd3fc]"
                                 >
                                   <span>Inspect debate</span>
                                   <ArrowUpRight className="h-3 w-3" />
@@ -1411,7 +1411,7 @@ export function BookXrayClient({
                           )}
 
                           {pos.opposingThesis && (
-                            <div className="rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3.5 space-y-2">
+                            <div className="rounded-md border border-white/[0.07] border-l-2 border-l-[#fb7185]/70 bg-[#090a0e] p-3.5 space-y-2">
                               <div className="flex items-center justify-between gap-2">
                                 <span className="text-[12px] font-semibold text-rose-300">
                                   Opposing crux counter-thesis (
@@ -1429,7 +1429,7 @@ export function BookXrayClient({
                                 {pos.opposingThesis.title}
                               </p>
                               {pos.opposingThesis.crux && (
-                                <p className="text-[12px] text-slate-300">
+                                <p className="text-[12px] text-[#d4d4d8]">
                                   Crux: {pos.opposingThesis.crux}
                                 </p>
                               )}

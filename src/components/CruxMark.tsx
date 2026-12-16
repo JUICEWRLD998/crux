@@ -12,22 +12,22 @@ export function CruxMark({ size = 24 }: { size?: number }) {
         y="1"
         width="22"
         height="22"
-        rx="6"
-        fill="#0d1424"
-        stroke="rgba(59,130,246,0.55)"
-        strokeWidth="1.25"
+        rx="5"
+        fill="#0c0d11"
+        stroke="rgba(255,255,255,0.16)"
+        strokeWidth="1.2"
       />
       <line
-        x1="6"
-        y1="18"
-        x2="18"
-        y2="6"
-        stroke="#3b82f6"
-        strokeWidth="1.75"
+        x1="6.5"
+        y1="17.5"
+        x2="17.5"
+        y2="6.5"
+        stroke="#38bdf8"
+        strokeWidth="1.65"
         strokeLinecap="round"
       />
-      <circle cx="15.75" cy="8.25" r="2.5" fill="#10b981" />
-      <circle cx="8.25" cy="15.75" r="2.2" fill="#f43f5e" />
+      <circle cx="15.75" cy="8.25" r="2.35" fill="#34d399" />
+      <circle cx="8.25" cy="15.75" r="2.1" fill="#fb7185" />
     </svg>
   );
 }

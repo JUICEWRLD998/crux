@@ -10,10 +10,10 @@ interface ConvictionQuadrantProps {
 }
 
 const COLOR_BY_QUADRANT: Record<ScoredThesis["quadrant"], string> = {
-  quiet_conviction: "#5fc39c",
-  validated_consensus: "#4a8ad6",
-  hype_trap: "#e5566f",
-  fading_zombie: "#d9a441",
+  quiet_conviction: "#34d399",
+  validated_consensus: "#38bdf8",
+  hype_trap: "#fb7185",
+  fading_zombie: "#fbbf24",
 };
 
 export function ConvictionQuadrant({
@@ -167,7 +167,7 @@ export function ConvictionQuadrant({
                 y1={y}
                 x2={W - padR}
                 y2={y}
-                stroke={t === 0 ? "#334155" : "rgba(255,255,255,0.07)"}
+                stroke={t === 0 ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.06)"}
                 strokeWidth={t === 0 ? 1.25 : 1}
               />
               {t > 0 && t < 100 && (
@@ -184,7 +184,7 @@ export function ConvictionQuadrant({
                 x={padL - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#94a3b8"
+                fill="#71717a"
                 fontSize="11"
                 className="num"
               >
@@ -194,7 +194,7 @@ export function ConvictionQuadrant({
                 x={x}
                 y={H - 18}
                 textAnchor="middle"
-                fill="#94a3b8"
+                fill="#71717a"
                 fontSize="11"
                 className="num"
               >
@@ -328,8 +328,8 @@ export function ConvictionQuadrant({
                 width={pillW}
                 height={15}
                 rx={3}
-                fill="#0d1320"
-                fillOpacity={0.92}
+                fill="#0c0d11"
+                fillOpacity={0.94}
               />
               <text
                 x={lbl.lx}
@@ -348,22 +348,22 @@ export function ConvictionQuadrant({
       </svg>
 
       {/* Matched inline legend right under plot */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)] pt-3 text-[12px] text-[var(--muted)]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-3 text-[12px] text-[#71717a]">
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#e5566f]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#fb7185]" />
             Hype trap
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#5fc39c]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#34d399]" />
             Quiet conviction
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#4a8ad6]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]" />
             Validated consensus
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#d9a441]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]" />
             Fading / stale
           </span>
         </div>

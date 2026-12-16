@@ -247,16 +247,16 @@ export function AiAnalystDrawer({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-[500px] flex-col border-l border-slate-800 bg-[#0d121d] shadow-2xl"
+        className="flex h-full w-full max-w-[520px] flex-col border-l border-white/[0.08] bg-[#0c0d11] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-800 bg-[#0a0f18] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#090a0e] px-6 py-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[15px] font-semibold text-white">
-              <Crosshair className="h-4 w-4 text-blue-400" />
+            <div className="flex items-center gap-2 text-[15px] font-semibold text-[#f4f5f7]">
+              <Crosshair className="h-4 w-4 text-[#38bdf8]" />
               <span>IC Red-Team Analyst</span>
             </div>
-            <p className="mt-0.5 truncate text-[12px] text-slate-400">
+            <p className="mt-0.5 truncate text-[12px] text-[#71717a]">
               {context.title}
             </p>
           </div>
@@ -279,10 +279,10 @@ export function AiAnalystDrawer({
                   {ex.question}
                 </div>
               )}
-              <div className="rounded-xl border border-slate-800 bg-[#080c14] p-4">
+              <div className="rounded-lg border border-white/[0.07] bg-[#090a0e] p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <Badge variant="cobalt">Grounded Centaur Evidence</Badge>
-                  <span className="num text-[11px] text-slate-500">
+                  <span className="num text-[11px] text-[#71717a]">
                     {ex.streaming ? "Streaming..." : ex.model}
                   </span>
                 </div>
@@ -343,7 +343,7 @@ export function AiAnalystDrawer({
             setInput("");
             void runBrief(q);
           }}
-          className="border-t border-slate-800 bg-[#0a0f18] p-4"
+          className="border-t border-white/[0.08] bg-[#090a0e] p-4"
         >
           <div className="flex items-center gap-2">
             <Input

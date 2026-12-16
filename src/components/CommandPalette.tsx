@@ -143,11 +143,11 @@ export function CommandPalette({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d121d] shadow-[0_24px_64px_rgba(0,0,0,0.75)]"
+        className="w-full max-w-xl overflow-hidden rounded-lg border border-white/[0.12] bg-[#0c0d11] shadow-[0_24px_64px_rgba(0,0,0,0.8)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 border-b border-slate-800 px-4 py-3.5">
-          <Search className="h-4 w-4 text-slate-400" />
+        <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-4 py-3.5">
+          <Search className="h-4 w-4 text-[#71717a]" />
           <input
             ref={inputRef}
             type="text"
@@ -157,13 +157,13 @@ export function CommandPalette({
               setActiveIndex(0);
             }}
             placeholder="Jump to a screen, ticker debate, or Hyperliquid whale..."
-            className="flex-1 bg-transparent text-[14px] text-white placeholder:text-slate-500 focus:outline-none"
+            className="flex-1 bg-transparent text-[14px] text-[#f4f5f7] placeholder:text-[#52525b] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="rounded-md p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+            className="rounded-md p-1 text-[#71717a] hover:bg-white/[0.06] hover:text-[#f4f5f7]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -171,7 +171,7 @@ export function CommandPalette({
 
         <div className="max-h-[340px] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-[13px] text-slate-400">
+            <div className="py-8 text-center text-[13px] text-[#71717a]">
               No matching commands. Try “NVDA”, “Whale”, “X-Ray”, or “Gate”.
             </div>
           ) : (
@@ -187,30 +187,30 @@ export function CommandPalette({
                     router.push(cmd.href);
                     onClose();
                   }}
-                  className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left transition-colors cursor-pointer ${
                     selected
-                      ? "bg-blue-500/15 text-white"
-                      : "text-slate-300 hover:bg-white/[0.04]"
+                      ? "bg-white/[0.06] text-[#f4f5f7]"
+                      : "text-[#a1a1aa] hover:bg-white/[0.03]"
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
-                        selected ? "text-blue-400" : "text-slate-500"
+                        selected ? "text-[#38bdf8]" : "text-[#52525b]"
                       }`}
                     />
                     <div className="min-w-0">
-                      <div className="truncate text-[13.5px] font-medium text-slate-100">
+                      <div className="truncate text-[13.5px] font-medium text-[#f4f5f7]">
                         {cmd.label}
                       </div>
-                      <div className="truncate text-[12px] text-slate-400">
+                      <div className="truncate text-[12px] text-[#71717a]">
                         {cmd.meta}
                       </div>
                     </div>
                   </div>
                   <ArrowRight
                     className={`h-3.5 w-3.5 shrink-0 ${
-                      selected ? "text-blue-400" : "opacity-0"
+                      selected ? "text-[#38bdf8]" : "opacity-0"
                     }`}
                   />
                 </button>
@@ -219,7 +219,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-800 bg-[#090d16] px-4 py-2.5 text-[11.5px] text-slate-500 num">
+        <div className="flex items-center justify-between border-t border-white/[0.07] bg-[#090a0e] px-4 py-2.5 text-[11.5px] text-[#71717a] num">
           <span>Arrows to navigate, Enter to open, Esc to close</span>
           <span>Centaur v2</span>
         </div>

@@ -19,9 +19,9 @@ export function DivergenceChart({
     .slice(0, 7);
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       {/* Clean sentence-case axis header */}
-      <div className="grid grid-cols-12 items-center gap-3 px-3 pb-1 text-[12px] font-medium text-slate-400">
+      <div className="grid grid-cols-12 items-center gap-3 border-b border-white/[0.07] px-3 pb-2.5 text-[12px] font-medium text-[#71717a]">
         <div className="col-span-4">Asset and thesis</div>
         <div className="col-span-6 flex justify-between num text-[11px]">
           <span>0</span>
@@ -33,7 +33,8 @@ export function DivergenceChart({
         <div className="col-span-2 text-right">Gap</div>
       </div>
 
-      <div className="space-y-1.5">
+      {/* Ruled precision list — zero box-in-box clutter, 2px ice-cyan edge indicator on selection */}
+      <div className="divide-y divide-white/[0.05]">
         {ranked.map((t) => {
           const isSelected = t.id === selectedId;
           const reach = Math.max(0, Math.min(100, t.reachScore));
@@ -48,29 +49,27 @@ export function DivergenceChart({
               key={t.id}
               type="button"
               onClick={() => onSelect(t)}
-              className={`group grid w-full grid-cols-12 items-center gap-3 rounded-lg border px-3.5 py-2 text-left transition-[border-color,background-color] duration-150 cursor-pointer ${
+              className={`group grid w-full grid-cols-12 items-center gap-3 border-l-2 px-3 py-3 text-left transition-colors duration-150 cursor-pointer ${
                 isSelected
-                  ? "border-blue-500/55 bg-[#1a1e28] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                  : "border-[#eef0f5]/[0.07] bg-[#0b0d14] hover:border-[#eef0f5]/[0.14] hover:bg-[#151923]"
+                  ? "border-l-[#38bdf8] bg-white/[0.04]"
+                  : "border-l-transparent bg-transparent hover:bg-white/[0.025]"
               }`}
             >
               {/* Asset label */}
               <div className="col-span-4 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="num text-[13.5px] font-semibold text-white">
+                  <span className="num text-[13.5px] font-semibold text-[#f4f5f7]">
                     {t.asset.symbol}
                   </span>
                   <span
-                    className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
-                      t.side === "long"
-                        ? "bg-emerald-500/12 text-emerald-300"
-                        : "bg-rose-500/12 text-rose-300"
+                    className={`text-[11px] font-medium ${
+                      t.side === "long" ? "text-[#34d399]" : "text-[#fb7185]"
                     }`}
                   >
                     {t.side === "long" ? "Long" : "Short"}
                   </span>
                 </div>
-                <p className="mt-0.5 truncate text-[12px] text-slate-400">
+                <p className="mt-0.5 truncate text-[12px] text-[#71717a]">
                   {t.title}
                 </p>
               </div>
@@ -82,10 +81,10 @@ export function DivergenceChart({
                     <span
                       key={tick}
                       style={{ left: `${tick}%` }}
-                      className="pointer-events-none absolute top-1 bottom-1 w-px bg-slate-800"
+                      className="pointer-events-none absolute top-1.5 bottom-1.5 w-px bg-white/[0.07]"
                     />
                   ))}
-                  <div className="absolute top-1/2 right-0 left-0 h-[2px] -translate-y-1/2 rounded-full bg-slate-800" />
+                  <div className="absolute top-1/2 right-0 left-0 h-px -translate-y-1/2 bg-white/[0.1]" />
                   <div
                     style={{
                       left: `${leftPct}%`,
@@ -93,28 +92,28 @@ export function DivergenceChart({
                     }}
                     className={`absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full ${
                       isTrap
-                        ? "bg-[#e5484d]"
+                        ? "bg-[#fb7185]"
                         : isConstructive
-                          ? "bg-[#4cc38a]"
-                          : "bg-blue-400"
+                          ? "bg-[#34d399]"
+                          : "bg-[#38bdf8]"
                     }`}
                   />
-                  {/* Reach marker (hollow slate ring) */}
+                  {/* Reach marker */}
                   <span
                     style={{ left: `${reach}%` }}
                     title={`Centaur reach: ${reach.toFixed(1)}`}
-                    className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#a3a9b8] bg-[#11141c]"
+                    className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d4d4d8] bg-[#0c0d11]"
                   />
-                  {/* Evidence marker (flat semantic dot — zero neon glow) */}
+                  {/* Evidence marker */}
                   <span
                     style={{ left: `${ev}%` }}
                     title={`Verified evidence: ${ev.toFixed(1)}`}
-                    className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#11141c] ${
+                    className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#0c0d11] ${
                       isTrap
-                        ? "bg-[#e5484d]"
+                        ? "bg-[#fb7185]"
                         : isConstructive
-                          ? "bg-[#4cc38a]"
-                          : "bg-blue-400"
+                          ? "bg-[#34d399]"
+                          : "bg-[#38bdf8]"
                     }`}
                   />
                 </div>
@@ -125,15 +124,15 @@ export function DivergenceChart({
                 <div
                   className={`num text-[13.5px] font-semibold ${
                     isTrap
-                      ? "text-rose-400"
+                      ? "text-[#fb7185]"
                       : isConstructive
-                        ? "text-emerald-400"
-                        : "text-slate-200"
+                        ? "text-[#34d399]"
+                        : "text-[#e4e4e7]"
                   }`}
                 >
                   {formatSigned(t.divergenceDelta)}
                 </div>
-                <div className="num text-[11px] text-slate-400">
+                <div className="num text-[11px] text-[#71717a]">
                   {ev.toFixed(0)} vs {reach.toFixed(0)}
                 </div>
               </div>
@@ -143,22 +142,22 @@ export function DivergenceChart({
       </div>
 
       {/* Clean legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3.5 text-[12px] text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-3.5 text-[12px] text-[#71717a]">
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full border-2 border-slate-300 bg-[#0d121d]" />
+            <span className="h-2.5 w-2.5 rounded-full border border-[#d4d4d8] bg-[#0c0d11]" />
             Popularity reach
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#fb7185]" />
             Evidence (hype trap)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#34d399]" />
             Evidence (constructive)
           </span>
         </div>
-        <span className="text-slate-400">Select any row to inspect dossier</span>
+        <span>Select any row to inspect dossier</span>
       </div>
     </div>
   );

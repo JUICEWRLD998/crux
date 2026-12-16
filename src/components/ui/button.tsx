@@ -3,24 +3,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13px] font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0d14] disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98] cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[13px] font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060709] disabled:pointer-events-none disabled:opacity-40 active:scale-[0.985] cursor-pointer",
   {
     variants: {
       variant: {
+        // Unified monochrome titanium-white primary CTA across every screen (zero royal-blue clash)
         default:
-          "bg-[#eef0f5] text-[#0b0d14] hover:bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]",
+          "bg-[#f4f5f7] text-[#060709] hover:bg-white font-semibold",
         accent:
-          "bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] hover:bg-blue-500",
+          "bg-[#f4f5f7] text-[#060709] hover:bg-white font-semibold",
         primaryLight:
-          "bg-[#eef0f5] text-[#0b0d14] hover:bg-white",
+          "bg-[#f4f5f7] text-[#060709] hover:bg-white font-semibold",
         outline:
-          "border border-[#eef0f5]/12 bg-[#1a1e28] text-[#eef0f5] hover:border-[#eef0f5]/22 hover:bg-[#212633]",
+          "border border-white/[0.11] bg-[#13151b] text-[#f4f5f7] hover:border-white/[0.22] hover:bg-[#1a1d25]",
         secondary:
-          "border border-[#eef0f5]/10 bg-[#151923] text-[#a3a9b8] hover:bg-[#1a1e28] hover:text-[#eef0f5]",
+          "border border-white/[0.07] bg-[#0c0d11] text-[#a1a1aa] hover:border-white/[0.14] hover:bg-[#13151b] hover:text-[#f4f5f7]",
         ghost:
-          "text-[#a3a9b8] hover:bg-white/[0.06] hover:text-[#eef0f5]",
+          "text-[#a1a1aa] hover:bg-white/[0.05] hover:text-[#f4f5f7]",
         destructive:
-          "bg-[#e5484d] text-white hover:bg-[#dc3b40]",
+          "bg-[#fb7185]/15 border border-[#fb7185]/35 text-[#fda4af] hover:bg-[#fb7185]/22",
       },
       size: {
         default: "h-9 px-4",

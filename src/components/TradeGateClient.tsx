@@ -89,11 +89,11 @@ const MCP_TOOLS = [
 function verdictTone(verdict: GateVerdict) {
   if (verdict === "BLOCK") {
     return {
-      text: "text-[#e5484d]",
-      border: "border-[#e5484d]/35",
-      bg: "bg-[#e5484d]/12",
+      text: "text-[#fb7185]",
+      border: "border-[#fb7185]/35",
+      bg: "bg-[#fb7185]/12",
       wash: "border-t-2 border-t-[#e5484d]/75",
-      bar: "bg-[#e5484d]",
+      bar: "bg-[#fb7185]",
       label: "Blocked — Do not chase",
     };
   }
@@ -108,11 +108,11 @@ function verdictTone(verdict: GateVerdict) {
     };
   }
   return {
-    text: "text-[#4cc38a]",
-    border: "border-[#4cc38a]/35",
-    bg: "bg-[#4cc38a]/12",
+    text: "text-[#34d399]",
+    border: "border-[#34d399]/35",
+    bg: "bg-[#34d399]/12",
     wash: "border-t-2 border-t-[#4cc38a]/75",
-    bar: "bg-[#4cc38a]",
+    bar: "bg-[#34d399]",
     label: "Cleared — Verified evidence aligned",
   };
 }
@@ -140,20 +140,20 @@ function CheckRow({ item }: { item: GateCheckItem }) {
         : "text-rose-400";
 
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-lg border border-slate-800/80 bg-[#090d16]/80 px-4 py-3.5 sm:flex-row sm:items-center">
+    <div className="flex flex-col justify-between gap-3 rounded-lg border border-white/[0.07] bg-[#090a0e]/80 px-4 py-3.5 sm:flex-row sm:items-center">
       <div className="flex items-start gap-3 min-w-0">
         <Icon className={cn("mt-0.5 h-4 w-4 shrink-0", iconColor)} />
         <div className="min-w-0">
           <div className="text-[13.5px] font-semibold text-white">
             {item.label}
           </div>
-          <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-400">
+          <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#a1a1aa]">
             {item.summary}
           </p>
         </div>
       </div>
       <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
-        <span className="num text-[12px] font-medium text-slate-300">
+        <span className="num text-[12px] font-medium text-[#d4d4d8]">
           {item.metricValue}
         </span>
         <Badge variant={badgeVariant} className="min-w-[54px] justify-center">
@@ -377,10 +377,10 @@ export function TradeGateClient({
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-2">
-            <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
+            <h1 className="font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#f4f5f7] sm:text-[34px]">
               Pre-trade execution gate
             </h1>
-            <p className="text-[14.5px] leading-relaxed text-slate-400">
+            <p className="text-[14.5px] leading-relaxed text-[#a1a1aa]">
               Deterministic 6-point Centaur firewall for human traders and
               autonomous AI agents. Blocks crowded retail traps, caps size, and
               surfaces uncrowded specialist alternatives before capital moves.
@@ -389,9 +389,9 @@ export function TradeGateClient({
 
           {/* Inline unboxed KPI strip */}
           {gate && (
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-800/80 pt-4 sm:flex sm:flex-wrap sm:items-center sm:gap-7 lg:border-t-0 lg:pt-0">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/[0.07] pt-4 sm:flex sm:flex-wrap sm:items-center sm:gap-7 lg:border-t-0 lg:pt-0">
               <div>
-                <div className="text-[12px] text-slate-400">Verdict</div>
+                <div className="text-[12px] text-[#a1a1aa]">Verdict</div>
                 <div
                   className={cn(
                     "num mt-0.5 text-[24px] font-semibold tracking-tight",
@@ -401,26 +401,26 @@ export function TradeGateClient({
                   {gate.verdict}
                 </div>
               </div>
-              <div className="hidden h-8 w-px bg-slate-800 sm:block" />
+              <div className="hidden h-8 w-px bg-white/[0.07] sm:block" />
               <div>
-                <div className="text-[12px] text-slate-400">Gate score</div>
+                <div className="text-[12px] text-[#a1a1aa]">Gate score</div>
                 <div className="num mt-0.5 text-[24px] font-semibold tracking-tight text-white">
                   {gate.score}
-                  <span className="text-[14px] font-normal text-slate-400">
+                  <span className="text-[14px] font-normal text-[#a1a1aa]">
                     /100
                   </span>
                 </div>
               </div>
-              <div className="hidden h-8 w-px bg-slate-800 sm:block" />
+              <div className="hidden h-8 w-px bg-white/[0.07] sm:block" />
               <div>
-                <div className="text-[12px] text-slate-400">Size cap</div>
-                <div className="num mt-0.5 text-[24px] font-semibold tracking-tight text-slate-100">
+                <div className="text-[12px] text-[#a1a1aa]">Size cap</div>
+                <div className="num mt-0.5 text-[24px] font-semibold tracking-tight text-[#f4f5f7]">
                   {gate.suggestedSizeMultiplier}x
                 </div>
               </div>
-              <div className="hidden h-8 w-px bg-slate-800 sm:block" />
+              <div className="hidden h-8 w-px bg-white/[0.07] sm:block" />
               <div>
-                <div className="text-[12px] text-slate-400">Checks failed</div>
+                <div className="text-[12px] text-[#a1a1aa]">Checks failed</div>
                 <div
                   className={cn(
                     "num mt-0.5 text-[24px] font-semibold tracking-tight",
@@ -468,8 +468,8 @@ export function TradeGateClient({
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer",
                       walletInput === defaultWhaleAddress
-                        ? "border-blue-500/45 bg-blue-500/15 text-blue-300"
-                        : "border-white/[0.08] bg-white/[0.03] text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                        ? "border-[#38bdf8]/40 bg-[#38bdf8]/[0.09] text-[#7dd3fc]"
+                        : "border-white/[0.08] bg-white/[0.03] text-[#d4d4d8] hover:bg-white/[0.06] hover:text-white"
                     )}
                   >
                     <Wallet className="h-3.5 w-3.5" />
@@ -500,7 +500,7 @@ export function TradeGateClient({
                     className="num uppercase"
                   />
                 </div>
-                <div className="flex rounded-lg border border-white/[0.08] bg-[#0a0f18] p-1 md:col-span-2">
+                <div className="flex rounded-lg border border-white/[0.08] bg-[#090a0e] p-1 md:col-span-2">
                   <button
                     type="button"
                     onClick={() => setDirection("long")}
@@ -508,7 +508,7 @@ export function TradeGateClient({
                       "flex-1 rounded-md py-1 text-[12.5px] font-semibold transition-colors cursor-pointer",
                       direction === "long"
                         ? "bg-emerald-500/20 text-emerald-300"
-                        : "text-slate-400 hover:text-slate-200"
+                        : "text-[#a1a1aa] hover:text-[#e4e4e7]"
                     )}
                   >
                     Long
@@ -520,7 +520,7 @@ export function TradeGateClient({
                       "flex-1 rounded-md py-1 text-[12.5px] font-semibold transition-colors cursor-pointer",
                       direction === "short"
                         ? "bg-rose-500/20 text-rose-300"
-                        : "text-slate-400 hover:text-slate-200"
+                        : "text-[#a1a1aa] hover:text-[#e4e4e7]"
                     )}
                   >
                     Short
@@ -604,7 +604,7 @@ export function TradeGateClient({
 
             {/* Quick-test strip */}
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <span className="text-[12px] text-slate-400">
+              <span className="text-[12px] text-[#a1a1aa]">
                 {mode === "ticker" ? "Quick checks:" : "Example takes:"}
               </span>
               {mode === "ticker"
@@ -628,8 +628,8 @@ export function TradeGateClient({
                         className={cn(
                           "rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors cursor-pointer",
                           isActive
-                            ? "border-blue-500/45 bg-blue-500/15 text-blue-300"
-                            : "border-white/[0.08] bg-white/[0.03] text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                            ? "border-[#38bdf8]/40 bg-[#38bdf8]/[0.09] text-[#7dd3fc]"
+                            : "border-white/[0.08] bg-white/[0.03] text-[#d4d4d8] hover:bg-white/[0.06] hover:text-white"
                         )}
                       >
                         {qt.label}
@@ -644,7 +644,7 @@ export function TradeGateClient({
                         setTakeInput(example);
                         void runEvaluation({ mode: "take", take: example });
                       }}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[12px] text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white cursor-pointer"
+                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[12px] text-[#d4d4d8] transition-colors hover:bg-white/[0.06] hover:text-white cursor-pointer"
                     >
                       &ldquo;{example}&rdquo;
                     </button>
@@ -652,20 +652,20 @@ export function TradeGateClient({
             </div>
 
             {parsedIntent && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-500/25 bg-blue-500/[0.08] px-3.5 py-2.5 text-[12.5px] text-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#38bdf8]/25 bg-[#38bdf8]/[0.07] px-3.5 py-2.5 text-[12.5px] text-[#e4e4e7]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Crosshair className="h-3.5 w-3.5 text-blue-400" />
+                  <Crosshair className="h-3.5 w-3.5 text-[#38bdf8]" />
                   <span className="font-medium text-white">
                     Anti-Supertake parser resolved:
                   </span>
                   <Badge variant="cobalt" className="num">
                     {parsedIntent.asset} {parsedIntent.direction.toUpperCase()}
                   </Badge>
-                  <span className="text-slate-300">
+                  <span className="text-[#d4d4d8]">
                     {parsedIntent.coreClaim}
                   </span>
                 </div>
-                <span className="num text-[11.5px] text-slate-400">
+                <span className="num text-[11.5px] text-[#a1a1aa]">
                   {parsedIntent.source === "openrouter"
                     ? "OpenRouter AI"
                     : "Deterministic parser"}
@@ -693,7 +693,7 @@ export function TradeGateClient({
                   <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-white">
                     Six-point execution audit
                   </h2>
-                  <p className="mt-0.5 text-[13px] text-slate-400">
+                  <p className="mt-0.5 text-[13px] text-[#a1a1aa]">
                     {gate.resolvedAsset
                       ? `${gate.resolvedAsset.symbol} (${gate.resolvedAsset.name}) · ${gate.resolvedAsset.assetClass} · ${gate.input.direction.toUpperCase()}`
                       : `${gate.input.assetQuery} · ${gate.input.direction.toUpperCase()}`}
@@ -722,7 +722,7 @@ export function TradeGateClient({
 
             {/* Opposing Crux Counter-Thesis */}
             {gate.opposingCrux && (
-              <div className="mt-5 rounded-lg border border-white/[0.08] bg-[#0a0f18] p-4">
+              <div className="mt-5 rounded-lg border border-white/[0.08] bg-[#090a0e] p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-[12px] font-medium text-rose-300">
@@ -736,7 +736,7 @@ export function TradeGateClient({
                       {gate.opposingCrux.title}
                     </p>
                     {gate.opposingCrux.crux && (
-                      <p className="text-[12.5px] leading-relaxed text-slate-400">
+                      <p className="text-[12.5px] leading-relaxed text-[#a1a1aa]">
                         Crux question: {gate.opposingCrux.crux}
                       </p>
                     )}
@@ -778,7 +778,7 @@ export function TradeGateClient({
                       {gate.input.direction === "long" ? "Long" : "Short"}
                     </Badge>
                   </div>
-                  <p className="mt-0.5 text-[13px] text-slate-400">
+                  <p className="mt-0.5 text-[13px] text-[#a1a1aa]">
                     {tone.label}
                   </p>
                 </div>
@@ -795,22 +795,22 @@ export function TradeGateClient({
                 </div>
               </div>
 
-              <p className="text-[14px] leading-relaxed text-slate-200">
+              <p className="text-[14px] leading-relaxed text-[#e4e4e7]">
                 {gate.headline}
               </p>
 
               {/* Score bar + Size Multiplier Stepper */}
-              <div className="space-y-4 rounded-lg border border-white/[0.08] bg-[#090d16]/90 p-4">
+              <div className="space-y-4 rounded-lg border border-white/[0.08] bg-[#090a0e]/90 p-4">
                 <div>
                   <div className="flex items-center justify-between text-[12px]">
-                    <span className="text-slate-400">
+                    <span className="text-[#a1a1aa]">
                       Composite evidence gate score
                     </span>
                     <span className="num font-semibold text-white">
                       {gate.score} / 100
                     </span>
                   </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-800">
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.07]">
                     <div
                       className={cn("h-full rounded-full transition-[width] duration-300", tone.bar)}
                       style={{ width: `${Math.max(4, gate.score)}%` }}
@@ -820,7 +820,7 @@ export function TradeGateClient({
 
                 <div className="border-t border-white/[0.06] pt-3.5">
                   <div className="flex items-center justify-between text-[12px]">
-                    <span className="text-slate-400">
+                    <span className="text-[#a1a1aa]">
                       Suggested position size multiplier
                     </span>
                     <span className={cn("num text-[14px] font-bold", tone.text)}>
@@ -837,7 +837,7 @@ export function TradeGateClient({
                             "num rounded-md border py-1.5 text-center text-[11.5px] font-medium",
                             active
                               ? cn(tone.border, tone.bg, tone.text, "font-semibold")
-                              : "border-slate-800/80 bg-[#0d121d] text-slate-400"
+                              : "border-white/[0.07] bg-[#0c0d11] text-[#a1a1aa]"
                           )}
                         >
                           {step}x
@@ -849,7 +849,7 @@ export function TradeGateClient({
               </div>
 
               {/* Dynamic Thesis Stop-Loss Playbook */}
-              <div className="rounded-lg border border-amber-500/25 bg-amber-500/[0.06] p-4">
+              <div className="rounded-md border border-white/[0.07] border-l-2 border-l-[#fbbf24]/70 bg-[#090a0e] p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[12.5px] font-semibold text-amber-300">
                     Dynamic thesis stop-loss playbook
@@ -879,7 +879,7 @@ export function TradeGateClient({
                     )}
                   </button>
                 </div>
-                <ul className="mt-2.5 space-y-2 text-[12.5px] leading-relaxed text-slate-200">
+                <ul className="mt-2.5 space-y-2 text-[12.5px] leading-relaxed text-[#e4e4e7]">
                   {gate.dynamicThesisStops.map((stop, idx) => (
                     <li key={idx} className="flex gap-2">
                       <span className="num text-amber-400">{idx + 1}.</span>
@@ -939,7 +939,7 @@ export function TradeGateClient({
               <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-white">
                 Uncrowded specialist alternatives
               </h2>
-              <p className="mt-0.5 text-[13.5px] text-slate-400">
+              <p className="mt-0.5 text-[13.5px] text-[#a1a1aa]">
                 Anti-Supertake reroutes pulled live from Centaur Specialist Ideas
                 and Early Opportunities when your primary trade is crowded.
               </p>
@@ -953,7 +953,7 @@ export function TradeGateClient({
             {gate.alternativeExpressions.slice(0, 4).map((alt: AlternativeExpression) => (
               <Card
                 key={`${alt.assetId}-${alt.direction}`}
-                className="flex flex-col justify-between p-4 transition-colors hover:border-slate-700"
+                className="flex flex-col justify-between p-4 transition-colors hover:border-white/[0.11]"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -978,22 +978,22 @@ export function TradeGateClient({
                     </Badge>
                   </div>
 
-                  <p className="text-[12.5px] text-slate-400">
+                  <p className="text-[12.5px] text-[#a1a1aa]">
                     {alt.name} · {alt.assetClass}
                   </p>
-                  <p className="text-[13px] leading-relaxed text-slate-200">
+                  <p className="text-[13px] leading-relaxed text-[#e4e4e7]">
                     {alt.rationale}
                   </p>
                 </div>
 
                 <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
-                  <span className="num text-[12px] text-slate-400">
+                  <span className="num text-[12px] text-[#a1a1aa]">
                     Open return:{" "}
                     <span
                       className={cn(
                         "font-semibold",
                         alt.openReturnPct === null
-                          ? "text-slate-400"
+                          ? "text-[#a1a1aa]"
                           : alt.openReturnPct >= 0
                             ? "text-emerald-400"
                             : "text-rose-400"
@@ -1018,7 +1018,7 @@ export function TradeGateClient({
                       });
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="inline-flex items-center gap-1 text-[12.5px] font-medium text-blue-400 hover:text-blue-300 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#38bdf8] hover:text-[#7dd3fc] cursor-pointer"
                   >
                     <span>Gate this setup</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1037,21 +1037,21 @@ export function TradeGateClient({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Bot className="h-4 w-4 text-blue-400" />
+                <Bot className="h-4 w-4 text-[#38bdf8]" />
                 <div>
                   <h2 className="text-[16px] font-semibold text-white">
                     Autonomous agent firewall simulator
                   </h2>
-                  <p className="text-[12.5px] text-slate-400">
+                  <p className="text-[12.5px] text-[#a1a1aa]">
                     Exact JSON contract returned by{" "}
-                    <code className="num text-slate-300">
+                    <code className="num text-[#d4d4d8]">
                       crux-mcp/evaluate_trade_gate
                     </code>
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#0a0f18] p-1">
+              <div className="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#090a0e] p-1">
                 {[25_000, 100_000, 250_000].map((amt) => (
                   <button
                     key={amt}
@@ -1060,8 +1060,8 @@ export function TradeGateClient({
                     className={cn(
                       "num rounded px-2 py-1 text-[11.5px] font-medium transition-colors cursor-pointer",
                       simNotional === amt
-                        ? "bg-blue-500/20 text-blue-300"
-                        : "text-slate-400 hover:text-slate-200"
+                        ? "bg-[#38bdf8]/20 text-[#7dd3fc]"
+                        : "text-[#a1a1aa] hover:text-[#e4e4e7]"
                     )}
                   >
                     ${amt / 1000}k
@@ -1072,10 +1072,10 @@ export function TradeGateClient({
 
             {/* Simulated Execution Trace */}
             {gate && (
-              <div className="space-y-2 rounded-lg border border-white/[0.07] bg-[#080b12] p-3.5 num text-[12px]">
-                <div className="flex items-center justify-between text-slate-400">
+              <div className="space-y-2 rounded-lg border border-white/[0.07] bg-[#08090c] p-3.5 num text-[12px]">
+                <div className="flex items-center justify-between text-[#a1a1aa]">
                   <span>
-                    <span className="text-blue-400">[AGENT]</span> Proposed order:
+                    <span className="text-[#38bdf8]">[AGENT]</span> Proposed order:
                   </span>
                   <span className="text-white">
                     {gate.input.direction.toUpperCase()}{" "}
@@ -1083,16 +1083,16 @@ export function TradeGateClient({
                     {simNotional.toLocaleString()}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-slate-400">
+                <div className="flex items-center justify-between text-[#a1a1aa]">
                   <span>
-                    <span className="text-blue-400">[CRUX-MCP]</span> Firewall
+                    <span className="text-[#38bdf8]">[CRUX-MCP]</span> Firewall
                     decision:
                   </span>
                   <span className={cn("font-semibold", tone.text)}>
                     {gate.verdict} ({gate.suggestedSizeMultiplier}x multiplier)
                   </span>
                 </div>
-                <div className="flex items-center justify-between border-t border-white/[0.06] pt-2 text-slate-300">
+                <div className="flex items-center justify-between border-t border-white/[0.06] pt-2 text-[#d4d4d8]">
                   <span>
                     <span className="text-emerald-400">[EXECUTION]</span> Final
                     notional routed:
@@ -1114,7 +1114,7 @@ export function TradeGateClient({
               <button
                 type="button"
                 onClick={() => copyText("sim-json", agentFirewallJson)}
-                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#0d121d] px-2.5 py-1 text-[11.5px] text-slate-300 hover:text-white cursor-pointer"
+                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#0c0d11] px-2.5 py-1 text-[11.5px] text-[#d4d4d8] hover:text-white cursor-pointer"
               >
                 {copiedKey === "sim-json" ? (
                   <>
@@ -1128,7 +1128,7 @@ export function TradeGateClient({
                   </>
                 )}
               </button>
-              <pre className="num max-h-[300px] overflow-auto rounded-lg border border-white/[0.07] bg-[#070a10] p-4 text-[11.5px] leading-relaxed text-slate-300">
+              <pre className="num max-h-[300px] overflow-auto rounded-lg border border-white/[0.07] bg-[#08090c] p-4 text-[11.5px] leading-relaxed text-[#d4d4d8]">
                 {agentFirewallJson || "// Run a gate check to inspect live JSON"}
               </pre>
             </div>
@@ -1145,7 +1145,7 @@ export function TradeGateClient({
                   <h2 className="text-[16px] font-semibold text-white">
                     Drop-in MCP server (crux-mcp)
                   </h2>
-                  <p className="text-[12.5px] text-slate-400">
+                  <p className="text-[12.5px] text-[#a1a1aa]">
                     Connect Claude Desktop, Cursor, or any autonomous trading
                     agent over stdio.
                   </p>
@@ -1178,7 +1178,7 @@ export function TradeGateClient({
               <button
                 type="button"
                 onClick={() => copyText("mcp-cfg", mcpConfigSnippet)}
-                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#0d121d] px-2.5 py-1 text-[11.5px] text-slate-300 hover:text-white cursor-pointer"
+                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#0c0d11] px-2.5 py-1 text-[11.5px] text-[#d4d4d8] hover:text-white cursor-pointer"
               >
                 {copiedKey === "mcp-cfg" ? (
                   <>
@@ -1192,31 +1192,31 @@ export function TradeGateClient({
                   </>
                 )}
               </button>
-              <pre className="num overflow-x-auto rounded-lg border border-white/[0.07] bg-[#070a10] p-4 text-[11.5px] leading-relaxed text-slate-300">
+              <pre className="num overflow-x-auto rounded-lg border border-white/[0.07] bg-[#08090c] p-4 text-[11.5px] leading-relaxed text-[#d4d4d8]">
                 {mcpConfigSnippet}
               </pre>
             </div>
 
             {/* 4 Exposed MCP Tools */}
             <div className="space-y-2">
-              <div className="text-[12.5px] font-medium text-slate-300">
+              <div className="text-[12.5px] font-medium text-[#d4d4d8]">
                 Exposed MCP tools ({MCP_TOOLS.length})
               </div>
               <div className="space-y-1.5">
                 {MCP_TOOLS.map((tool) => (
                   <div
                     key={tool.name}
-                    className="rounded-lg border border-slate-800/80 bg-[#090d16]/80 px-3.5 py-2.5"
+                    className="rounded-lg border border-white/[0.07] bg-[#090a0e]/80 px-3.5 py-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <code className="num text-[12.5px] font-semibold text-blue-300">
+                      <code className="num text-[12.5px] font-semibold text-[#7dd3fc]">
                         {tool.name}
                       </code>
-                      <span className="num text-[11px] text-slate-400">
+                      <span className="num text-[11px] text-[#a1a1aa]">
                         ({tool.params})
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[12px] text-slate-400">
+                    <p className="mt-0.5 text-[12px] text-[#a1a1aa]">
                       {tool.summary}
                     </p>
                   </div>

@@ -11,7 +11,7 @@ export function TabsList({
     <div
       role="tablist"
       className={cn(
-        "inline-flex items-center gap-1 rounded-lg border border-slate-800/90 bg-[#090d16] p-1",
+        "inline-flex items-center gap-1 border-b border-white/[0.08]",
         className
       )}
       {...props}
@@ -32,10 +32,10 @@ export function TabsTrigger({
       role="tab"
       aria-selected={active}
       className={cn(
-        "inline-flex h-7 items-center justify-center whitespace-nowrap rounded-md px-3 text-[12.5px] font-medium transition-all cursor-pointer",
+        "relative inline-flex h-9 items-center justify-center whitespace-nowrap px-3.5 text-[13px] font-medium transition-colors cursor-pointer -mb-px border-b-2",
         active
-          ? "bg-slate-800 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-          : "text-slate-400 hover:text-slate-200",
+          ? "border-[#38bdf8] text-[#f4f5f7]"
+          : "border-transparent text-[#71717a] hover:text-[#d4d4d8]",
         className
       )}
       {...props}
