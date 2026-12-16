@@ -16,6 +16,7 @@
     "verify:mcp": "tsx scripts/verify-mcp.ts",
     "verify:bot": "tsx scripts/verify-bot.ts",
     "bot:dev": "tsx src/bot/runner.ts",
+    "bot:webhook": "tsx scripts/set-telegram-webhook.ts",
     "mcp": "tsx src/mcp/server.ts"
   },
   "dependencies": {
