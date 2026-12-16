@@ -14,6 +14,7 @@
     "verify:engine": "tsx scripts/verify-engine.ts",
     "verify:ai": "tsx scripts/verify-ai.ts",
     "verify:mcp": "tsx scripts/verify-mcp.ts",
+    "verify:bot": "tsx scripts/verify-bot.ts",
     "bot:dev": "tsx src/bot/runner.ts",
     "mcp": "tsx src/mcp/server.ts"
   },
@@ -22,6 +23,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^16.4.7",
+    "grammy": "^1.48.0",
     "lucide-react": "^0.511.0",
     "next": "^15.3.3",
     "react": "^19.1.0",
