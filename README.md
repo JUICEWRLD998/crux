@@ -4,6 +4,11 @@
 
 Built on **Centaur API v2** for the **Centaur Builder Challenge**.
 
+- **Live Web Terminal:** [cruxcentaur.vercel.app](https://cruxcentaur.vercel.app) ([Radar](https://cruxcentaur.vercel.app/radar) · [NVDA Debate](https://cruxcentaur.vercel.app/debates/7237) · [Book X-Ray](https://cruxcentaur.vercel.app/xray) · [Pre-Trade Gate](https://cruxcentaur.vercel.app/gate?asset=BTC&direction=long))
+- **Live Telegram Desk:** [@cruxii_bot](https://t.me/cruxii_bot)
+- **Live Service Health:** [`/api/health`](https://cruxcentaur.vercel.app/api/health)
+- **Runnable MCP Server:** `crux-mcp` (4 stdio tools for Claude Desktop, Cursor & autonomous trading agents)
+
 ![CRUX Live Landing Page](docs/screenshots/landing.jpg)
 
 ---
@@ -190,6 +195,15 @@ npm run bot:dev
 
 ### 4. Connect the Runnable MCP Server (`crux-mcp`)
 
+`crux-mcp` exposes CRUX's live Centaur v2 decision engine over stdio (`@modelcontextprotocol/sdk`) so Claude Desktop, Cursor, or autonomous trading agents can gate orders and inspect books directly before execution:
+
+| MCP Tool | Inputs | Live Output |
+|---|---|---|
+| `evaluate_trade_gate` | `{ asset, direction }` or `{ take }`, optional `walletAddress` | `PASS` / `CAUTION` / `BLOCK`, `0x`–`1.25x` size multiplier, 6-check audit, dynamic thesis stops & specialist reroutes |
+| `xray_hyperliquid_wallet` | `{ address, maxPositions? }` | Live Hyperliquid perps stress-test: Resilience Grade (`A`–`F`), Effective Independent Bets, cohort overlaps & Crowd Fade traps |
+| `get_conviction_radar` | `{ assetClass?, filter?, limit? }` | Live Reach vs. Verified 30D Skill scores (`hype_traps`, `quiet_conviction`, `active_debates`) |
+| `get_crux_debate` | `{ thesisId }` or `{ asset }` | Bull vs. Bear Crux scorecard, Reach vs. Evidence verdict flip, `wrongIf` tripwires & Polymarket matches |
+
 Add to **Claude Desktop** (`claude_desktop_config.json`) or **Cursor** MCP config:
 
 ```json
@@ -208,7 +222,15 @@ Add to **Claude Desktop** (`claude_desktop_config.json`) or **Cursor** MCP confi
 }
 ```
 
-Or run directly: `npm run mcp`
+Or run and verify directly from the CLI:
+
+```bash
+npm run mcp         # Start stdio MCP server
+npm run verify:mcp  # Live client-to-server check across all 4 tools
+```
+
+Example agent prompt once connected:
+> *"Before I go long BTC with $25k, run `evaluate_trade_gate` against my Hyperliquid wallet `0xf5d81a135f756ca16544e53c20fc20643ec3ad53` and show me any uncrowded specialist alternatives if it blocks."*
 
 ---
 
@@ -249,3 +271,20 @@ npm run verify:bot     # Live Telegram auth + all 11 bot features including in-p
 - **AI Layer:** OpenRouter (`google/gemini-3.8-flash` with automatic fallback + strict `<untrusted_evidence>` prompt-injection guardrails)
 - **Bot & Agent Surfaces:** `grammY` (Telegram Webhook + Polling), `next/og` (`ImageResponse` 1200×630 PNG cards), `@modelcontextprotocol/sdk` (`crux-mcp` stdio server)
 - **Persistence:** Upstash / Vercel KV in production with zero-config local JSON fallback in development
+
+---
+
+## What's Next for CRUX
+
+CRUX is designed as an ongoing verification and risk layer on top of Centaur — not a one-off prototype. Near-term milestones:
+
+1. **Multi-Venue Portfolio X-Ray & Execution Hooks**
+   Extend Book X-Ray beyond Hyperliquid to Lighter, dYdX, Drift, and read-only CEX/brokerage portfolios, and ship drop-in pre-trade signing middleware so autonomous vaults and trading bots enforce `crux-mcp` size caps automatically before orders hit the wire.
+2. **Hosted `crux-mcp` & Publishable npm Package**
+   Publish `crux-mcp` to npm (`npx crux-mcp`) alongside an authenticated Streamable HTTP MCP endpoint so Claude, Cursor, LangGraph, and custom execution agents can connect in one line without cloning the repo.
+3. **Historical Calibration & Brier-Score Ledger**
+   Track every CRUX Reach-vs-Evidence divergence score and `BLOCK` / `PASS` verdict against forward 7-day and 30-day realized outcomes, exposing transparent backtest calibration curves and per-asset-class Bayesian shrinkage tuning.
+4. **Alpha Group Desks & Automated Social Cards**
+   Bring `@cruxii_bot` into multi-trader Telegram and Discord alpha rooms with shared watchlists, custom Thesis Stop-Loss severity thresholds, and instant 1200×630 PNG invalidation cards whenever a high-reach thesis breaks its `wrongIf` tripwire.
+5. **Prediction Market Divergence Radar**
+   Deepen Polymarket and Kalshi integration so traders can spot live mispricings where Centaur's verified 30D specialist conviction sharply diverges from live prediction market implied odds.

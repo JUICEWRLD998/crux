@@ -4,7 +4,7 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     service: "crux",
-    phase: 0,
+    version: "0.1.0",
     configured: {
       centaurApiKey: Boolean(process.env.CENTAUR_API_KEY),
       aiProvider: Boolean(process.env.OPENROUTER_API_KEY),

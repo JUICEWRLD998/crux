@@ -15,6 +15,7 @@ build/
 
 # Local runtime data & smoke-test output snapshots
 data/
+demo/
 .crux-smoke-report.json
 .taste-skill/
 

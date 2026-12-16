@@ -108,7 +108,27 @@ async function main() {
       `5. get_crux_debate(NVDA) -> ${debateJson.asset.symbol} Reach Bull=${debateJson.reachVerdict.bullPct}% vs Evidence Bull=${debateJson.evidenceVerdict.bullPct}% (flipped=${debateJson.verdictFlipped})`
     );
 
-    console.log("=== ALL MCP CHECKS PASSED ===");
+    // Call 4: xray_hyperliquid_wallet on live Hyperliquid mainnet wallet
+    const xrayRes = await client.callTool({
+      name: "xray_hyperliquid_wallet",
+      arguments: {
+        address: "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
+        maxPositions: 10,
+      },
+    });
+    if (xrayRes.isError) {
+      throw new Error(`xray_hyperliquid_wallet returned error: ${extractText(xrayRes)}`);
+    }
+    const xrayJson = JSON.parse(extractText(xrayRes)) as {
+      resilienceGrade: string;
+      effectiveIndependentBets: number;
+      analyzedPositionsCount: number;
+    };
+    console.log(
+      `6. xray_hyperliquid_wallet(0xf5d8...ad53) -> Grade ${xrayJson.resilienceGrade} (${xrayJson.effectiveIndependentBets}/${xrayJson.analyzedPositionsCount} effective independent bets)`
+    );
+
+    console.log("=== ALL 4 MCP TOOLS VERIFIED LIVE ===");
   } finally {
     await client.close();
   }
