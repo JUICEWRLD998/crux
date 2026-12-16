@@ -179,31 +179,42 @@ export async function streamOpenRouterOrFallback(params: {
     let activeModel = configuredModel;
     for (const m of candidateModels) {
       activeModel = m;
-      const attempt = await fetch(OPENROUTER_URL, {
-        method: "POST",
-        headers: {
-          authorization: `Bearer ${apiKey}`,
-          "content-type": "application/json",
-          "http-referer": appUrl,
-          "x-title": "CRUX - Centaur Evidence-Weighted Thesis Engine",
-        },
-        body: JSON.stringify({
-          model: m,
-          temperature: 0.25,
-          max_tokens: 1200,
-          ...(m.includes("2.5") ? {} : { reasoning: { effort: "low" } }),
-          stream: true,
-          messages: [
-            { role: "system", content: SYSTEM_GUARDRAIL },
-            { role: "user", content: params.userPrompt },
-          ],
-        }),
-        cache: "no-store",
-      });
-      if (attempt.status === 404) continue;
-      res = attempt;
-      if (attempt.ok) cachedWorkingModel = m;
-      break;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 16_000);
+      try {
+        const attempt = await fetch(OPENROUTER_URL, {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${apiKey}`,
+            "content-type": "application/json",
+            "http-referer": appUrl,
+            "x-title": "CRUX - Centaur Evidence-Weighted Thesis Engine",
+          },
+          body: JSON.stringify({
+            model: m,
+            temperature: 0.25,
+            max_tokens: 1200,
+            ...(m.includes("2.5") ? {} : { reasoning: { effort: "low" } }),
+            stream: true,
+            messages: [
+              { role: "system", content: SYSTEM_GUARDRAIL },
+              { role: "user", content: params.userPrompt },
+            ],
+          }),
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (attempt.status === 404 || attempt.status === 429 || attempt.status >= 500) {
+          continue;
+        }
+        res = attempt;
+        if (attempt.ok) cachedWorkingModel = m;
+        break;
+      } catch {
+        continue;
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     if (!res || !res.ok || !res.body) {

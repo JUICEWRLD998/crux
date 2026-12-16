@@ -11,6 +11,9 @@ import { buildCruxDebate } from "@/lib/crux/debate";
 import { evaluateTradeGate } from "@/lib/crux/gate";
 import { runBookXray } from "@/lib/crux/xray";
 
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
+
 const BriefRequestSchema = z.discriminatedUnion("mode", [
   z.object({
     mode: z.literal("debate"),

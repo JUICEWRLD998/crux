@@ -129,8 +129,8 @@ export function AiAnalystDrawer({
           : context.mode === "xray"
             ? {
                 mode: "xray",
-                address: context.address,
-                label: context.label,
+                address: context.address || undefined,
+                label: context.label || undefined,
                 positions: context.positions,
                 question,
               }
@@ -138,16 +138,26 @@ export function AiAnalystDrawer({
                 mode: "gate",
                 asset: context.asset,
                 direction: context.direction,
-                walletAddress: context.walletAddress,
-                thesisTake: context.thesisTake,
+                walletAddress: context.walletAddress || undefined,
+                thesisTake: context.thesisTake || undefined,
                 question,
               };
 
-      const res = await fetch("/api/ai/brief", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const doFetch = () =>
+        fetch("/api/ai/brief", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+      let res: Response;
+      try {
+        res = await doFetch();
+      } catch {
+        // Automatic single retry for transient cold-start or connection drops
+        await new Promise((r) => setTimeout(r, 400));
+        res = await doFetch();
+      }
 
       if (!res.ok || !res.body) {
         const errText = await res.text().catch(() => "Request failed");
@@ -182,6 +192,7 @@ export function AiAnalystDrawer({
         )
       );
     } catch (err) {
+      lastContextKey.current = "";
       setError(
         err instanceof Error ? err.message : "Failed to run Red-Team analysis"
       );
@@ -288,8 +299,18 @@ export function AiAnalystDrawer({
           ))}
 
           {error && (
-            <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-[12.5px] text-rose-300">
-              {error}
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-[12.5px] text-rose-300">
+              <span>{error}</span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void runBrief()}
+                disabled={busy}
+                className="shrink-0 border-rose-500/40 text-rose-200 hover:bg-rose-500/20"
+              >
+                Retry
+              </Button>
             </div>
           )}
 
