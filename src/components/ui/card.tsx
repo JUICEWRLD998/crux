@@ -35,7 +35,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "text-[16px] font-semibold tracking-[-0.015em] text-slate-50",
+        "text-[16px] font-medium text-[#eef0f5]",
         className
       )}
       {...props}

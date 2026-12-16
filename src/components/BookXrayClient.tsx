@@ -55,11 +55,11 @@ interface ManualRow {
 function gradeTone(grade: BookXrayPayload["resilienceGrade"]) {
   if (grade === "A" || grade === "B") {
     return {
-      text: "text-emerald-400",
-      border: "border-emerald-500/35",
-      bg: "bg-emerald-500/12",
-      wash: "bg-gradient-to-b from-emerald-500/[0.08] via-[#0d121d] to-[#0d121d]",
-      bar: "bg-emerald-400",
+      text: "text-[#4cc38a]",
+      border: "border-[#4cc38a]/35",
+      bg: "bg-[#4cc38a]/12",
+      wash: "border-t-2 border-t-[#4cc38a]/75",
+      bar: "bg-[#4cc38a]",
       label: "Resilient diversification",
     };
   }
@@ -68,17 +68,17 @@ function gradeTone(grade: BookXrayPayload["resilienceGrade"]) {
       text: "text-amber-300",
       border: "border-amber-500/35",
       bg: "bg-amber-500/12",
-      wash: "bg-gradient-to-b from-amber-500/[0.08] via-[#0d121d] to-[#0d121d]",
+      wash: "border-t-2 border-t-amber-400/75",
       bar: "bg-amber-400",
       label: "Moderate hidden crowding",
     };
   }
   return {
-    text: "text-rose-400",
-    border: "border-rose-500/35",
-    bg: "bg-rose-500/12",
-    wash: "bg-gradient-to-b from-rose-500/[0.09] via-[#0d121d] to-[#0d121d]",
-    bar: "bg-rose-500",
+    text: "text-[#e5484d]",
+    border: "border-[#e5484d]/35",
+    bg: "bg-[#e5484d]/12",
+    wash: "border-t-2 border-t-[#e5484d]/75",
+    bar: "bg-[#e5484d]",
     label: "High hidden concentration",
   };
 }
@@ -451,7 +451,7 @@ export function BookXrayClient({
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-2">
-            <h1 className="text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-[34px]">
+            <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
               Live book X-ray
             </h1>
             <p className="text-[14.5px] leading-relaxed text-slate-400">
@@ -851,7 +851,7 @@ export function BookXrayClient({
 
                 <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-800">
                   <div
-                    className={cn("h-full rounded-full transition-all", tone.bar)}
+                    className={cn("h-full rounded-full transition-[width] duration-300", tone.bar)}
                     style={{
                       width: `${Math.max(
                         6,

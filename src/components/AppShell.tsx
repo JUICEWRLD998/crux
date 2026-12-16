@@ -44,18 +44,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Cohesive Obsidian Translucent Top Navigation (Linear / Arkham craft) */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#070a10]/82 backdrop-blur-xl">
-        <div className="mx-auto flex h-15 max-w-[1320px] items-center justify-between gap-4 px-5 md:px-8">
+      {/* Quiet ink navigation bar (56px / 4px grid) */}
+      <header className="sticky top-0 z-30 border-b border-[#eef0f5]/[0.08] bg-[#0b0d14]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-4 px-6 md:px-8">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap">
-              <CruxMark size={26} />
-              <span className="text-[16px] font-bold tracking-[-0.03em] text-white">
+              <CruxMark size={24} />
+              <span className="text-[16px] font-medium text-[#eef0f5]">
                 Crux
               </span>
-              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 sm:inline-flex">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Live Centaur v2
+              <span className="hidden items-center gap-1.5 pl-1 text-[12px] text-[#7a8296] sm:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]" />
+                Centaur v2
               </span>
             </Link>
 
@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setCmdOpen(true)}
               aria-label="Open command palette"
-              className="hidden h-9 items-center gap-2.5 rounded-lg border border-slate-800 bg-[#0d121d] px-3 text-[12.5px] text-slate-400 transition-colors hover:border-slate-700 hover:text-slate-200 sm:inline-flex cursor-pointer"
+              className="hidden h-9 items-center gap-2.5 rounded-lg border border-[#eef0f5]/[0.08] bg-[#11141c] px-3 text-[13px] text-[#a3a9b8] transition-colors hover:border-[#eef0f5]/[0.16] hover:text-[#eef0f5] sm:inline-flex cursor-pointer"
             >
               <Search className="h-3.5 w-3.5 text-slate-500" />
               <span>Search theses or wallets...</span>

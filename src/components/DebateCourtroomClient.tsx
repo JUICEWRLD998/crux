@@ -214,7 +214,7 @@ export function DebateCourtroomClient({
                 Thesis #{primary.id}
               </span>
             </div>
-            <h1 className="text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-[34px]">
+            <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
               {debate.asset.symbol} — {debate.asset.name}
             </h1>
             <p className="max-w-3xl text-[15.5px] leading-snug text-slate-300">

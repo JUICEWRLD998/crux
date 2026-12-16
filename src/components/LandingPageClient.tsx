@@ -108,13 +108,13 @@ export function LandingPageClient({
         {/* Left: Sharp Editorial Claim + Live Instant-Action Input */}
         <div className="space-y-6 lg:col-span-6">
           <div className="space-y-4">
-            <h1 className="text-[40px] font-bold leading-[1.06] tracking-[-0.035em] text-white sm:text-[54px]">
-              Popularity is not conviction.
+            <h1 className="text-[40px] font-medium leading-[1.04] tracking-[-0.03em] text-[#eef0f5] sm:text-[56px]">
+              Popularity is not conviction
             </h1>
-            <p className="max-w-[52ch] text-[16px] leading-[1.6] text-slate-300 sm:text-[17px]">
+            <p className="max-w-[50ch] text-[16px] leading-[1.6] text-[#a3a9b8] sm:text-[18px]">
               Centaur ranks live market theses by social reach. Crux re-scores
               every narrative by verified 30-day backer skill and active open
-              positions—across web, Telegram, and autonomous trading agents.
+              positions across web, Telegram, and autonomous trading agents.
             </p>
           </div>
 
@@ -124,11 +124,11 @@ export function LandingPageClient({
             className="flex flex-col gap-2.5 sm:flex-row"
           >
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7a8296]" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Paste 0x Hyperliquid wallet, ticker (BTC, NVDA), or take..."
+                placeholder="Paste 0x wallet, ticker, or take"
                 aria-label="Wallet address, ticker, or thesis take"
                 className="h-11 pl-10 text-[13.5px]"
               />
@@ -138,29 +138,23 @@ export function LandingPageClient({
             </Button>
           </form>
 
-          {/* Direct Workspace Entry Links */}
-          <div className="flex flex-wrap items-center gap-3">
+          {/* One secondary action + one quiet link (unslop hero restraint) */}
+          <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/radar"
               className={cn(buttonVariants({ variant: "outline", size: "default" }))}
             >
               Open Conviction Radar
             </Link>
-            <Link
-              href="/xray"
-              className={cn(buttonVariants({ variant: "outline", size: "default" }))}
-            >
-              X-Ray Live Whale
-            </Link>
             <a
               href="https://t.me/cruxii_bot"
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "ghost", size: "default" }))}
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#a3a9b8] transition-colors hover:text-[#eef0f5]"
             >
-              <MessageSquare className="h-3.5 w-3.5 text-blue-400" />
-              <span>@cruxii_bot</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+              <MessageSquare className="h-4 w-4 text-[#7a8296]" />
+              <span>Open @cruxii_bot</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#7a8296]" />
             </a>
           </div>
 
@@ -319,8 +313,8 @@ export function LandingPageClient({
       {/* SECTION 2 — CLAIM 1: REACH FLIPS WHEN WEIGHTED BY VERIFIED SKILL */}
       <section className="grid grid-cols-1 items-center gap-10 border-t border-white/[0.07] pt-16 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-4 lg:col-span-5">
-          <h2 className="text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[34px]">
-            Social reach flips when you weight by verified skill.
+          <h2 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
+            Social reach flips when you weight by verified skill
           </h2>
           <p className="text-[15px] leading-[1.65] text-slate-300">
             Every backer on Centaur carries a real 30-day asset-specific track
@@ -548,8 +542,8 @@ export function LandingPageClient({
 
         {/* Right: Claim Explanation */}
         <div className="order-1 space-y-4 lg:order-2 lg:col-span-5">
-          <h2 className="text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[34px]">
-            Ten open positions can still be one crowded bet.
+          <h2 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
+            Ten open positions can still be one crowded bet
           </h2>
           <p className="text-[15px] leading-[1.65] text-slate-300">
             Paste any Hyperliquid wallet address or assemble a cross-asset book
@@ -572,8 +566,8 @@ export function LandingPageClient({
       {/* SECTION 4 — CLAIM 3: AUTONOMOUS AI AGENT PRE-TRADE FIREWALL (MCP) */}
       <section className="grid grid-cols-1 items-center gap-10 border-t border-white/[0.07] pt-16 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-4 lg:col-span-5">
-          <h2 className="text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[34px]">
-            Stop AI agents before they buy retail exit liquidity.
+          <h2 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
+            Stop AI agents before they buy retail exit liquidity
           </h2>
           <p className="text-[15px] leading-[1.65] text-slate-300">
             Plug <code className="num text-blue-300">crux-mcp</code> into Claude
@@ -689,8 +683,8 @@ export function LandingPageClient({
 
         {/* Right: Telegram & Launch CTA */}
         <div className="order-1 space-y-4 lg:order-2 lg:col-span-5">
-          <h2 className="text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[34px]">
-            Your full thesis desk, live inside Telegram.
+          <h2 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
+            Your full thesis desk, live inside Telegram
           </h2>
           <p className="text-[15px] leading-[1.65] text-slate-300">
             Paste any Hyperliquid address in DM for an instant PNG X-Ray Card,

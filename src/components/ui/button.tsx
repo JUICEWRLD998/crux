@@ -3,27 +3,29 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070a10] disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98] cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13px] font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0d14] disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98] cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.4)] hover:bg-blue-500",
+          "bg-[#eef0f5] text-[#0b0d14] hover:bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]",
+        accent:
+          "bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] hover:bg-blue-500",
         primaryLight:
-          "bg-slate-50 text-slate-950 font-semibold shadow-sm hover:bg-white",
+          "bg-[#eef0f5] text-[#0b0d14] hover:bg-white",
         outline:
-          "border border-slate-700/70 bg-slate-900/70 text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-slate-500/80 hover:bg-slate-800/80",
+          "border border-[#eef0f5]/12 bg-[#1a1e28] text-[#eef0f5] hover:border-[#eef0f5]/22 hover:bg-[#212633]",
         secondary:
-          "border border-slate-800 bg-slate-800/70 text-slate-200 hover:bg-slate-800 hover:text-white",
+          "border border-[#eef0f5]/10 bg-[#151923] text-[#a3a9b8] hover:bg-[#1a1e28] hover:text-[#eef0f5]",
         ghost:
-          "text-slate-400 hover:bg-white/[0.06] hover:text-slate-100",
+          "text-[#a3a9b8] hover:bg-white/[0.06] hover:text-[#eef0f5]",
         destructive:
-          "bg-rose-600 text-white hover:bg-rose-500",
+          "bg-[#e5484d] text-white hover:bg-[#dc3b40]",
       },
       size: {
-        default: "h-9 px-3.5",
+        default: "h-9 px-4",
         sm: "h-8 px-3 text-[12.5px]",
-        lg: "h-10 px-5 text-[14px]",
+        lg: "h-11 px-5 text-[14px]",
         icon: "h-8 w-8 p-0",
       },
     },

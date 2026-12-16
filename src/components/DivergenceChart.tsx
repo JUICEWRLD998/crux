@@ -48,10 +48,10 @@ export function DivergenceChart({
               key={t.id}
               type="button"
               onClick={() => onSelect(t)}
-              className={`group grid w-full grid-cols-12 items-center gap-3 rounded-lg border px-3.5 py-2 text-left transition-all duration-150 cursor-pointer ${
+              className={`group grid w-full grid-cols-12 items-center gap-3 rounded-lg border px-3.5 py-2 text-left transition-[border-color,background-color] duration-150 cursor-pointer ${
                 isSelected
-                  ? "border-blue-500/60 bg-blue-500/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                  : "border-slate-800/70 bg-[#090d16]/80 hover:border-slate-700 hover:bg-white/[0.03]"
+                  ? "border-blue-500/55 bg-[#1a1e28] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                  : "border-[#eef0f5]/[0.07] bg-[#0b0d14] hover:border-[#eef0f5]/[0.14] hover:bg-[#151923]"
               }`}
             >
               {/* Asset label */}
@@ -91,29 +91,29 @@ export function DivergenceChart({
                       left: `${leftPct}%`,
                       width: `${widthPct}%`,
                     }}
-                    className={`absolute top-1/2 h-[4px] -translate-y-1/2 rounded-full ${
+                    className={`absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full ${
                       isTrap
-                        ? "bg-gradient-to-r from-rose-500 to-rose-400/70"
+                        ? "bg-[#e5484d]"
                         : isConstructive
-                          ? "bg-gradient-to-r from-emerald-500 to-emerald-400"
-                          : "bg-blue-400/80"
+                          ? "bg-[#4cc38a]"
+                          : "bg-blue-400"
                     }`}
                   />
                   {/* Reach marker (hollow slate ring) */}
                   <span
                     style={{ left: `${reach}%` }}
                     title={`Centaur reach: ${reach.toFixed(1)}`}
-                    className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-slate-300 bg-[#0d121d]"
+                    className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#a3a9b8] bg-[#11141c]"
                   />
-                  {/* Evidence marker (solid semantic dot) */}
+                  {/* Evidence marker (flat semantic dot — zero neon glow) */}
                   <span
                     style={{ left: `${ev}%` }}
                     title={`Verified evidence: ${ev.toFixed(1)}`}
-                    className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#0d121d] ${
+                    className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#11141c] ${
                       isTrap
-                        ? "bg-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.55)]"
+                        ? "bg-[#e5484d]"
                         : isConstructive
-                          ? "bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.55)]"
+                          ? "bg-[#4cc38a]"
                           : "bg-blue-400"
                     }`}
                   />

@@ -149,7 +149,7 @@ export function ConvictionRadarClient({
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-2">
-            <h1 className="text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-[34px]">
+            <h1 className="text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#eef0f5] sm:text-[34px]">
               Evidence-weighted conviction radar
             </h1>
             <p className="text-[14.5px] leading-relaxed text-slate-400">
@@ -255,7 +255,7 @@ export function ConvictionRadarClient({
           <div>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-white">
+                <h2 className="text-[16px] font-medium text-[#eef0f5]">
                   Reach vs. verified evidence
                 </h2>
                 <p className="mt-0.5 text-[13px] text-slate-400">
@@ -299,14 +299,12 @@ export function ConvictionRadarClient({
           </div>
         </Card>
 
-        {/* Selected Thesis Dossier with subtle semantic top wash */}
+        {/* Selected Thesis Dossier with quiet semantic top rule (zero surface hue wash) */}
         <Card
           className={cn(
             "flex flex-col justify-between overflow-hidden p-5 lg:col-span-5",
-            activeIsTrap &&
-              "bg-gradient-to-b from-rose-500/[0.07] via-[#0d121d] to-[#0d121d]",
-            activeIsConstructive &&
-              "bg-gradient-to-b from-emerald-500/[0.07] via-[#0d121d] to-[#0d121d]"
+            activeIsTrap && "border-t-2 border-t-[#e5484d]/75",
+            activeIsConstructive && "border-t-2 border-t-[#4cc38a]/75"
           )}
         >
           {active ? (
