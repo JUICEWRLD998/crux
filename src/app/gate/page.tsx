@@ -26,7 +26,7 @@ export default async function GatePage({
   const rawTake = params.take?.trim();
   const rawWallet = params.wallet?.trim() || undefined;
 
-  let asset = (params.asset ?? "BTC").trim().toUpperCase();
+  let asset = (params.asset?.trim() || "BTC").toUpperCase();
   let direction: Direction =
     params.direction?.toLowerCase() === "short" ? "short" : "long";
   let parsedIntent: ParsedTakeIntent | null = null;

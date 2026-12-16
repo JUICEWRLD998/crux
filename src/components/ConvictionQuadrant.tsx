@@ -11,7 +11,7 @@ interface ConvictionQuadrantProps {
 
 const COLOR_BY_QUADRANT: Record<ScoredThesis["quadrant"], string> = {
   quiet_conviction: "#34d399",
-  validated_consensus: "#38bdf8",
+  validated_consensus: "#6e8eff",
   hype_trap: "#fb7185",
   fading_zombie: "#fbbf24",
 };
@@ -184,7 +184,7 @@ export function ConvictionQuadrant({
                 x={padL - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#71717a"
+                fill="#7a86a3"
                 fontSize="11"
                 className="num"
               >
@@ -194,7 +194,7 @@ export function ConvictionQuadrant({
                 x={x}
                 y={H - 18}
                 textAnchor="middle"
-                fill="#71717a"
+                fill="#7a86a3"
                 fontSize="11"
                 className="num"
               >
@@ -328,7 +328,7 @@ export function ConvictionQuadrant({
                 width={pillW}
                 height={15}
                 rx={3}
-                fill="#0c0d11"
+                fill="#0d1220"
                 fillOpacity={0.94}
               />
               <text
@@ -348,7 +348,7 @@ export function ConvictionQuadrant({
       </svg>
 
       {/* Matched inline legend right under plot */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-3 text-[12px] text-[#71717a]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-3 text-[12px] text-[#7a86a3]">
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#fb7185]" />
@@ -359,7 +359,7 @@ export function ConvictionQuadrant({
             Quiet conviction
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#6e8eff]" />
             Validated consensus
           </span>
           <span className="inline-flex items-center gap-1.5">

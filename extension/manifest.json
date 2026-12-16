@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "CRUX for X",
+  "version": "1.0.0",
+  "description": "Proof of position on every tweet with a $ticker: does the caller hold the trade, and does CRUX let it through?",
+  "host_permissions": [
+    "https://cruxcentaur.vercel.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "CRUX for X",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

@@ -1,43 +1,52 @@
-/* CRUX — Carbon Precision Data Terminal (tasteskill v2 · data-terminal · seed 251067183) */
+/* CRUX — Evidence Desk design system
+   Graphite neutrals, depth from hairlines (never glow), one accent for selection and links,
+   colour reserved for verdicts: positive / negative / warning. Geist + Geist Mono. 4px grid. */
 @import "tailwindcss";
 
-:root {
-  /* Pure Carbon Neutral Ramp — elevation by lightness + 1px hairlines, zero blue-grey clash */
-  --bg-deep: #040507;
-  --bg-void: #060709;
-  --bg-surface: #0c0d11;
-  --bg-elevated: #13151b;
-  --bg-hover: #1a1d25;
+@theme {
+  --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
 
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-specular: rgba(255, 255, 255, 0.06);
+  --color-canvas: #070a12;
+  --color-sunken: #0a0e19;
+  --color-surface: #0d1220;
+  --color-raised: #131a2b;
+  --color-hover: #1a2236;
 
-  --ink-primary: #f4f5f7;
-  --ink-secondary: #a1a1aa;
-  --ink-muted: #71717a;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
 
-  /* Singular ice-cyan precision selection line (< 3% colour budget) */
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --accent-soft: rgba(56, 189, 248, 0.1);
+  --color-ink: #e6eaf5;
+  --color-ink-2: #97a2bc;
+  --color-ink-3: #7a86a3;
 
-  /* Surgical semantic signals — colour goes on data verdicts, never chrome */
-  --signal-positive: #34d399;
-  --signal-positive-soft: rgba(52, 211, 153, 0.09);
-  --signal-negative: #fb7185;
-  --signal-negative-soft: rgba(251, 113, 133, 0.09);
-  --signal-warning: #fbbf24;
-  --signal-warning-soft: rgba(251, 191, 36, 0.09);
+  --color-accent: #6e8eff;
+  --color-accent-hover: #8fa8ff;
 
-  /* Futuristic Geometric Display + Clean UI Sans + Tabular Mono */
-  --font-heading: var(--font-display), "Space Grotesk", system-ui, sans-serif;
-  --font-sans: var(--font-sans-loaded), "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --color-pos: #34d399;
+  --color-neg: #fb7185;
+  --color-warn: #fbbf24;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 10px;
 }
 
+:root {
+  /* Legacy aliases still read by a few components */
+  --bg-void: #070a12;
+  --bg-surface: #0d1220;
+  --bg-elevated: #131a2b;
+  --border-subtle: rgb(255 255 255 / 0.07);
+  --border-specular: rgb(255 255 255 / 0.04);
+  --ink-primary: #e6eaf5;
+  --ink-secondary: #97a2bc;
+  --ink-muted: #7a86a3;
+  --accent: #6e8eff;
+  --font-heading: var(--font-geist), "Geist", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
 * {
   box-sizing: border-box;
 }
@@ -45,8 +54,8 @@
 html,
 body {
   overflow-x: clip;
-  background-color: var(--bg-void);
-  color: var(--ink-primary);
+  background-color: #070a12;
+  color: #e6eaf5;
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.55;
@@ -54,61 +63,112 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.obsidian-canvas {
-  background-color: var(--bg-void);
-}
-
-/* Subtle architectural telemetry dot field for landing hero only */
-.hero-dot-field {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 92%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 92%);
+::selection {
+  background: rgb(88 166 255 / 0.25);
+  color: #fff;
 }
 
 h1,
-h2 {
-  font-family: var(--font-heading);
-  font-style: normal;
-  overflow-wrap: anywhere;
-}
-
+h2,
 h3,
 h4 {
   font-family: var(--font-sans);
   font-style: normal;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
+p {
+  text-wrap: pretty;
+}
+
+}
+
+@layer components {
+/* Display class kept for old call sites: same family, tighter tracking */
 .font-display {
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
 }
 
 .num,
 .font-mono-num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
-/* Machined carbon surface: tone step + 1px hairline + subtle top-edge light catch */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surface: one tone step up + 1px hairline. No inner glow. */
 .obsidian-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 var(--border-specular);
+  background-color: #0d1220;
+  border: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.obsidian-canvas {
+  background-color: #070a12;
+}
+
+.hero-dot-field {
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.6) 0%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.6) 0%, transparent 85%);
+}
+
+/* Thin, quiet scrollbars inside panels */
+.scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
 }
 
 /* Safe Centaur source HTML inside evidence cards */
 .centaur-source-html a {
-  color: var(--accent);
+  color: #6e8eff;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .centaur-source-html blockquote {
-  border-left: 2px solid rgba(255, 255, 255, 0.16);
+  border-left: 2px solid rgb(255 255 255 / 0.14);
   padding-left: 12px;
-  color: var(--ink-secondary);
+  color: #97a2bc;
   margin: 8px 0;
+}
+
+}
+
+/* Verdict reveal: the one signature motion (Gate). Transform + opacity only. */
+@keyframes crux-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes crux-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.crux-rise {
+  animation: crux-rise 420ms var(--ease-out) both;
+}
+
+.crux-fill {
+  transform-origin: left center;
+  animation: crux-fill 650ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,4 +180,28 @@ h4 {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@keyframes crux-dot-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+.crux-dot { animation: crux-dot-in 380ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+/* Landing hero: faint grid that fades out from the centre */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .crux-dot { animation: none; }
+}
+@keyframes crux-gauge {
+  from { stroke-dashoffset: var(--len); }
+}
+.crux-gauge { animation: crux-gauge 900ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .crux-gauge { animation: none; }
 }

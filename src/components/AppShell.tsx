@@ -3,164 +3,325 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Command, Search } from "lucide-react";
+import {
+  ArrowUpRight,
+  Cpu,
+  Fingerprint,
+  Github,
+  Radar,
+  ScanSearch,
+  Search,
+  Send,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 import { CruxMark } from "./CruxMark";
 import { CommandPalette } from "./CommandPalette";
 import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
+const WORKSPACE = [
   {
     href: "/radar",
     label: "Conviction Radar",
+    short: "Radar",
+    icon: Radar,
     match: (p: string) => p.startsWith("/radar") || p.startsWith("/debates"),
   },
   {
     href: "/xray",
     label: "Book X-Ray",
+    short: "X-Ray",
+    icon: ScanSearch,
     match: (p: string) => p.startsWith("/xray"),
   },
   {
     href: "/gate",
     label: "Pre-Trade Gate",
+    short: "Gate",
+    icon: ShieldCheck,
     match: (p: string) => p.startsWith("/gate"),
+  },
+  {
+    href: "/proof",
+    label: "Proof of Position",
+    short: "Proof",
+    icon: Fingerprint,
+    match: (p: string) => p.startsWith("/proof"),
   },
 ];
 
-export function AppShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const [cmdOpen, setCmdOpen] = useState(false);
+const INTEGRATIONS = [
+  {
+    href: "/agents",
+    label: "Agents & MCP",
+    short: "Agents",
+    icon: Cpu,
+    match: (p: string) => p.startsWith("/agents"),
+  },
+];
 
+function useCmdK() {
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setCmdOpen((o) => !o);
+        setOpen((o) => !o);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+  return [open, setOpen] as const;
+}
+
+function NavItem({
+  href,
+  label,
+  icon: Icon,
+  active,
+  external,
+}: {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  active?: boolean;
+  external?: boolean;
+}) {
+  const cls = cn(
+    "group relative flex h-9 items-center gap-3 rounded-[8px] px-3 text-[13.5px] font-medium transition-colors duration-150",
+    active
+      ? "bg-[#6e8eff]/[0.12] text-white"
+      : "text-[#97a2bc] hover:bg-white/[0.04] hover:text-[#e6eaf5]"
+  );
+  const inner = (
+    <>
+      {active && <span className="absolute top-2 bottom-2 -left-3 w-[3px] rounded-r-full bg-[#6e8eff]" />}
+      <Icon
+        strokeWidth={1.75}
+        className={cn(
+          "h-[17px] w-[17px] shrink-0",
+          active ? "text-[#8fa8ff]" : "text-[#7a86a3] group-hover:text-[#bcc4d8]"
+        )}
+      />
+      <span className="truncate">{label}</span>
+      {external && <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-[#56617c]" />}
+    </>
+  );
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} aria-current={active ? "page" : undefined} className={cls}>
+      {inner}
+    </Link>
+  );
+}
+
+function SidebarSearch({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label="Search theses, tickers or wallets"
+      className="flex h-9 w-full cursor-pointer items-center gap-2 rounded-[8px] border border-white/[0.07] bg-white/[0.025] px-3 text-[13px] text-[#7a86a3] transition-colors hover:border-white/[0.13] hover:text-[#bcc4d8]"
+    >
+      <Search className="h-3.5 w-3.5" />
+      <span>Search</span>
+      <kbd className="num ml-auto rounded border border-white/[0.08] px-1 text-[10.5px] text-[#7a86a3]">
+        Ctrl K
+      </kbd>
+    </button>
+  );
+}
+
+/* ----------------------------- App layout ----------------------------- */
+
+function AppLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [cmdOpen, setCmdOpen] = useCmdK();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#060709] text-[#f4f5f7]">
-      {/* Precision carbon top bar — 56px tall, 1px hairline, signature ice-cyan active edge line */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#060709]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-4 px-6 md:px-10">
-          <div className="flex h-full items-center gap-10">
-            <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap">
-              <CruxMark size={24} />
-              <span className="font-display text-[17px] font-semibold tracking-[-0.03em] text-[#f4f5f7]">
-                CRUX
-              </span>
-              <span className="hidden items-center gap-1.5 border-l border-white/[0.1] pl-2.5 text-[12px] text-[#71717a] sm:inline-flex">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
-                Centaur v2
-              </span>
-            </Link>
-
-            <nav aria-label="Primary navigation" className="hidden h-full items-center gap-1 md:flex">
-              {NAV_LINKS.map((item) => {
-                const active = item.match(pathname);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative flex h-full items-center whitespace-nowrap px-3.5 text-[13px] font-medium transition-colors border-b-2 -mb-px",
-                      active
-                        ? "border-[#38bdf8] text-[#f4f5f7]"
-                        : "border-transparent text-[#71717a] hover:text-[#d4d4d8]"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setCmdOpen(true)}
-              aria-label="Open command palette"
-              className="hidden h-8 items-center gap-2.5 rounded-md border border-white/[0.08] bg-[#0c0d11] px-3 text-[12.5px] text-[#71717a] transition-colors hover:border-white/[0.16] hover:text-[#d4d4d8] sm:inline-flex cursor-pointer"
-            >
-              <Search className="h-3.5 w-3.5 text-[#52525b]" />
-              <span>Search theses or 0x wallets</span>
-              <kbd className="ml-2 inline-flex items-center gap-0.5 rounded border border-white/[0.1] bg-[#060709] px-1.5 py-0.5 num text-[10.5px] text-[#71717a]">
-                <Command className="h-2.5 w-2.5" />K
-              </kbd>
-            </button>
-
-            <Link
-              href="/xray"
-              className={cn(buttonVariants({ variant: "default", size: "sm" }), "h-8 px-3.5")}
-            >
-              <span>X-Ray Wallet</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+    <div className="min-h-screen bg-[#070a12] text-[#e6eaf5]">
+      {/* Desktop sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[240px] flex-col border-r border-white/[0.06] bg-[linear-gradient(180deg,#0a0f1d_0%,#080c16_100%)] lg:flex">
+        <div className="flex h-16 items-center px-4">
+          <Link href="/" className="flex items-center gap-2.5">
+            <CruxMark size={26} />
+            <span className="leading-tight">
+              <span className="block text-[15px] font-semibold tracking-[-0.02em] text-white">CRUX</span>
+              <span className="block text-[11px] text-[#7a86a3]">Conviction, verified</span>
+            </span>
+          </Link>
         </div>
 
-        {/* Clean mobile nav */}
-        <div className="flex items-center gap-1 overflow-x-auto border-t border-white/[0.06] bg-[#060709] px-5 md:hidden">
-          {NAV_LINKS.map((item) => {
+        <div className="px-3">
+          <SidebarSearch onOpen={() => setCmdOpen(true)} />
+        </div>
+
+        <nav aria-label="Primary" className="mt-5 flex flex-col gap-0.5 px-3">
+          <div className="px-3 pb-2 text-[10.5px] font-medium tracking-[0.12em] text-[#56617c] uppercase">
+            Workspace
+          </div>
+          {WORKSPACE.map((item) => (
+            <NavItem
+              key={item.href}
+              href={item.href}
+              label={item.label}
+              icon={item.icon}
+              active={item.match(pathname)}
+            />
+          ))}
+
+          <div className="px-3 pt-6 pb-2 text-[10.5px] font-medium tracking-[0.12em] text-[#56617c] uppercase">
+            Integrations
+          </div>
+          {INTEGRATIONS.map((item) => (
+            <NavItem
+              key={item.href}
+              href={item.href}
+              label={item.label}
+              icon={item.icon}
+              active={item.match(pathname)}
+            />
+          ))}
+          <NavItem href="https://t.me/cruxii_bot" label="Telegram bot" icon={Send} external />
+        </nav>
+
+        <div className="mt-auto p-3">
+          <div className="flex items-center gap-2.5 rounded-[8px] border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 text-[12px] text-[#97a2bc]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34d399] opacity-50" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34d399]" />
+            </span>
+            Centaur API v2 · live
+          </div>
+          <a
+            href="https://github.com/JUICEWRLD998/crux"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 flex items-center gap-2 px-3 text-[12px] text-[#7a86a3] transition-colors hover:text-[#e6eaf5]"
+          >
+            <Github className="h-3.5 w-3.5" />
+            Source
+          </a>
+        </div>
+      </aside>
+
+      {/* Mobile top bar */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#070a12]/95 backdrop-blur lg:hidden">
+        <div className="flex h-12 items-center justify-between px-4">
+          <Link href="/" className="flex items-center gap-2">
+            <CruxMark size={20} />
+            <span className="text-[14px] font-semibold tracking-[-0.02em]">CRUX</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setCmdOpen(true)}
+            aria-label="Search"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-[#97a2bc] hover:bg-white/[0.05]"
+          >
+            <Search className="h-4 w-4" />
+          </button>
+        </div>
+        <nav
+          aria-label="Primary"
+          className="scroll-quiet flex gap-1 overflow-x-auto px-3 pb-2"
+        >
+          {[...WORKSPACE, ...INTEGRATIONS].map((item) => {
             const active = item.match(pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "whitespace-nowrap border-b-2 px-3 py-2 text-[12.5px] font-medium -mb-px",
-                  active
-                    ? "border-[#38bdf8] text-[#f4f5f7]"
-                    : "border-transparent text-[#71717a]"
+                  "flex h-7 shrink-0 items-center rounded-md px-2.5 text-[12.5px] font-medium",
+                  active ? "bg-white/[0.07] text-[#e6eaf5]" : "text-[#97a2bc]"
                 )}
               >
-                {item.label}
+                {item.short}
               </Link>
             );
           })}
+        </nav>
+      </header>
+
+      <div className="lg:pl-[240px]">
+        <main className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
+          {children}
+        </main>
+      </div>
+
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+    </div>
+  );
+}
+
+/* --------------------------- Landing layout --------------------------- */
+
+function LandingLayout({ children }: { children: React.ReactNode }) {
+  const [cmdOpen, setCmdOpen] = useCmdK();
+  return (
+    <div className="flex min-h-screen flex-col bg-[#070a12] text-[#e6eaf5]">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#070a12]/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="flex items-center gap-2.5">
+              <CruxMark size={22} />
+              <span className="text-[15px] font-semibold tracking-[-0.02em]">CRUX</span>
+            </Link>
+            <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+              {[...WORKSPACE, ...INTEGRATIONS].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-md px-2.5 py-1.5 text-[13px] text-[#97a2bc] transition-colors hover:text-[#e6eaf5]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Search"
+              className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[#97a2bc] transition-colors hover:bg-white/[0.05] hover:text-[#e6eaf5] sm:flex"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+            <Link
+              href="/radar"
+              className={cn(buttonVariants({ variant: "default", size: "sm" }), "h-8")}
+            >
+              Open app
+            </Link>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1380px] flex-1 px-6 py-8 md:px-10 md:py-10">
-        {children}
-      </main>
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 md:px-8">{children}</main>
 
-      <footer className="mt-20 border-t border-white/[0.07]">
-        <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-4 px-6 py-8 text-[12.5px] text-[#71717a] sm:flex-row sm:items-center md:px-10">
+      <footer className="border-t border-white/[0.06]">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-8 text-[12.5px] text-[#7a86a3] sm:flex-row sm:items-center sm:justify-between md:px-8">
           <div className="flex items-center gap-2.5">
-            <CruxMark size={18} />
-            <span className="font-display font-semibold tracking-[-0.02em] text-[#e4e4e7]">CRUX</span>
-            <span>Evidence-weighted thesis intelligence on Centaur API v2.</span>
+            <CruxMark size={16} />
+            <span>CRUX · evidence-weighted thesis intelligence on Centaur API v2</span>
           </div>
-          <div className="flex items-center gap-6 text-[12.5px]">
-            <a
-              href="https://t.me/cruxii_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#f4f5f7]"
-            >
-              Telegram @cruxii_bot
+          <div className="flex items-center gap-5">
+            <a href="https://t.me/cruxii_bot" target="_blank" rel="noopener noreferrer" className="hover:text-[#e6eaf5]">
+              Telegram
             </a>
-            <a
-              href="https://docs.centaur.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#f4f5f7]"
-            >
-              Centaur API Docs
+            <a href="https://docs.centaur.io" target="_blank" rel="noopener noreferrer" className="hover:text-[#e6eaf5]">
+              Centaur docs
             </a>
-            <a
-              href="https://github.com/JUICEWRLD998/crux"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#f4f5f7]"
-            >
+            <a href="https://github.com/JUICEWRLD998/crux" target="_blank" rel="noopener noreferrer" className="hover:text-[#e6eaf5]">
               GitHub
             </a>
           </div>
@@ -170,4 +331,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
     </div>
   );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  if (pathname === "/") return <LandingLayout>{children}</LandingLayout>;
+  return <AppLayout>{children}</AppLayout>;
 }

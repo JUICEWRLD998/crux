@@ -2,13 +2,14 @@ import { LandingPageClient } from "@/components/LandingPageClient";
 import { buildConvictionRadar } from "@/lib/crux/conviction";
 import { buildCruxDebate } from "@/lib/crux/debate";
 import { evaluateTradeGate } from "@/lib/crux/gate";
+import { buildReceiptPair } from "@/lib/crux/receipt";
 import { runBookXray } from "@/lib/crux/xray";
 import { DEFAULT_PRESETS } from "@/lib/external/hyperliquid";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Crux — Evidence-Weighted Thesis Intelligence on Centaur API v2",
+  title: "CRUX · Popularity is not conviction",
   description:
     "Re-score live market theses by verified 30-day skill and open holdings. Stress-test Hyperliquid wallets, gate autonomous AI agents via MCP, and monitor thesis stop-losses in Telegram.",
 };
@@ -23,7 +24,7 @@ export default async function HomePage() {
     runBookXray({
       kind: "hyperliquid",
       address: DEFAULT_WHALE,
-      maxPositions: 8,
+      maxPositions: 10,
     }).catch(() => null),
     evaluateTradeGate({ asset: "BTC", direction: "long" }).catch(() => null),
   ]);
@@ -33,9 +34,10 @@ export default async function HomePage() {
     radar?.activeDebates[0]?.id ??
     7237;
 
-  const featuredDebate = await buildCruxDebate(featuredDebateId).catch(
-    () => null
-  );
+  const [featuredDebate, receipts] = await Promise.all([
+    buildCruxDebate(featuredDebateId).catch(() => null),
+    buildReceiptPair("NVDA").catch(() => []),
+  ]);
 
   return (
     <LandingPageClient
@@ -43,6 +45,7 @@ export default async function HomePage() {
       featuredDebate={featuredDebate}
       whaleXray={whaleXray}
       btcGate={btcGate}
+      receipts={receipts}
     />
   );
 }

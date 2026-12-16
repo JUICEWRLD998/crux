@@ -60,63 +60,63 @@ function ThesisColumnCard({
             <StatusPill tone={isBull ? "positive" : "negative"}>
               {isBull ? "Bull case (Long)" : "Bear case (Short)"}
             </StatusPill>
-            <span className="text-[12px] text-[#a1a1aa]">{roleLabel}</span>
+            <span className="text-[12px] text-[#97a2bc]">{roleLabel}</span>
           </div>
           <QuadrantPill quadrant={thesis.quadrant} />
         </div>
         <CardTitle className="pt-1.5 text-[17px] leading-snug">
           {thesis.title}
         </CardTitle>
-        <CardDescription className="text-[13.5px] leading-relaxed text-[#a1a1aa]">
+        <CardDescription className="text-[13.5px] leading-relaxed text-[#97a2bc]">
           {thesis.statement}
         </CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-4 divide-x divide-slate-800 rounded-lg border border-white/[0.07] bg-[#090a0e] py-3 text-center">
+        <div className="grid grid-cols-4 divide-x divide-slate-800 rounded-lg border border-white/[0.07] bg-[#0a0e19] py-3 text-center">
           <div>
-            <div className="text-[11.5px] text-[#a1a1aa]">Reach</div>
-            <div className="num mt-0.5 text-[16px] font-semibold text-[#d4d4d8]">
+            <div className="text-[11.5px] text-[#97a2bc]">Reach</div>
+            <div className="num mt-0.5 text-[16px] font-semibold text-[#bcc4d8]">
               {thesis.reachScore.toFixed(1)}
             </div>
           </div>
           <div>
-            <div className="text-[11.5px] text-[#a1a1aa]">Evidence</div>
+            <div className="text-[11.5px] text-[#97a2bc]">Evidence</div>
             <div className="num mt-0.5 text-[16px] font-semibold text-white">
               {thesis.evidenceScore.toFixed(1)}
             </div>
           </div>
           <div>
-            <div className="text-[11.5px] text-[#a1a1aa]">Holders</div>
+            <div className="text-[11.5px] text-[#97a2bc]">Holders</div>
             <div className="num mt-0.5 text-[16px] font-semibold text-white">
               {thesis.activeHolderCount}/{thesis.analyzedBackers}
             </div>
           </div>
           <div>
-            <div className="text-[11.5px] text-[#a1a1aa]">Talk</div>
-            <div className="num mt-0.5 text-[16px] font-semibold text-[#a1a1aa]">
+            <div className="text-[11.5px] text-[#97a2bc]">Talk</div>
+            <div className="num mt-0.5 text-[16px] font-semibold text-[#97a2bc]">
               {thesis.talkOnlyRatioPct.toFixed(0)}%
             </div>
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3.5">
           {thesis.mustBeTrue && (
-            <div className="rounded-md border border-white/[0.07] border-l-2 border-l-[#34d399]/70 bg-[#090a0e] p-3.5">
-              <div className="text-[12px] font-medium text-emerald-300">
+            <div className="border-l-2 border-[#34d399]/60 pl-3">
+              <div className="text-[11.5px] font-medium text-[#34d399]">
                 Must be true
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#d4d4d8]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#bcc4d8]">
                 {thesis.mustBeTrue}
               </p>
             </div>
           )}
           {thesis.wrongIf && (
-            <div className="rounded-md border border-white/[0.07] border-l-2 border-l-[#fb7185]/70 bg-[#090a0e] p-3.5">
-              <div className="text-[12px] font-medium text-rose-300">
-                Wrong if (invalidation)
+            <div className="border-l-2 border-[#fb7185]/60 pl-3">
+              <div className="text-[11.5px] font-medium text-[#fb7185]">
+                Wrong if
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#d4d4d8]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#bcc4d8]">
                 {thesis.wrongIf}
               </p>
             </div>
@@ -124,7 +124,7 @@ function ThesisColumnCard({
         </div>
       </CardContent>
 
-      <CardFooter className="justify-between bg-[#090a0e] text-[12px] text-[#71717a] num">
+      <CardFooter className="justify-between bg-[#0a0e19] text-[12px] text-[#7a86a3] num">
         <span>
           {thesis.supportCounts.voices} voices, {thesis.supportCounts.tradeEvents} events,{" "}
           {thesis.supportCounts.tradeViews} views
@@ -195,29 +195,28 @@ export function DebateCourtroomClient({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Header */}
       <section className="space-y-4">
         <Link
           href="/radar"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#a1a1aa] hover:text-white"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#97a2bc] hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Conviction Radar</span>
+          <span>Conviction Radar</span>
         </Link>
 
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5">
-              <StatusPill tone="cobalt">{debate.asset.assetClass}</StatusPill>
-              <span className="num text-[12.5px] text-[#a1a1aa]">
-                Thesis #{primary.id}
+              <span className="text-[12.5px] text-[#7a86a3]">
+                Bull vs. bear · {debate.asset.assetClass} · <span className="num">#{primary.id}</span>
               </span>
             </div>
-            <h1 className="font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#f4f5f7] sm:text-[34px]">
+            <h1 className="font-display text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#e6eaf5]">
               {debate.asset.symbol} — {debate.asset.name}
             </h1>
-            <p className="max-w-3xl text-[15.5px] leading-snug text-[#d4d4d8]">
+            <p className="max-w-3xl text-[14.5px] leading-relaxed text-[#97a2bc]">
               {debate.cruxQuestion || primary.title}
             </p>
           </div>
@@ -225,13 +224,14 @@ export function DebateCourtroomClient({
           <div className="flex shrink-0 flex-wrap items-center gap-2.5">
             <Link
               href={`/gate?asset=${encodeURIComponent(debate.asset.symbol)}&direction=${primary.side === "short" ? "short" : "long"}`}
-              className={cn(buttonVariants({ variant: "outline" }))}
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
             >
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              <span>Run Pre-Trade Gate</span>
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Gate this trade</span>
             </Link>
             <Button
               type="button"
+              size="sm"
               onClick={() =>
                 setAiContext({
                   mode: "debate",
@@ -240,8 +240,8 @@ export function DebateCourtroomClient({
                 })
               }
             >
-              <Crosshair className="h-4 w-4" />
-              <span>IC Red-Team Brief</span>
+              <Crosshair className="h-3.5 w-3.5" />
+              <span>Red-team with AI</span>
             </Button>
           </div>
         </div>
@@ -251,11 +251,11 @@ export function DebateCourtroomClient({
       <Card className="p-5">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-[16px] font-semibold text-white">
-              Popularity reach vs. verified evidence balance
+            <h2 className="text-[14px] font-medium text-[#e6eaf5]">
+              Who is winning: by reach vs. by evidence
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#a1a1aa]">
-              Replacing Centaur’s follower reach weighting with verified 30D asset skill and active open holdings.
+            <p className="mt-0.5 text-[13px] text-[#97a2bc]">
+              Same backers, re-weighted by skill and holdings.
             </p>
           </div>
           <div>
@@ -274,12 +274,12 @@ export function DebateCourtroomClient({
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div className="rounded-lg border border-white/[0.07] bg-[#090a0e] p-4">
+          <div className="rounded-lg border border-white/[0.07] bg-[#0a0e19] p-4">
             <div className="mb-2.5 flex items-baseline justify-between text-[13px]">
-              <span className="font-medium text-[#d4d4d8]">
+              <span className="font-medium text-[#bcc4d8]">
                 Popularity reach weight
               </span>
-              <span className="num font-semibold text-[#e4e4e7]">
+              <span className="num font-semibold text-[#d3d9e8]">
                 Bull {debate.reachVerdict.bullPct}% / Bear{" "}
                 {debate.reachVerdict.bearPct}%
               </span>
@@ -294,15 +294,15 @@ export function DebateCourtroomClient({
                 className="bg-white/[0.12] transition-all duration-300"
               />
             </div>
-            <div className="mt-2 flex justify-between text-[11.5px] text-[#71717a]">
+            <div className="mt-2 flex justify-between text-[11.5px] text-[#7a86a3]">
               <span>Long reach</span>
               <span>Short reach</span>
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#38bdf8]/35 bg-[#090a0e] p-4">
+          <div className="rounded-lg border border-[#6e8eff]/35 bg-[#0a0e19] p-4">
             <div className="mb-2.5 flex items-baseline justify-between text-[13px]">
-              <span className="font-medium text-[#7dd3fc]">
+              <span className="font-medium text-[#8fa8ff]">
                 Verified evidence weight (skill × holdings)
               </span>
               <span className="num font-semibold text-white">
@@ -320,7 +320,7 @@ export function DebateCourtroomClient({
                 className="bg-rose-500 transition-all duration-300"
               />
             </div>
-            <div className="mt-2 flex justify-between text-[11.5px] text-[#a1a1aa]">
+            <div className="mt-2 flex justify-between text-[11.5px] text-[#97a2bc]">
               <span>Verified long conviction</span>
               <span>Verified short conviction</span>
             </div>
@@ -348,11 +348,11 @@ export function DebateCourtroomClient({
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
           <div>
-            <h2 className="text-[16px] font-semibold text-white">
+            <h2 className="text-[14px] font-medium text-[#e6eaf5]">
               Backer evidence roster
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#a1a1aa]">
-              Sorted by evidence weight — separating verified asset winners with live holdings from talk-only accounts.
+            <p className="mt-0.5 text-[13px] text-[#97a2bc]">
+              Sorted by evidence weight.
             </p>
           </div>
 
@@ -389,7 +389,7 @@ export function DebateCourtroomClient({
           <TableBody>
             {visibleBackers.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="py-8 text-center text-[#a1a1aa]">
+                <TableCell colSpan={7} className="py-8 text-center text-[#97a2bc]">
                   No visible backers on this side.
                 </TableCell>
               </TableRow>
@@ -418,18 +418,18 @@ export function DebateCourtroomClient({
                       ? `${b.assetSpecificWinRate30dPct.toFixed(0)}% (${b.assetSpecificScored30d})`
                       : "—"}
                   </TableCell>
-                  <TableCell className="num text-right text-[#d4d4d8]">
+                  <TableCell className="num text-right text-[#bcc4d8]">
                     {b.winRate30dPct != null
                       ? `${b.winRate30dPct.toFixed(0)}% (${b.scoredPositions30d})`
                       : "—"}
                   </TableCell>
-                  <TableCell className="num text-right text-[#d4d4d8]">
+                  <TableCell className="num text-right text-[#bcc4d8]">
                     {b.sharpe30d != null ? b.sharpe30d.toFixed(2) : "—"}
                   </TableCell>
-                  <TableCell className="num text-right text-[#71717a]">
+                  <TableCell className="num text-right text-[#7a86a3]">
                     {b.reachWeight.toFixed(2)}
                   </TableCell>
-                  <TableCell className="num text-right font-semibold text-[#38bdf8]">
+                  <TableCell className="num text-right font-semibold text-[#6e8eff]">
                     {b.evidenceWeight.toFixed(3)}
                   </TableCell>
                 </TableRow>
@@ -456,17 +456,17 @@ export function DebateCourtroomClient({
                   {debate.tripwires.map((tw, idx) => (
                     <li
                       key={`${tw.kind}-${idx}`}
-                      className="flex items-start justify-between gap-3 rounded-lg border border-white/[0.07] bg-[#090a0e] p-3.5 text-[13px]"
+                      className="flex items-start justify-between gap-3 rounded-lg border border-white/[0.07] bg-[#0a0e19] p-3.5 text-[13px]"
                     >
                       <div className="space-y-0.5">
-                        <div className="font-semibold text-[#f4f5f7]">
+                        <div className="font-semibold text-[#e6eaf5]">
                           {tw.label}
                         </div>
                         {tw.text && (
-                          <p className="text-[#a1a1aa]">{tw.text}</p>
+                          <p className="text-[#97a2bc]">{tw.text}</p>
                         )}
                         {tw.traderName && (
-                          <p className="text-[11.5px] text-[#71717a]">
+                          <p className="text-[11.5px] text-[#7a86a3]">
                             Source: {tw.traderName}
                           </p>
                         )}
@@ -477,7 +477,7 @@ export function DebateCourtroomClient({
                         </span>
                       )}
                       {tw.expiresAt && (
-                        <span className="num shrink-0 text-[12px] text-[#a1a1aa]">
+                        <span className="num shrink-0 text-[12px] text-[#97a2bc]">
                           {formatDateShort(tw.expiresAt)}
                         </span>
                       )}
@@ -485,20 +485,20 @@ export function DebateCourtroomClient({
                   ))}
                 </ul>
               ) : (
-                <p className="text-[13px] text-[#a1a1aa]">
+                <p className="text-[13px] text-[#97a2bc]">
                   No explicit numeric stop or expiry levels extracted yet.
                 </p>
               )}
 
               {debate.contextNote && (
-                <div className="space-y-2.5 rounded-lg border border-white/[0.07] bg-[#090a0e] p-4">
-                  <div className="flex items-center justify-between text-[12px] text-[#a1a1aa]">
+                <div className="space-y-2.5 rounded-lg border border-white/[0.07] bg-[#0a0e19] p-4">
+                  <div className="flex items-center justify-between text-[12px] text-[#97a2bc]">
                     <span>Latest Centaur web check (untrusted third-party text)</span>
-                    <span className="num text-[#71717a]">
+                    <span className="num text-[#7a86a3]">
                       {formatDateShort(debate.contextNote.checkedAt)}
                     </span>
                   </div>
-                  <p className="text-[13px] leading-relaxed text-[#d4d4d8]">
+                  <p className="text-[13px] leading-relaxed text-[#bcc4d8]">
                     {debate.contextNote.text}
                   </p>
                   {debate.contextNote.citations.length > 0 && (
@@ -509,7 +509,7 @@ export function DebateCourtroomClient({
                           href={c.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between gap-2 text-[12.5px] font-medium text-[#38bdf8] hover:text-[#7dd3fc] hover:underline"
+                          className="flex items-center justify-between gap-2 text-[12.5px] font-medium text-[#6e8eff] hover:text-[#8fa8ff] hover:underline"
                         >
                           <span className="truncate">{c.title}</span>
                           <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -521,8 +521,8 @@ export function DebateCourtroomClient({
               )}
 
               {debate.polymarketMatches.length > 0 && (
-                <div className="space-y-2 rounded-lg border border-[#38bdf8]/30 bg-[#38bdf8]/[0.07] p-3.5">
-                  <div className="text-[12px] font-medium text-[#7dd3fc]">
+                <div className="space-y-2 rounded-lg border border-[#6e8eff]/30 bg-[#6e8eff]/[0.07] p-3.5">
+                  <div className="text-[12px] font-medium text-[#8fa8ff]">
                     Live Polymarket catalyst pricing
                   </div>
                   {debate.polymarketMatches.map((pm) => (
@@ -531,10 +531,10 @@ export function DebateCourtroomClient({
                       href={pm.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-3 text-[13px] font-medium text-[#f4f5f7] hover:underline"
+                      className="flex items-center justify-between gap-3 text-[13px] font-medium text-[#e6eaf5] hover:underline"
                     >
                       <span className="truncate">{pm.marketQuestion}</span>
-                      <span className="num shrink-0 font-semibold text-[#7dd3fc]">
+                      <span className="num shrink-0 font-semibold text-[#8fa8ff]">
                         {pm.yesProbabilityPct != null
                           ? `${pm.yesProbabilityPct}% Yes`
                           : "Live"}
@@ -546,13 +546,13 @@ export function DebateCourtroomClient({
             </CardContent>
           </div>
 
-          <CardFooter className="flex-col items-stretch gap-2.5 bg-[#090a0e]">
+          <CardFooter className="flex-col items-stretch gap-2.5 bg-[#0a0e19]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-[13px] font-semibold text-[#f4f5f7]">
+                <div className="text-[13px] font-semibold text-[#e6eaf5]">
                   Rate this thesis on Centaur
                 </div>
-                <p className="text-[11.5px] text-[#71717a]">
+                <p className="text-[11.5px] text-[#7a86a3]">
                   Writes directly to Centaur via POST /v2/thesis-feedback.
                 </p>
               </div>
@@ -561,7 +561,7 @@ export function DebateCourtroomClient({
                   aria-label="Issue category for negative feedback"
                   value={feedbackCategory}
                   onChange={(e) => setFeedbackCategory(e.target.value)}
-                  className="h-8 rounded-lg border border-white/[0.07] bg-[#090a0e] px-2.5 text-[12px] text-[#d4d4d8]"
+                  className="h-8 rounded-lg border border-white/[0.07] bg-[#0a0e19] px-2.5 text-[12px] text-[#bcc4d8]"
                 >
                   <option value="stale">Stale</option>
                   <option value="wrong_side">Wrong side</option>
@@ -615,14 +615,14 @@ export function DebateCourtroomClient({
                 Sanitized live X and Telegram posts backing this debate.
               </CardDescription>
             </div>
-            <span className="num text-[12px] text-[#71717a]">
+            <span className="num text-[12px] text-[#7a86a3]">
               {debate.sourcePosts.length} posts
             </span>
           </CardHeader>
 
           <CardContent className="flex-1">
             {debate.sourcePosts.length === 0 ? (
-              <div className="flex h-48 items-center justify-center text-[13px] text-[#a1a1aa]">
+              <div className="flex h-48 items-center justify-center text-[13px] text-[#97a2bc]">
                 No public source messages available to display for this debate.
               </div>
             ) : (
@@ -633,23 +633,23 @@ export function DebateCourtroomClient({
                 {debate.sourcePosts.map((sp) => (
                   <article
                     key={sp.messageId}
-                    className="space-y-2 rounded-lg border border-white/[0.07] bg-[#090a0e] p-4"
+                    className="space-y-2 rounded-lg border border-white/[0.07] bg-[#0a0e19] p-4"
                   >
                     <div className="flex items-center justify-between gap-2 text-[12px]">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-[#f4f5f7]">
+                        <span className="font-semibold text-[#e6eaf5]">
                           {sp.traderName}
                         </span>
                         {sp.handle && (
-                          <span className="text-[#a1a1aa]">@{sp.handle}</span>
+                          <span className="text-[#97a2bc]">@{sp.handle}</span>
                         )}
                         {sp.audienceCount != null && (
-                          <span className="num text-[11.5px] text-[#71717a]">
+                          <span className="num text-[11.5px] text-[#7a86a3]">
                             {sp.audienceCount.toLocaleString()} followers
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-[11.5px] text-[#71717a] num">
+                      <div className="flex items-center gap-2 text-[11.5px] text-[#7a86a3] num">
                         <span>{formatDateShort(sp.writtenAt)}</span>
                         {sp.postUrl && (
                           <a
@@ -657,7 +657,7 @@ export function DebateCourtroomClient({
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open original post by ${sp.traderName}`}
-                            className="text-[#38bdf8] hover:text-[#7dd3fc]"
+                            className="text-[#6e8eff] hover:text-[#8fa8ff]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>
@@ -665,7 +665,7 @@ export function DebateCourtroomClient({
                       </div>
                     </div>
                     <div
-                      className="centaur-source-html whitespace-pre-wrap text-[13px] leading-relaxed text-[#d4d4d8]"
+                      className="centaur-source-html whitespace-pre-wrap text-[13px] leading-relaxed text-[#bcc4d8]"
                       dangerouslySetInnerHTML={{ __html: sp.safeHtml }}
                     />
                   </article>

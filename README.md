@@ -4,10 +4,11 @@
 
 Built on **Centaur API v2** for the **Centaur Builder Challenge**.
 
-- **Live Web Terminal:** [cruxcentaur.vercel.app](https://cruxcentaur.vercel.app) ([Radar](https://cruxcentaur.vercel.app/radar) · [NVDA Debate](https://cruxcentaur.vercel.app/debates/7237) · [Book X-Ray](https://cruxcentaur.vercel.app/xray) · [Pre-Trade Gate](https://cruxcentaur.vercel.app/gate?asset=BTC&direction=long))
+- **Live Web Terminal:** [cruxcentaur.vercel.app](https://cruxcentaur.vercel.app) ([Radar](https://cruxcentaur.vercel.app/radar) · [NVDA Debate](https://cruxcentaur.vercel.app/debates/7237) · [Book X-Ray](https://cruxcentaur.vercel.app/xray) · [Pre-Trade Gate](https://cruxcentaur.vercel.app/gate?asset=BTC&direction=long) · [Proof of Position](https://cruxcentaur.vercel.app/proof) · [Agents & MCP](https://cruxcentaur.vercel.app/agents))
 - **Live Telegram Desk:** [@cruxii_bot](https://t.me/cruxii_bot)
 - **Live Service Health:** [`/api/health`](https://cruxcentaur.vercel.app/api/health)
 - **Runnable MCP Server:** `crux-mcp` (4 stdio tools for Claude Desktop, Cursor & autonomous trading agents)
+- **Proof of Position + Chrome extension:** [/proof](https://cruxcentaur.vercel.app/proof) and `extension/` (CRUX for X: a live check under every tweet with a `$ticker`)
 
 ![CRUX Live Landing Page](docs/screenshots/landing.jpg)
 
@@ -51,7 +52,22 @@ Deterministic 6-point audit for human traders and autonomous AI agents. Accepts 
 
 ![Pre-Trade Execution Gate and MCP Firewall](docs/screenshots/gate.jpg)
 
-### 5. Live Telegram Desk & Reason-Based Stop-Loss Monitor (`@cruxii_bot`)
+The **Agents & MCP** page (`/agents`) holds the copy-paste `crux-mcp` config for Claude Desktop, Cursor and the CLI, a live sample of the JSON an agent receives, and the matching Telegram commands.
+
+![Agents and MCP setup page](docs/screenshots/agents.jpg)
+
+### 5. Proof of Position & CRUX for X (`/proof`, `/api/proof`, `extension/`)
+Anyone can post a call. CRUX checks whether the caller put money behind it. Enter an X handle and a ticker: CRUX matches the handle to the Centaur trader behind the post and shows whether they are **in the trade**, talk only, flipped sides, or have no scored position, next to their 30-day win rate, the crowd-vs-evidence gap and the live gate verdict. The page also lists every tracked caller on that ticker, ranked by who actually holds.
+
+**CRUX for X** (Chrome, Manifest V3) runs the same check inside X. Every post with a `$ticker` gets a pill such as `CRUX $NVDA · BLOCK · gap -73 · in trade ✓` that links to the full proof. The screenshot below is the live extension script running on a real public X post: Ren's `$NVDA` call, verified as in the trade from Centaur position data.
+
+![CRUX for X on a real X post](docs/screenshots/extension-x.jpg)
+
+Install: download `/crux-for-x.zip` from the site (or use `extension/`), unzip, open `chrome://extensions`, turn on Developer mode, click **Load unpacked**. It works on the logged-in timeline and on logged-out post pages. Public endpoint: `GET /api/proof?asset=NVDA&handle=ren_stocks` (CORS enabled, cached 2 minutes; add `board=1` for every caller on the ticker). Verify live with `npm run verify:proof`.
+
+![Proof of Position](docs/screenshots/proof.jpg)
+
+### 6. Live Telegram Desk & Reason-Based Stop-Loss Monitor (`@cruxii_bot`)
 Full thesis intelligence inside Telegram DMs and alpha group chats — powered by `grammY`, in-process 1200×630 PNG card rendering, and persistent `/watch` Thesis Stop-Loss diff alerts:
 
 | Command | Live Behavior |
@@ -140,7 +156,7 @@ All four models live in [`src/lib/crux/`](src/lib/crux/) and are deterministic, 
 ## Quick Start (10-Minute Local Setup)
 
 ### Prerequisites
-- Node.js **20+**
+- Node.js **22+** (Vercel no longer deploys Node 20)
 - A free Centaur API key from [app.centaur.io/settings/api-keys](https://app.centaur.io/settings/api-keys)
 
 ### 1. Clone, Install & Configure
@@ -185,7 +201,9 @@ Open:
 - `http://localhost:3000/radar` — Conviction Radar & Thesis Graveyard
 - `http://localhost:3000/debates/7237` — Bull vs. Bear Debate Courtroom
 - `http://localhost:3000/xray` — Live Hyperliquid & Multi-Asset Book X-Ray
-- `http://localhost:3000/gate` — Pre-Trade Execution Gate & MCP Agent Simulator
+- `http://localhost:3000/gate` — Pre-Trade Execution Gate
+- `http://localhost:3000/agents` — Agents & MCP setup (live agent sample)
+- `http://localhost:3000/proof` — Proof of Position (does the caller on X hold the trade?)
 
 ### 3. Run the Telegram Bot Locally (Long Polling)
 

@@ -1,4 +1,5 @@
 import type { ConvictionQuadrant } from "@/lib/crux/conviction";
+import { cn } from "@/lib/utils";
 import { Badge } from "./ui/badge";
 
 export function QuadrantPill({ quadrant }: { quadrant: ConvictionQuadrant }) {
@@ -14,6 +15,28 @@ export function QuadrantPill({ quadrant }: { quadrant: ConvictionQuadrant }) {
   return <Badge variant="cobalt">Validated</Badge>;
 }
 
+/** Long / short as coloured text, never a boxed chip. */
+export function SideTag({
+  side,
+  className,
+}: {
+  side: "long" | "short" | string;
+  className?: string;
+}) {
+  const isLong = side === "long";
+  return (
+    <span
+      className={cn(
+        "text-[11.5px] font-medium",
+        isLong ? "text-[#34d399]" : "text-[#fb7185]",
+        className
+      )}
+    >
+      {isLong ? "Long" : "Short"}
+    </span>
+  );
+}
+
 export function StatusPill({
   tone,
   children,
@@ -21,6 +44,10 @@ export function StatusPill({
   tone: "positive" | "negative" | "warning" | "neutral" | "cobalt";
   children: React.ReactNode;
 }) {
+  // Long/Short labels render as plain coloured text to keep rows quiet.
+  if (children === "Long" || children === "Short") {
+    return <SideTag side={children === "Long" ? "long" : "short"} />;
+  }
   const variant =
     tone === "positive"
       ? "emerald"

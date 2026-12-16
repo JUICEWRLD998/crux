@@ -34,8 +34,8 @@ export function TabsTrigger({
       className={cn(
         "relative inline-flex h-9 items-center justify-center whitespace-nowrap px-3.5 text-[13px] font-medium transition-colors cursor-pointer -mb-px border-b-2",
         active
-          ? "border-[#38bdf8] text-[#f4f5f7]"
-          : "border-transparent text-[#71717a] hover:text-[#d4d4d8]",
+          ? "border-[#6e8eff] text-[#e6eaf5]"
+          : "border-transparent text-[#7a86a3] hover:text-[#bcc4d8]",
         className
       )}
       {...props}

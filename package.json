@@ -15,6 +15,7 @@
     "verify:ai": "tsx scripts/verify-ai.ts",
     "verify:mcp": "tsx scripts/verify-mcp.ts",
     "verify:bot": "tsx scripts/verify-bot.ts",
+    "verify:proof": "tsx scripts/verify-proof.ts",
     "bot:dev": "tsx src/bot/runner.ts",
     "bot:webhook": "tsx scripts/set-telegram-webhook.ts",
     "mcp": "tsx src/mcp/server.ts"
