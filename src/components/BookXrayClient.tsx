@@ -10,13 +10,13 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  Crosshair,
   ExternalLink,
   Layers,
   Loader2,
   Plus,
   Share2,
   ShieldAlert,
-  Sparkles,
   Trash2,
   Wallet,
 } from "lucide-react";
@@ -1147,7 +1147,7 @@ export function BookXrayClient({
                   })
                 }
               >
-                <Sparkles className="h-4 w-4" />
+                <Crosshair className="h-4 w-4" />
                 <span>Red-team book</span>
               </Button>
               {!savedSnapshot && (

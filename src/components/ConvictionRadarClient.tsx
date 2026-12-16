@@ -8,7 +8,7 @@ import {
   ExternalLink,
   RefreshCw,
   Search,
-  Sparkles,
+  Crosshair,
 } from "lucide-react";
 import type { AssetClass } from "@/lib/centaur/types";
 import type {
@@ -461,7 +461,7 @@ export function ConvictionRadarClient({
                     })
                   }
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-blue-400" />
+                  <Crosshair className="h-3.5 w-3.5 text-blue-400" />
                   <span>Red-team</span>
                 </Button>
               </div>

@@ -10,11 +10,11 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Crosshair,
   Loader2,
   ShieldAlert,
   ShieldCheck,
   ShieldX,
-  Sparkles,
   Terminal,
   Wallet,
 } from "lucide-react";
@@ -593,7 +593,7 @@ export function TradeGateClient({
                       </>
                     ) : (
                       <>
-                        <Sparkles className="h-4 w-4" />
+                        <Crosshair className="h-4 w-4" />
                         <span>Parse &amp; gate take</span>
                       </>
                     )}
@@ -654,7 +654,7 @@ export function TradeGateClient({
             {parsedIntent && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-500/25 bg-blue-500/[0.08] px-3.5 py-2.5 text-[12.5px] text-slate-200">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-blue-400" />
+                  <Crosshair className="h-3.5 w-3.5 text-blue-400" />
                   <span className="font-medium text-white">
                     Anti-Supertake parser resolved:
                   </span>
@@ -907,7 +907,7 @@ export function TradeGateClient({
                   })
                 }
               >
-                <Sparkles className="h-4 w-4" />
+                <Crosshair className="h-4 w-4" />
                 <span>Red-team with AI</span>
               </Button>
               <Button

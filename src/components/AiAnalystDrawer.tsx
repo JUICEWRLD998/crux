@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Send, Sparkles, X } from "lucide-react";
+import { Crosshair, Loader2, Send, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Input } from "./ui/input";
@@ -242,7 +242,7 @@ export function AiAnalystDrawer({
         <div className="flex items-center justify-between border-b border-slate-800 bg-[#0a0f18] px-5 py-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-[15px] font-semibold text-white">
-              <Sparkles className="h-4 w-4 text-blue-400" />
+              <Crosshair className="h-4 w-4 text-blue-400" />
               <span>IC Red-Team Analyst</span>
             </div>
             <p className="mt-0.5 truncate text-[12px] text-slate-400">

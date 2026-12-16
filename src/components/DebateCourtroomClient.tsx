@@ -5,9 +5,9 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Check,
+  Crosshair,
   ExternalLink,
   ShieldCheck,
-  Sparkles,
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
@@ -210,7 +210,7 @@ export function DebateCourtroomClient({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <StatusPill tone="cobalt">{debate.asset.assetClass}</StatusPill>
-              <span className="num text-[12.5px] text-slate-500">
+              <span className="num text-[12.5px] text-slate-400">
                 Thesis #{primary.id}
               </span>
             </div>
@@ -240,7 +240,7 @@ export function DebateCourtroomClient({
                 })
               }
             >
-              <Sparkles className="h-4 w-4" />
+              <Crosshair className="h-4 w-4" />
               <span>IC Red-Team Brief</span>
             </Button>
           </div>
