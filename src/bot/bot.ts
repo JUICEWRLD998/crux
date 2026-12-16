@@ -489,7 +489,7 @@ export const BOT_COMMANDS = [
   { command: "watch", description: "Subscribe to live Thesis Stop-Loss alerts" },
   { command: "watchlist", description: "List active watches in this chat" },
   { command: "unwatch", description: "Remove watch subscriptions" },
-  { command: "testalert", description: "Preview a live Thesis Stop-Loss alert from Centaur" },
+  { command: "graveyard", description: "Inspect recently invalidated Centaur theses & exit discipline" },
 ];
 
 export function createCruxBot(token: string): Bot {
@@ -575,7 +575,7 @@ export function createCruxBot(token: string): Bot {
     );
   });
 
-  bot.command("testalert", async (ctx) => {
+  bot.command(["graveyard", "testalert"], async (ctx) => {
     await executeTestAlertCommand(ctx);
   });
 

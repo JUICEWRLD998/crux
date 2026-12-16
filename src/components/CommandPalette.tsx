@@ -25,7 +25,7 @@ const COMMANDS: QuickCommand[] = [
     id: "nav-radar",
     label: "Conviction Radar",
     meta: "Reach vs. verified evidence divergence across live Centaur theses",
-    href: "/",
+    href: "/radar",
     icon: "radar",
   },
   {
@@ -46,7 +46,7 @@ const COMMANDS: QuickCommand[] = [
     id: "nav-graveyard",
     label: "Thesis Graveyard",
     meta: "Recently invalidated theses and backer exit discipline",
-    href: "/#graveyard",
+    href: "/radar#graveyard",
     icon: "graveyard",
   },
   {

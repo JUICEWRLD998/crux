@@ -52,7 +52,7 @@ export function formatWelcomeHtml(): string {
     `• <code>/ask Why is BTC long a hype trap?</code> — Grounded AI Red-Team Analyst`,
     `• <code>/watch 0x...</code> or <code>/watch BTC</code> — Subscribe to live Thesis Stop-Loss alerts`,
     `• <code>/watchlist</code> / <code>/unwatch</code> — Manage active watch subscriptions`,
-    `• <code>/testalert</code> — Preview a live Thesis Stop-Loss alert from Centaur's Graveyard`,
+    `• <code>/graveyard</code> — Inspect live recently invalidated theses &amp; backer exit discipline`,
     ``,
     `Tap a quick action below to run live Centaur intelligence now:`,
   ].join("\n");
@@ -110,7 +110,7 @@ export function formatRadarHtml(
       ? rows
       : ["<i>No theses matched this filter right now. Try Hype Traps or All.</i>"]),
     ``,
-    `Full interactive terminal: ${escapeHtml(base)}`,
+    `Full interactive terminal: ${escapeHtml(`${base}/radar`)}`,
   ].join("\n");
 }
 
@@ -298,7 +298,7 @@ export function formatLiveDemoAlertHtml(demo: {
     cites,
     ``,
     `Subscribe your own wallet/assets with <code>/watch 0x...</code> or <code>/watch BTC</code>`,
-    `Inspect full Graveyard: ${escapeHtml(base)}`,
+    `Inspect full Graveyard: ${escapeHtml(`${base}/radar#graveyard`)}`,
   ]
     .filter(Boolean)
     .join("\n");

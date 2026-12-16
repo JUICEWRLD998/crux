@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   {
-    href: "/",
+    href: "/radar",
     label: "Conviction Radar",
-    match: (p: string) => p === "/" || p.startsWith("/debates"),
+    match: (p: string) => p.startsWith("/radar") || p.startsWith("/debates"),
   },
   {
     href: "/xray",

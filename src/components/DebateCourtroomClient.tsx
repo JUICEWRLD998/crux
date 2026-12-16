@@ -199,7 +199,7 @@ export function DebateCourtroomClient({
       {/* Header */}
       <section className="space-y-4">
         <Link
-          href="/"
+          href="/radar"
           className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
