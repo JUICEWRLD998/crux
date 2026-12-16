@@ -11,7 +11,7 @@ export function TabsList({
     <div
       role="tablist"
       className={cn(
-        "inline-flex items-center gap-1 border-b border-white/[0.08]",
+        "scroll-quiet inline-flex max-w-full items-center gap-1 overflow-x-auto border-b border-white/[0.08]",
         className
       )}
       {...props}

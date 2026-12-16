@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Cpu,
+  Menu,
+  X,
   Fingerprint,
   Github,
   Radar,
@@ -82,12 +84,14 @@ function NavItem({
   icon: Icon,
   active,
   external,
+  onClick,
 }: {
   href: string;
   label: string;
   icon: LucideIcon;
   active?: boolean;
   external?: boolean;
+  onClick?: () => void;
 }) {
   const cls = cn(
     "group relative flex h-9 items-center gap-3 rounded-[8px] px-3 text-[13.5px] font-medium transition-colors duration-150",
@@ -111,13 +115,13 @@ function NavItem({
   );
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onClick}>
         {inner}
       </a>
     );
   }
   return (
-    <Link href={href} aria-current={active ? "page" : undefined} className={cls}>
+    <Link href={href} aria-current={active ? "page" : undefined} className={cls} onClick={onClick}>
       {inner}
     </Link>
   );
@@ -140,11 +144,119 @@ function SidebarSearch({ onOpen }: { onOpen: () => void }) {
   );
 }
 
+/* ---------------------------- Mobile menu ----------------------------- */
+
+function MobileMenu({
+  open,
+  onClose,
+  onSearch,
+  pathname,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onSearch: () => void;
+  pathname: string;
+}) {
+  // Close on route change, lock page scroll while open, close on Escape.
+  useEffect(() => {
+    onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+      <button
+        type="button"
+        aria-label="Close menu"
+        onClick={onClose}
+        className="absolute inset-0 cursor-default bg-black/60 backdrop-blur-[2px]"
+      />
+      <div className="absolute inset-y-0 right-0 flex w-[84%] max-w-[320px] flex-col border-l border-white/[0.08] bg-[#080c16] shadow-2xl">
+        <div className="flex h-14 items-center justify-between px-4">
+          <Link href="/" onClick={onClose} className="flex items-center gap-2">
+            <CruxMark size={22} />
+            <span className="text-[15px] font-semibold tracking-[-0.02em]">CRUX</span>
+          </Link>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="flex h-10 w-10 items-center justify-center rounded-md text-[#97a2bc] hover:bg-white/[0.05]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="px-3">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onSearch();
+            }}
+            className="flex h-11 w-full items-center gap-2 rounded-[8px] border border-white/[0.07] bg-white/[0.025] px-3 text-[14px] text-[#7a86a3]"
+          >
+            <Search className="h-4 w-4" />
+            Search theses, tickers, wallets
+          </button>
+        </div>
+        <nav aria-label="Primary" className="mt-4 flex flex-col gap-1 overflow-y-auto px-3 [&_a]:h-11 [&_a]:text-[15px]">
+          {[...WORKSPACE, ...INTEGRATIONS].map((item) => (
+            <NavItem
+              key={item.href}
+              href={item.href}
+              label={item.label}
+              icon={item.icon}
+              active={item.match(pathname)}
+              onClick={onClose}
+            />
+          ))}
+          <NavItem href="https://t.me/cruxii_bot" label="Telegram bot" icon={Send} external onClick={onClose} />
+          <NavItem href="https://github.com/JUICEWRLD998/crux" label="Source" icon={Github} external onClick={onClose} />
+        </nav>
+        <div className="mt-auto p-3">
+          <div className="flex items-center gap-2.5 rounded-[8px] border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 text-[12px] text-[#97a2bc]">
+            <span className="inline-flex h-2 w-2 rounded-full bg-[#34d399]" />
+            Centaur API v2 · live
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MenuButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Open menu"
+      className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-[#e6eaf5] hover:bg-white/[0.05]"
+    >
+      <Menu className="h-5 w-5" />
+    </button>
+  );
+}
+
 /* ----------------------------- App layout ----------------------------- */
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [cmdOpen, setCmdOpen] = useCmdK();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   return (
     <div className="min-h-screen bg-[#070a12] text-[#e6eaf5]">
@@ -215,41 +327,25 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#070a12]/95 backdrop-blur lg:hidden">
-        <div className="flex h-12 items-center justify-between px-4">
+        <div className="flex h-14 items-center justify-between pr-2 pl-4">
           <Link href="/" className="flex items-center gap-2">
-            <CruxMark size={20} />
-            <span className="text-[14px] font-semibold tracking-[-0.02em]">CRUX</span>
+            <CruxMark size={22} />
+            <span className="text-[15px] font-semibold tracking-[-0.02em]">CRUX</span>
           </Link>
-          <button
-            type="button"
-            onClick={() => setCmdOpen(true)}
-            aria-label="Search"
-            className="flex h-8 w-8 items-center justify-center rounded-md text-[#97a2bc] hover:bg-white/[0.05]"
-          >
-            <Search className="h-4 w-4" />
-          </button>
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Search"
+              className="flex h-10 w-10 items-center justify-center rounded-md text-[#97a2bc] hover:bg-white/[0.05]"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+            <MenuButton onClick={() => setMenuOpen(true)} />
+          </div>
         </div>
-        <nav
-          aria-label="Primary"
-          className="scroll-quiet flex gap-1 overflow-x-auto px-3 pb-2"
-        >
-          {[...WORKSPACE, ...INTEGRATIONS].map((item) => {
-            const active = item.match(pathname);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex h-7 shrink-0 items-center rounded-md px-2.5 text-[12.5px] font-medium",
-                  active ? "bg-white/[0.07] text-[#e6eaf5]" : "text-[#97a2bc]"
-                )}
-              >
-                {item.short}
-              </Link>
-            );
-          })}
-        </nav>
       </header>
+      <MobileMenu open={menuOpen} onClose={closeMenu} onSearch={() => setCmdOpen(true)} pathname={pathname} />
 
       <div className="lg:pl-[240px]">
         <main className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
@@ -266,6 +362,8 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 
 function LandingLayout({ children }: { children: React.ReactNode }) {
   const [cmdOpen, setCmdOpen] = useCmdK();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   return (
     <div className="flex min-h-screen flex-col bg-[#070a12] text-[#e6eaf5]">
       <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#070a12]/90 backdrop-blur">
@@ -302,9 +400,13 @@ function LandingLayout({ children }: { children: React.ReactNode }) {
             >
               Open app
             </Link>
+            <div className="md:hidden">
+              <MenuButton onClick={() => setMenuOpen(true)} />
+            </div>
           </div>
         </div>
       </header>
+      <MobileMenu open={menuOpen} onClose={closeMenu} onSearch={() => setCmdOpen(true)} pathname="/" />
 
       <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 md:px-8">{children}</main>
 

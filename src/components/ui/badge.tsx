@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Colour on a dot reads as signal; colour on a whole box reads as noise.
  */
 const badgeVariants = cva(
-  "inline-flex h-5 items-center gap-1.5 rounded-[5px] border border-white/[0.08] bg-white/[0.03] px-1.5 text-[11.5px] font-medium leading-none whitespace-nowrap text-[#bcc4d8]",
+  "inline-flex min-h-5 max-w-full items-center gap-1.5 rounded-[5px] border border-white/[0.08] bg-white/[0.03] px-1.5 py-[3px] text-[11.5px] font-medium leading-snug whitespace-normal text-[#bcc4d8] sm:h-5 sm:py-0 sm:leading-none sm:whitespace-nowrap",
   {
     variants: {
       variant: {
