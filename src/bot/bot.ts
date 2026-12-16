@@ -1,3 +1,6 @@
+import dns from "node:dns";
+dns.setDefaultResultOrder("ipv4first");
+
 import { Bot, InlineKeyboard, InputFile, type Context } from "grammy";
 import { ImageResponse } from "next/og";
 import { renderXrayOgCard } from "../lib/cards/xray-card";
@@ -491,6 +494,13 @@ export const BOT_COMMANDS = [
 
 export function createCruxBot(token: string): Bot {
   const bot = new Bot(token);
+
+  bot.use(async (ctx, next) => {
+    const from = ctx.from?.username ?? ctx.from?.id ?? "unknown";
+    const text = ctx.message?.text ?? ctx.callbackQuery?.data ?? "(event)";
+    console.log(`[crux-bot] <- incoming from @${from} (chat=${ctx.chat?.id}): ${text}`);
+    await next();
+  });
 
   bot.command(["start", "help"], async (ctx) => {
     await ctx.reply(formatWelcomeHtml(), {
