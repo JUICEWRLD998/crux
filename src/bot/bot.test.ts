@@ -3,6 +3,7 @@ import { diffWatchDigests } from "../lib/crux/watch";
 import {
   escapeHtml,
   formatWatchAlertHtml,
+  isPublicHttpsUrl,
   markdownToTelegramHtml,
 } from "./formatters";
 
@@ -94,5 +95,12 @@ describe("Watch diff engine & Telegram formatters", () => {
     expect(html).toContain("CRUX Thesis Stop-Loss Alert");
     expect(html).toContain("Market Update &amp; Analysis");
     expect(html).toContain("https://example.com/news?a=1&amp;b=2");
+  });
+
+  it("validates public HTTPS URLs for Telegram inline keyboard buttons", () => {
+    expect(isPublicHttpsUrl("https://crux.vercel.app/xray/abc123")).toBe(true);
+    expect(isPublicHttpsUrl("http://localhost:3000/xray/abc123")).toBe(false);
+    expect(isPublicHttpsUrl("https://localhost:3000/xray/abc123")).toBe(false);
+    expect(isPublicHttpsUrl("http://127.0.0.1:3000/xray/abc123")).toBe(false);
   });
 });
